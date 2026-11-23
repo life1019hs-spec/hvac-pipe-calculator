@@ -4,6 +4,28 @@
 @media(max-width:640px){html{-webkit-text-size-adjust:100%}body{background:#f3f6fa}.wrap{padding:0 0 32px}.hero{border-radius:0 0 19px 19px;padding:21px 17px 22px;margin-bottom:12px}.hero h1{font-size:24px;line-height:1.35}.hero p{font-size:13px}.panel{margin:10px 10px 14px;padding:16px;border-radius:15px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tab{min-height:62px;line-height:1.4;font-size:14px;padding:8px 4px;touch-action:manipulation}.fields{gap:13px}label{font-size:14px;margin-bottom:7px}input,select{min-height:53px;font-size:18px;padding:12px 14px}input{font-variant-numeric:tabular-nums}.result{padding:19px;margin-top:14px}.result .size{font-size:49px;line-height:1.25}.result .minor{font-size:14px}.buttons button{min-height:46px;flex:1}h2{font-size:18px}.table-scroll{-webkit-overflow-scrolling:touch}th,td{padding:11px 10px}.footer{padding:0 12px}.count{float:none;display:block;margin-top:3px}.pill{line-height:1.6}}
 @media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
 .voice-line{display:flex;gap:8px;align-items:stretch}.voice-line input{min-width:0;flex:1}.voice-btn{white-space:nowrap;background:#12619b;color:white;border-color:#12619b;font-size:16px;padding:10px 14px;min-width:105px}.voice-btn:disabled{opacity:.65}.voice-help{font-size:12px;line-height:1.6;color:#546a7c;margin-top:7px}.voice-help.error{color:#ab3b2f}.voice-btn.listening{background:#b83744;border-color:#b83744}@media(max-width:640px){.voice-btn{min-height:53px;min-width:103px}}
+
+/* 藍綠工業管線背景美編（不更動查詢邏輯） */
+html{min-height:100%;background:#e8f5fb}
+body{min-height:100vh;background:#e8f5fb url("hvac-water-background.jpg") center top / cover no-repeat;}
+.hero{background:linear-gradient(115deg,rgba(8,48,90,.94),rgba(9,114,144,.90));box-shadow:0 12px 30px rgba(7,65,103,.15);border:1px solid rgba(255,255,255,.36)}
+.panel{background:rgba(255,255,255,.96);border:1px solid rgba(207,234,244,.9);box-shadow:0 9px 24px rgba(12,67,112,.10);backdrop-filter:blur(5px)}
+.result{background:rgba(233,247,255,.96)}
+.tab.active,.primary{background:#096c9f;border-color:#096c9f}
+.footer{color:#315d78;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+@media(max-width:640px){body{background-size:auto 100%;background-position:40% top;background-attachment:scroll}.hero{border-radius:0 0 20px 20px}.panel{background:rgba(255,255,255,.97)}}
+@media print{body{background:#fff!important}.panel{background:#fff;box-shadow:none}}
+
+/* 網頁美編：可見的工業管線背景，取消頂部文字區。 */
+html{background:#e4f5fd}
+body{position:relative;min-height:100vh;background:transparent}
+body::before{content:"";position:fixed;z-index:-1;inset:0;background-image:linear-gradient(180deg,rgba(225,247,255,.04),rgba(225,247,255,.28)),url("hvac-water-background.jpg");background-position:center center;background-repeat:no-repeat;background-size:cover;pointer-events:none}
+.wrap{max-width:1120px;padding:18px 18px 55px}
+.scenic-banner{height:175px;margin:0 0 16px;border-radius:20px;background-image:url("hvac-water-background.jpg");background-size:cover;background-position:center 58%;border:1px solid rgba(225,250,255,.8);box-shadow:0 12px 32px rgba(3,71,117,.12)}
+.panel{background:rgba(255,255,255,.91);border:1px solid rgba(204,236,250,.98);box-shadow:0 9px 28px rgba(18,91,128,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.unit-switch{background:rgba(226,245,254,.8)}
+@media(max-width:640px){.wrap{padding:10px 0 28px}.scenic-banner{height:125px;margin:0 10px 12px;border-radius:16px;background-position:30% center}.panel{background:rgba(255,255,255,.94)}body::before{background-position:33% center}}
+@media print{body::before{display:none}.scenic-banner{display:none}}
 </style><style>
 .insulation-panel .insulation-selector{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
 .insulation-panel select{width:min(100%,370px);flex:1;min-width:190px}
@@ -12,7 +34,19 @@
 .insulation-sub{font-size:14px;line-height:1.75;color:#355f68}
 .insulation-panel table{font-size:13px}
 .insulation-panel tr.selected td{background:#d4f0e9;font-weight:bold}
-.unit-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#eaf3fc;margin:0 0 8px;font-size:15px;font-weight:700;color:#234362}.unit-switch select{width:auto;min-width:150px;border-color:#99bfdc;color:#124d83;font-weight:bold}.unit-note{margin:3px 0 15px!important}.size-secondary{font-size:13px;font-weight:500;color:#62768a;margin-top:3px}.insulation-num small{font-size:14px;font-weight:500;display:block;margin-top:6px}@media(max-width:640px){.unit-switch{align-items:stretch;flex-direction:column}.unit-switch select{width:100%}}</style></head><body><main class="wrap"><header class="hero"><span class="pill">✓ 單一 HTML 檔案・免安裝・離線使用</span><h1>空調水管管徑查詢系統</h1><p>冰水管（密閉）｜冷卻水管（開放）｜集水頭管徑（HEAD）<br>依提供的《水量及管徑對照表》建置；支援手機、平板與電腦；下載後可離線查詢。</p></header>
+.unit-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#eaf3fc;margin:0 0 8px;font-size:15px;font-weight:700;color:#234362}.unit-switch select{width:auto;min-width:150px;border-color:#99bfdc;color:#124d83;font-weight:bold}.unit-note{margin:3px 0 15px!important}.size-secondary{font-size:13px;font-weight:500;color:#62768a;margin-top:3px}.insulation-num small{font-size:14px;font-weight:500;display:block;margin-top:6px}@media(max-width:640px){.unit-switch{align-items:stretch;flex-direction:column}.unit-switch select{width:100%}}
+/* 只保留紅框內兩行文字與其必要深藍背景；其他原橫幅皆移除。 */
+body{background:transparent!important}
+html{background:#e9f5fb}
+body::before{z-index:0!important;opacity:1}
+.wrap{position:relative;z-index:1;max-width:1120px;padding-top:20px}
+.compact-heading{display:table;max-width:100%;width:auto;border-radius:14px;background:#15385c;color:#fff;padding:14px 20px;margin:0 0 16px;box-shadow:0 8px 26px rgba(13,65,101,.17);border:1px solid rgba(255,255,255,.4)}
+.compact-heading h1{font-size:24px;line-height:1.38;letter-spacing:.02em;margin:0 0 7px;font-weight:750}
+.compact-heading p{font-size:13px;color:#ecf7ff;margin:0;line-height:1.55}
+.panel{background:rgba(255,255,255,.94)}
+@media(max-width:640px){.wrap{padding-top:12px}.compact-heading{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px 14px;border-radius:13px}.compact-heading h1{font-size:21px}.compact-heading p{font-size:12px;line-height:1.7}}
+@media print{body::before{display:none!important}.compact-heading{color:#000;background:#fff;box-shadow:none;border:1px solid #ddd}}
+</style></head><body><main class="wrap"><header class="compact-heading"><h1>空調水管管徑查詢系統</h1><p>冰水管（密閉）｜冷卻水管（開放）｜集水頭管徑（HEAD）</p></header>
 <section class="panel"><h2>管徑快速查詢</h2><div class="unit-switch"><span>管徑顯示單位</span><select id="display-unit" aria-label="切換管徑與保溫厚度顯示單位"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input id="value" type="number" inputmode="decimal" min="0" step="any" placeholder="例如：120" aria-describedby="voiceHelp"><button id="voice" type="button" class="voice-btn" style="display:none" aria-label="語音輸入冷凍噸數">🎙 說噸數</button></div><div id="voiceHelp" class="voice-help">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div class="result empty" id="result" aria-live="polite"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button id="add" class="primary">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：RT 欄為原表各管徑對應的「上限 RT」，不是範圍。以 RT 查詢時，採用第一個可容納該 RT 的管徑。GPM 與 LPM 則依原表的整數區間查詢；非整數流量向上取整比對，以避免選到較小管徑。此工具僅為原表查詢，不會自行進行流速、摩擦損失或壓降校核。</p></section>
 <section class="panel insulation-panel" id="insulation-panel"><h2>❄️ 冰水管保溫厚度參考（mm／吋切換）</h2>
 <p class="note">可使用上方的「管徑顯示單位」切換 DN（mm）或公稱英吋（"）；保溫厚度也會同步切換，英吋厚度為 mm ÷ 25.4 的近似值。DN 不是實際鋼管外徑。</p>
