@@ -47,7 +47,7 @@ body::before{z-index:0!important;opacity:1}
 @media(max-width:640px){.wrap{padding-top:12px}.compact-heading{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px 14px;border-radius:13px}.compact-heading h1{font-size:21px}.compact-heading p{font-size:12px;line-height:1.7}}
 @media print{body::before{display:none!important}.compact-heading{color:#000;background:#fff;box-shadow:none;border:1px solid #ddd}}
 </style></head><body><main class="wrap"><header class="compact-heading"><h1>空調水管管徑查詢系統</h1><p>冰水管（密閉）｜冷卻水管（開放）｜集水頭管徑（HEAD）</p></header>
-<section class="panel"><h2>管徑快速查詢</h2><div class="unit-switch"><span>管徑顯示單位</span><select id="display-unit" aria-label="切換管徑與保溫厚度顯示單位"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input id="value" type="number" inputmode="decimal" min="0" step="any" placeholder="例如：120" aria-describedby="voiceHelp"><button id="voice" type="button" class="voice-btn" style="display:none" aria-label="語音輸入冷凍噸數">🎙 說噸數</button></div><div id="voiceHelp" class="voice-help">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div class="result empty" id="result" aria-live="polite"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button id="add" class="primary">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：RT 欄為原表各管徑對應的「上限 RT」，不是範圍。以 RT 查詢時，採用第一個可容納該 RT 的管徑。GPM 與 LPM 則依原表的整數區間查詢；非整數流量向上取整比對，以避免選到較小管徑。此工具僅為原表查詢，不會自行進行流速、摩擦損失或壓降校核。</p></section>
+<section class="panel"><h2>管徑快速查詢 <span style="font-size:12px;color:#116c8c;background:#e5f8ff;padding:5px 9px;border-radius:16px;vertical-align:middle">RT 查詢升一級版</span></h2><div class="unit-switch"><span>管徑顯示單位</span><select id="display-unit" aria-label="切換管徑與保溫厚度顯示單位"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input id="value" type="number" inputmode="decimal" min="0" step="any" placeholder="例如：120" aria-describedby="voiceHelp"><button id="voice" type="button" class="voice-btn" style="display:none" aria-label="語音輸入冷凍噸數">🎙 說噸數</button></div><div id="voiceHelp" class="voice-help">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div class="result empty" id="result" aria-live="polite"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button id="add" class="primary">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：依本次指定，只有 RT 查詢會在原始表格對應管徑的基礎上升一級，例如冰水管 2 RT：原表 3/4&quot; → 建議 1&quot;。GPM、LPM 的查詢規則及原始對照表保持不變。若原表已是最大 16 吋或 RT 資料不足，會提示另行校核，不推估表外管徑。本工具非流速、摩擦損失或壓降設計校核。</p></section>
 <section class="panel insulation-panel" id="insulation-panel"><h2>❄️ 冰水管保溫厚度參考（mm／吋切換）</h2>
 <p class="note">可使用上方的「管徑顯示單位」切換 DN（mm）或公稱英吋（"）；保溫厚度也會同步切換，英吋厚度為 mm ÷ 25.4 的近似值。DN 不是實際鋼管外徑。</p>
 <div class="insulation-selector"><label for="insulation-material">保溫材料與工程規範範例</label><select id="insulation-material"><option value="rubber">橡塑合成發泡保溫材</option><option value="pe">非鹵素聚乙烯發泡保溫材</option></select></div>
@@ -55,7 +55,7 @@ body::before{z-index:0!important;opacity:1}
 <div class="table-scroll"><table><thead><tr><th id="insulation-size-heading">冰水管公稱管徑（吋）</th><th id="insulation-rubber-heading">橡塑厚度（吋）</th><th id="insulation-pe-heading">非鹵素聚乙烯厚度（吋）</th></tr></thead><tbody id="insulation-table"></tbody></table></div>
 <p class="note">資料來源：公共工程第 15080 章「空調用保溫」工程規範範例。此處為工程規範參考值，並非所有工程一致適用的法定最低厚度。實際應優先依契約圖說、材料導熱係數、管內水溫、環境露點及防結露計算確認；室外或特殊環境可能需加厚。</p>
 <p class="note">參考資料：<a href="https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636696069421917462" target="_blank" rel="noopener noreferrer">衛福部食藥署工程規範 15080 範例</a></p></section>
-<section class="panel"><h2>原始管徑對照表 <span class="count" id="tablelabel"></span></h2><div class="table-scroll"><table><thead><tr><th id="reference-size-heading">建議管徑（吋）</th><th>GPM 範圍</th><th>LPM 範圍</th><th>RT 上限</th></tr></thead><tbody id="reference"></tbody></table></div><p class="note">表格資料依上傳影像逐列人工建置，請在正式施工設計前以核准的設計基準再次核對。</p></section>
+<section class="panel"><h2>原始管徑對照表（未升級） <span class="count" id="tablelabel"></span></h2><div class="table-scroll"><table><thead><tr><th id="reference-size-heading">建議管徑（吋）</th><th>GPM 範圍</th><th>LPM 範圍</th><th>RT 上限</th></tr></thead><tbody id="reference"></tbody></table></div><p class="note">表格資料依上傳影像逐列人工建置，請在正式施工設計前以核准的設計基準再次核對。</p></section>
 <section class="panel"><h2>查詢紀錄 <span class="count" id="recordcount">0 筆</span></h2><div class="table-scroll"><table><thead><tr><th>管路</th><th>輸入條件</th><th id="records-size-heading">建議管徑</th><th>操作</th></tr></thead><tbody id="records"><tr><td colspan="4" class="muted">尚無紀錄</td></tr></tbody></table></div><div class="buttons"><button id="export" class="primary">匯出 CSV（Excel 可開啟）</button><button id="print">列印紀錄</button><button id="clear" class="danger">清除所有紀錄</button></div><p class="note">紀錄僅保存在目前瀏覽器的本機儲存空間，不會上傳網路。跨電腦傳送此 HTML 檔不會自動包含既有紀錄；請先匯出 CSV 留存。瀏覽器清除網站資料或使用無痕模式可能導致紀錄消失。</p></section><p class="footer">HVAC Pipe Size Lookup · Mobile Voice Edition · 依提供對照表查詢，非工程設計計算書</p></main>
 <script>
 (()=>{'use strict';
@@ -70,10 +70,47 @@ const displayUnit=()=>document.getElementById('display-unit').value;
 const formatPipeSize=inch=>displayUnit()==='mm'?'DN'+inchToDN[inch]+'（mm）':inch;
 
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US');let kind='chilled',current=null;const key='hvac_water_pipe_offline_records_v1';let records=[];try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
-function lookup(){const raw=$('value').value,unit=$('unit').value,v=Number(raw);current=null;if(raw.trim()===''||!Number.isFinite(v)||v<0){$('result').className='result empty';$('result').innerHTML='<div class="minor">請輸入有效的非負數值進行查詢。</div>';return}const x=unit==='rt'?v:Math.ceil(v);const idx=unit==='gpm'?1:unit==='lpm'?3:4;const minidx=unit==='gpm'?0:2;const row=data[kind].find(r=>(unit==='rt'?r[4]!==null&&x<=r[4]:x>=r[minidx]&&x<=r[idx]));if(!row){$('result').className='result warn';$('result').innerHTML='<b>超出原表可查詢範圍，或該區間缺少有效對應。</b><div class="minor">請確認輸入單位，或交由工程設計人員另行校核。</div>';return}
-let caution='';if(unit==='rt'&&kind==='head'&&v>1228&&v<=2222)caution='<div class="minor">⚠️ 原表集水頭 14" 的 RT 欄為空白；本結果採下一個有標示 RT 上限的 16"，並非證明 14" 不適用。建議改以 GPM/LPM 查詢。</div>';
-current={kind:names[kind],input:fmt(v)+' '+unit.toUpperCase(),size:row[5]};$('result').className='result';$('result').innerHTML='<div class="minor">'+names[kind]+' · 查詢結果</div><div class="size">'+row[5]+'</div><div class="minor">原表對應：'+fmt(row[0])+'～'+fmt(row[1])+' GPM ｜ '+fmt(row[2])+'～'+fmt(row[3])+' LPM ｜ RT 上限：'+(row[4]===null?'原表未提供':fmt(row[4]))+'</div>'+caution;
+function lookup(){
+ const raw=$('value').value,unit=$('unit').value,v=Number(raw);
+ current=null;
+ if(raw.trim()===''||!Number.isFinite(v)||v<0){
+  $('result').className='result empty';
+  $('result').innerHTML='<div class="minor">請輸入有效的非負數值進行查詢。</div>';
+  return;
+ }
+ const x=unit==='rt'?v:Math.ceil(v);
+ const idx=unit==='gpm'?1:unit==='lpm'?3:4;
+ const minidx=unit==='gpm'?0:2;
+ const rows=data[kind];
+ const originalIndex=rows.findIndex(r=>(unit==='rt'?r[4]!==null&&x<=r[4]:x>=r[minidx]&&x<=r[idx]));
+ if(originalIndex<0){
+  $('result').className='result warn';
+  $('result').innerHTML='<b>超出原表可查詢範圍，或該區間缺少有效對應。</b><div class="minor">請確認輸入單位，或交由工程設計人員另行校核。</div>';
+  return;
+ }
+ const base=rows[originalIndex];
+ // 只有RT需要比原始表格往上一個公稱管徑；GPM與LPM完全不受影響。
+ const upgraded=unit==='rt';
+ const finalIndex=upgraded?originalIndex+1:originalIndex;
+ if(finalIndex>=rows.length){
+  $('result').className='result warn';
+  $('result').innerHTML='<b>RT 升一級後已超出本對照表的最大管徑。</b><div class="minor">原始表格對應 '+formatPipeSize(base[5])+'，但表內沒有下一級可供建議。請依設計流量與壓降另行選管。</div>';
+  return;
+ }
+ const selected=rows[finalIndex];
+ let caution='';
+ if(upgraded&&kind==='head'&&selected[4]===null){
+  caution='<div class="minor">⚠️ 集水頭 '+formatPipeSize(selected[5])+' 的 RT 上限在原始表格中未提供；此處僅依指定的「公稱管徑升一級」規則呈現，應另以 GPM/LPM 校核。</div>';
+ }
+ if(upgraded&&kind==='head'&&v>1228){
+  caution+='<div class="minor">⚠️ 原始集水頭 14 吋的 RT 上限空白；請確認原始 RT 對照是否足夠作為選管依據。</div>';
+ }
+ const note=upgraded?'<div class="minor">RT 專用調整：原表 '+formatPipeSize(base[5])+' → <strong>升一級 '+formatPipeSize(selected[5])+'</strong></div>':'';
+ current={kind:names[kind],input:fmt(v)+' '+unit.toUpperCase(),size:selected[5]};
+ $('result').className='result';
+ $('result').innerHTML='<div class="minor">'+names[kind]+' · 查詢結果</div><div class="size">'+formatPipeSize(selected[5])+'</div>'+note+'<div class="minor">原始表格對應：'+fmt(base[0])+'～'+fmt(base[1])+' GPM ｜ '+fmt(base[2])+'～'+fmt(base[3])+' LPM ｜ RT 上限：'+(base[4]===null?'原表未提供':fmt(base[4]))+'</div>'+caution;
 }
+
 function drawTable(){document.getElementById('reference-size-heading').textContent=displayUnit()==='mm'?'建議管徑（DN／mm）':'建議管徑（吋）';const d=data[kind];$('tablelabel').textContent=names[kind]+' · '+d.length+' 筆';$('reference').innerHTML=d.map(r=>'<tr><td><b>'+formatPipeSize(r[5])+'</b></td><td>'+fmt(r[0])+' ～ '+fmt(r[1])+'</td><td>'+fmt(r[2])+' ～ '+fmt(r[3])+'</td><td>'+(r[4]===null?'未註明':fmt(r[4]))+'</td></tr>').join('')}
 function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch(e){alert('瀏覽器無法儲存紀錄。請使用匯出 CSV 保存。')}}
 function drawRecords(){ $('recordcount').textContent=records.length+' 筆';const tb=$('records');tb.innerHTML='';if(!records.length){tb.innerHTML='<tr><td colspan="4" class="muted">尚無紀錄</td></tr>';return}records.forEach((r,i)=>{let tr=document.createElement('tr');[r.kind,r.input,r.size].forEach((t,j)=>{let td=document.createElement('td');td.textContent=j===2&&inchToDN[t]?formatPipeSize(t):t;tr.appendChild(td)});let td=document.createElement('td'),bt=document.createElement('button');bt.textContent='刪除';bt.className='small';bt.onclick=()=>{records.splice(i,1);save();drawRecords()};td.appendChild(bt);tr.appendChild(td);tb.appendChild(tr)})}
