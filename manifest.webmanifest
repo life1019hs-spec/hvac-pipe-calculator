@@ -2,6 +2,7 @@
   "name": "空調水管管徑查詢系統",
   "short_name": "空調水管",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f2f6fa",
   "theme_color": "#12619b",
