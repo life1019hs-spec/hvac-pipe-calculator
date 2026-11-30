@@ -47,7 +47,7 @@ body::before{z-index:0!important;opacity:1}
 @media(max-width:640px){.wrap{padding-top:12px}.compact-heading{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px 14px;border-radius:13px}.compact-heading h1{font-size:21px}.compact-heading p{font-size:12px;line-height:1.7}}
 @media print{body::before{display:none!important}.compact-heading{color:#000;background:#fff;box-shadow:none;border:1px solid #ddd}}
 </style></head><body><main class="wrap"><header class="compact-heading"><h1>空調水管管徑查詢系統</h1><p>冰水管（密閉）｜冷卻水管（開放）｜集水頭管徑（HEAD）</p></header>
-<section class="panel"><h2>管徑快速查詢 <span style="font-size:12px;color:#116c8c;background:#e5f8ff;padding:5px 9px;border-radius:16px;vertical-align:middle">RT 查詢升一級版</span></h2><div class="unit-switch"><span>管徑顯示單位</span><select id="display-unit" aria-label="切換管徑與保溫厚度顯示單位"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input id="value" type="number" inputmode="decimal" min="0" step="any" placeholder="例如：120" aria-describedby="voiceHelp"><button id="voice" type="button" class="voice-btn" style="display:none" aria-label="語音輸入冷凍噸數">🎙 說噸數</button></div><div id="voiceHelp" class="voice-help">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div class="result empty" id="result" aria-live="polite"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button id="add" class="primary">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：依本次指定，只有 RT 查詢會在原始表格對應管徑的基礎上升一級，例如冰水管 2 RT：原表 3/4&quot; → 建議 1&quot;。GPM、LPM 的查詢規則及原始對照表保持不變。若原表已是最大 16 吋或 RT 資料不足，會提示另行校核，不推估表外管徑。本工具非流速、摩擦損失或壓降設計校核。</p></section>
+<section class="panel"><h2>管徑快速查詢 <span style="font-size:12px;color:#116c8c;background:#e5f8ff;padding:5px 9px;border-radius:16px;vertical-align:middle">RT 臨界值升一級版</span></h2><div class="unit-switch"><span>管徑顯示單位</span><select id="display-unit" aria-label="切換管徑與保溫厚度顯示單位"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input id="value" type="number" inputmode="decimal" min="0" step="any" placeholder="例如：120" aria-describedby="voiceHelp"><button id="voice" type="button" class="voice-btn" style="display:none" aria-label="語音輸入冷凍噸數">🎙 說噸數</button></div><div id="voiceHelp" class="voice-help">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div class="result empty" id="result" aria-live="polite"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button id="add" class="primary">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：RT 查詢只在「達到原表該級 RT 上限」時才升下一級，未達上限時維持原管徑。例如冰水管 11 RT 為 1-1/2&quot;，12 RT 才升為 2&quot;；2 RT 則為 1&quot;。GPM、LPM 與原始對照表完全不變。若已達最後一級上限，會提示另行校核。本工具非流速、摩擦損失或壓降設計校核。</p></section>
 <section class="panel insulation-panel" id="insulation-panel"><h2>❄️ 冰水管保溫厚度參考（mm／吋切換）</h2>
 <p class="note">可使用上方的「管徑顯示單位」切換 DN（mm）或公稱英吋（"）；保溫厚度也會同步切換，英吋厚度為 mm ÷ 25.4 的近似值。DN 不是實際鋼管外徑。</p>
 <div class="insulation-selector"><label for="insulation-material">保溫材料與工程規範範例</label><select id="insulation-material"><option value="rubber">橡塑合成發泡保溫材</option><option value="pe">非鹵素聚乙烯發泡保溫材</option></select></div>
@@ -89,23 +89,25 @@ function lookup(){
   return;
  }
  const base=rows[originalIndex];
- // 只有RT需要比原始表格往上一個公稱管徑；GPM與LPM完全不受影響。
- const upgraded=unit==='rt';
+ // RT 僅在達到本級原表「RT 上限」時跨入下一個公稱管徑。
+ // 例如 11 RT < 12 RT 上限 => 1-1/2"；12 RT = 上限 => 2"。
+ // GPM、LPM 仍以原表區間為準，不做任何升級。
+ const upgraded=unit==='rt' && base[4]!==null && x>=base[4];
  const finalIndex=upgraded?originalIndex+1:originalIndex;
  if(finalIndex>=rows.length){
   $('result').className='result warn';
-  $('result').innerHTML='<b>RT 升一級後已超出本對照表的最大管徑。</b><div class="minor">原始表格對應 '+formatPipeSize(base[5])+'，但表內沒有下一級可供建議。請依設計流量與壓降另行選管。</div>';
+  $('result').innerHTML='<b>RT 已達原表最後一級上限，表內沒有下一級管徑。</b><div class="minor">原始表格對應 '+formatPipeSize(base[5])+'，但表內沒有下一級可供建議。請依設計流量與壓降另行選管。</div>';
   return;
  }
  const selected=rows[finalIndex];
  let caution='';
  if(upgraded&&kind==='head'&&selected[4]===null){
-  caution='<div class="minor">⚠️ 集水頭 '+formatPipeSize(selected[5])+' 的 RT 上限在原始表格中未提供；此處僅依指定的「公稱管徑升一級」規則呈現，應另以 GPM/LPM 校核。</div>';
+  caution='<div class="minor">⚠️ 集水頭 '+formatPipeSize(selected[5])+' 的 RT 上限在原始表格中未提供；此處僅依指定的「RT 臨界值升一級」規則呈現，應另以 GPM/LPM 校核。</div>';
  }
  if(upgraded&&kind==='head'&&v>1228){
   caution+='<div class="minor">⚠️ 原始集水頭 14 吋的 RT 上限空白；請確認原始 RT 對照是否足夠作為選管依據。</div>';
  }
- const note=upgraded?'<div class="minor">RT 專用調整：原表 '+formatPipeSize(base[5])+' → <strong>升一級 '+formatPipeSize(selected[5])+'</strong></div>':'';
+ const note=upgraded?'<div class="minor">RT 已達本級上限 '+fmt(base[4])+'：原表 '+formatPipeSize(base[5])+' → <strong>升一級 '+formatPipeSize(selected[5])+'</strong></div>':unit==='rt'?'<div class="minor">RT 尚未達本級上限 '+fmt(base[4])+'，維持 '+formatPipeSize(selected[5])+'</div>':'';
  current={kind:names[kind],input:fmt(v)+' '+unit.toUpperCase(),size:selected[5]};
  $('result').className='result';
  $('result').innerHTML='<div class="minor">'+names[kind]+' · 查詢結果</div><div class="size">'+formatPipeSize(selected[5])+'</div>'+note+'<div class="minor">原始表格對應：'+fmt(base[0])+'～'+fmt(base[1])+' GPM ｜ '+fmt(base[2])+'～'+fmt(base[3])+' LPM ｜ RT 上限：'+(base[4]===null?'原表未提供':fmt(base[4]))+'</div>'+caution;
