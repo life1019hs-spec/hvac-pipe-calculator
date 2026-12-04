@@ -1,186 +1,656 @@
-<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空調水管管徑｜離線查詢工具</title><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#12619b"><style>
-:root{font-family:Arial,'Microsoft JhengHei','PingFang TC',sans-serif;color:#1b2c40;background:#f2f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:28px 18px 55px}.hero{background:#12365c;color:white;border-radius:17px;padding:25px 30px;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:27px}.hero p{margin:0;color:#d9e6f2;font-size:14px;line-height:1.65}.pill{display:inline-block;background:#e0f4e9;color:#166341;border-radius:30px;padding:4px 11px;font-size:12px;font-weight:bold;margin-bottom:10px}.panel{background:white;border:1px solid #dce6ee;border-radius:15px;padding:21px;margin:15px 0;box-shadow:0 2px 10px #16355208}h2{font-size:18px;margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;color:#52647a;display:block;margin-bottom:7px;font-weight:600}input,select{width:100%;border:1px solid #bbcbd9;border-radius:9px;background:white;padding:12px;font-size:16px;color:#172a3d}input:focus,select:focus{outline:2px solid #7cb5ed;border-color:#3277b8}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid #cbd9e6;background:#f4f8fc;padding:12px 18px;border-radius:9px;font-size:15px;cursor:pointer;color:#234362}.tab.active{color:white;background:#12619b;border-color:#12619b}.result{margin-top:18px;border-radius:12px;padding:18px 20px;background:#eaf5ff;border:1px solid #c9e3f9}.result.empty{background:#f4f6f9;border-color:#e1e7ee}.result.warn{background:#fff6e8;border-color:#f2d5a7}.result .size{font-size:34px;font-weight:800;color:#124d83;line-height:1.3}.result .minor{font-size:14px;color:#4d6074;line-height:1.8}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{cursor:pointer;font-weight:bold;font-size:14px;border-radius:9px;padding:11px 16px;border:1px solid #ccd9e6;background:#fff;color:#2e4a62}.primary{background:#1374b1;border-color:#1374b1;color:white}.danger{color:#a13333}.small{padding:7px 11px;font-size:12px}.note{font-size:12px;color:#617487;line-height:1.8;margin:13px 0 0}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th{background:#eaf1f8;color:#37516c;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid #e6edf3}tr:hover td{background:#f8fbfe}.muted{color:#7a8793}.count{float:right;font-size:13px;color:#617487}.footer{text-align:center;color:#8b99a9;font-size:12px;margin-top:25px}@media(max-width:640px){.fields{grid-template-columns:1fr}.hero h1{font-size:23px}.panel{padding:16px}.tab{flex:1;padding:11px 6px;font-size:13px}.wrap{padding:12px 10px}}@media print{body{background:#fff}.hero{color:#000;background:white;border:1px solid #ddd}.buttons,.tabs,.note,.hide-print{display:none!important}.panel{box-shadow:none}input,select{border:0}}
-@media(max-width:640px){html{-webkit-text-size-adjust:100%}body{background:#f3f6fa}.wrap{padding:0 0 32px}.hero{border-radius:0 0 19px 19px;padding:21px 17px 22px;margin-bottom:12px}.hero h1{font-size:24px;line-height:1.35}.hero p{font-size:13px}.panel{margin:10px 10px 14px;padding:16px;border-radius:15px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tab{min-height:62px;line-height:1.4;font-size:14px;padding:8px 4px;touch-action:manipulation}.fields{gap:13px}label{font-size:14px;margin-bottom:7px}input,select{min-height:53px;font-size:18px;padding:12px 14px}input{font-variant-numeric:tabular-nums}.result{padding:19px;margin-top:14px}.result .size{font-size:49px;line-height:1.25}.result .minor{font-size:14px}.buttons button{min-height:46px;flex:1}h2{font-size:18px}.table-scroll{-webkit-overflow-scrolling:touch}th,td{padding:11px 10px}.footer{padding:0 12px}.count{float:none;display:block;margin-top:3px}.pill{line-height:1.6}}
-@media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
-.voice-line{display:flex;gap:8px;align-items:stretch}.voice-line input{min-width:0;flex:1}.voice-btn{white-space:nowrap;background:#12619b;color:white;border-color:#12619b;font-size:16px;padding:10px 14px;min-width:105px}.voice-btn:disabled{opacity:.65}.voice-help{font-size:12px;line-height:1.6;color:#546a7c;margin-top:7px}.voice-help.error{color:#ab3b2f}.voice-btn.listening{background:#b83744;border-color:#b83744}@media(max-width:640px){.voice-btn{min-height:53px;min-width:103px}}
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空調負荷計算 × 多廠牌選機｜V1.8</title><style>
+:root{font-family:system-ui,'Microsoft JhengHei',sans-serif;color:#223044;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}.top{background:#122b48;color:white;padding:22px max(18px,calc((100vw - 1200px)/2))}.top h1{margin:0;font-size:23px}.top p{margin:6px 0 0;color:#c2d5e8;font-size:13px}.wrap{max-width:1200px;margin:auto;padding:22px 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.tabs button{border:1px solid #cbd5e1;background:white;padding:10px 15px;color:#31506b;border-radius:9px;cursor:pointer}.tabs button.active{background:#176b83;color:white;border-color:#176b83}.panel{background:white;border:1px solid #e1e8ee;border-radius:13px;padding:19px;margin-bottom:16px;box-shadow:0 3px 12px #1a33500a}.panel h2{font-size:18px;margin:0 0 13px}.hint{font-size:12px;color:#697b8a}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#496273}input,select{padding:10px;border:1px solid #cbd7e2;border-radius:7px;width:100%;background:#fff;color:#192e3d;font-size:14px}button{cursor:pointer}.btn{background:#126b80;color:white;border:0;border-radius:7px;padding:10px 14px}.btn.secondary{background:#ecf5f8;color:#14667a}.btn.danger{background:#fff1f0;color:#b44a4a}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.scroll{overflow:auto}.data{border-collapse:collapse;width:100%;min-width:1000px;font-size:13px}.data th{background:#eff4f8;text-align:left;color:#446072;padding:10px 8px;white-space:nowrap}.data td{padding:8px;border-bottom:1px solid #e8edf1;white-space:nowrap}.data input,.data select{min-width:90px;padding:7px;font-size:13px}.data input.room{min-width:150px}.data input.small{min-width:74px;width:80px}.data select.machine{min-width:220px;max-width:260px}.data select.brand{min-width:120px;max-width:170px}.data input.manualkw{min-width:112px;width:118px}.manualhint{font-size:11px;color:#99681b;display:block;margin-top:3px}.ok{color:#0b8b5d;font-weight:700}.warn{color:#bc701c;font-weight:700}.bad{color:#c14444;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.stat{background:#eff7f9;border-radius:9px;padding:13px}.stat b{display:block;font-size:23px;color:#175d70;margin-top:4px}.stat span{font-size:12px;color:#527185}.notice{background:#fff8e9;border-left:3px solid #db963e;padding:10px 12px;margin:12px 0;font-size:13px;color:#7b5b23}.hidden{display:none}#notice{min-height:18px;color:#146c61;font-size:13px}.catalog-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pill{font-size:12px;padding:4px 8px;background:#eaf1f5;border-radius:7px}.foot{font-size:12px;color:#63778a;line-height:1.7}@media(max-width:700px){.formgrid,.stats,.catalog-form{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:13px}.top{padding:18px}.top h1{font-size:20px}}@media(max-width:460px){.formgrid,.catalog-form{grid-template-columns:1fr}}
 
-/* 藍綠工業管線背景美編（不更動查詢邏輯） */
-html{min-height:100%;background:#e8f5fb}
-body{min-height:100vh;background:#e8f5fb url("hvac-water-background.jpg") center top / cover no-repeat;}
-.hero{background:linear-gradient(115deg,rgba(8,48,90,.94),rgba(9,114,144,.90));box-shadow:0 12px 30px rgba(7,65,103,.15);border:1px solid rgba(255,255,255,.36)}
-.panel{background:rgba(255,255,255,.96);border:1px solid rgba(207,234,244,.9);box-shadow:0 9px 24px rgba(12,67,112,.10);backdrop-filter:blur(5px)}
-.result{background:rgba(233,247,255,.96)}
-.tab.active,.primary{background:#096c9f;border-color:#096c9f}
-.footer{color:#315d78;text-shadow:0 1px 0 rgba(255,255,255,.65)}
-@media(max-width:640px){body{background-size:auto 100%;background-position:40% top;background-attachment:scroll}.hero{border-radius:0 0 20px 20px}.panel{background:rgba(255,255,255,.97)}}
-@media print{body{background:#fff!important}.panel{background:#fff;box-shadow:none}}
+.compliance-intro{background:#eaf5fb;border-left:4px solid #247eaa;padding:13px 16px;line-height:1.8;border-radius:8px;font-size:13px}
+.compliance-alert{border:1px solid #efca87;background:#fff8ec;border-radius:9px;padding:12px 14px;line-height:1.7;font-size:13px;margin:12px 0}
+.rule-links{font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.rule-links a{color:#116585}.data .ctemp{min-width:85px;width:100px}.tag{display:inline-block;padding:3px 8px;background:#f1f4f7;border-radius:20px;font-size:12px}
+@media print{.tabs,.buttons,button{display:none!important}.panel.hidden{display:block!important}.top{background:white;color:black}.wrap{max-width:none}}
 
-/* 網頁美編：可見的工業管線背景，取消頂部文字區。 */
-html{background:#e4f5fd}
-body{position:relative;min-height:100vh;background:transparent}
-body::before{content:"";position:fixed;z-index:-1;inset:0;background-image:linear-gradient(180deg,rgba(225,247,255,.04),rgba(225,247,255,.28)),url("hvac-water-background.jpg");background-position:center center;background-repeat:no-repeat;background-size:cover;pointer-events:none}
-.wrap{max-width:1120px;padding:18px 18px 55px}
-.scenic-banner{height:175px;margin:0 0 16px;border-radius:20px;background-image:url("hvac-water-background.jpg");background-size:cover;background-position:center 58%;border:1px solid rgba(225,250,255,.8);box-shadow:0 12px 32px rgba(3,71,117,.12)}
-.panel{background:rgba(255,255,255,.91);border:1px solid rgba(204,236,250,.98);box-shadow:0 9px 28px rgba(18,91,128,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.unit-switch{background:rgba(226,245,254,.8)}
-@media(max-width:640px){.wrap{padding:10px 0 28px}.scenic-banner{height:125px;margin:0 10px 12px;border-radius:16px;background-position:30% center}.panel{background:rgba(255,255,255,.94)}body::before{background-position:33% center}}
-@media print{body::before{display:none}.scenic-banner{display:none}}
-</style><style>
-.insulation-panel .insulation-selector{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
-.insulation-panel select{width:min(100%,370px);flex:1;min-width:190px}
-.insulation-card{background:#e9f8f6;border:1px solid #9cd6d0;border-radius:13px;padding:16px;margin:14px 0}
-.insulation-num{font-size:30px;font-weight:800;color:#065e62;margin:4px 0}
-.insulation-sub{font-size:14px;line-height:1.75;color:#355f68}
-.insulation-panel table{font-size:13px}
-.insulation-panel tr.selected td{background:#d4f0e9;font-weight:bold}
-.unit-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#eaf3fc;margin:0 0 8px;font-size:15px;font-weight:700;color:#234362}.unit-switch select{width:auto;min-width:150px;border-color:#99bfdc;color:#124d83;font-weight:bold}.unit-note{margin:3px 0 15px!important}.size-secondary{font-size:13px;font-weight:500;color:#62768a;margin-top:3px}.insulation-num small{font-size:14px;font-weight:500;display:block;margin-top:6px}@media(max-width:640px){.unit-switch{align-items:stretch;flex-direction:column}.unit-switch select{width:100%}}
-/* 只保留紅框內兩行文字與其必要深藍背景；其他原橫幅皆移除。 */
-body{background:transparent!important}
-html{background:#e9f5fb}
-body::before{z-index:0!important;opacity:1}
-.wrap{position:relative;z-index:1;max-width:1120px;padding-top:20px}
-.compact-heading{display:table;max-width:100%;width:auto;border-radius:14px;background:#15385c;color:#fff;padding:14px 20px;margin:0 0 16px;box-shadow:0 8px 26px rgba(13,65,101,.17);border:1px solid rgba(255,255,255,.4)}
-.compact-heading h1{font-size:24px;line-height:1.38;letter-spacing:.02em;margin:0 0 7px;font-weight:750}
-.compact-heading p{font-size:13px;color:#ecf7ff;margin:0;line-height:1.55}
-.panel{background:rgba(255,255,255,.94)}
-@media(max-width:640px){.wrap{padding-top:12px}.compact-heading{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px 14px;border-radius:13px}.compact-heading h1{font-size:21px}.compact-heading p{font-size:12px;line-height:1.7}}
-@media print{body::before{display:none!important}.compact-heading{color:#000;background:#fff;box-shadow:none;border:1px solid #ddd}}
-</style></head><body><main class="wrap"><header class="compact-heading"><h1>空調水管管徑查詢系統</h1><p>冰水管（密閉）｜冷卻水管（開放）｜集水頭管徑（HEAD）</p></header>
-<section class="panel"><h2>管徑快速查詢 <span style="font-size:12px;color:#116c8c;background:#e5f8ff;padding:5px 9px;border-radius:16px;vertical-align:middle">RT 臨界值升一級版</span></h2><div class="unit-switch"><span>管徑顯示單位</span><select id="display-unit" aria-label="切換管徑與保溫厚度顯示單位"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input id="value" type="number" inputmode="decimal" min="0" step="any" placeholder="例如：120" aria-describedby="voiceHelp"><button id="voice" type="button" class="voice-btn" style="display:none" aria-label="語音輸入冷凍噸數">🎙 說噸數</button></div><div id="voiceHelp" class="voice-help">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div class="result empty" id="result" aria-live="polite"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button id="add" class="primary">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：RT 查詢只在「達到原表該級 RT 上限」時才升下一級，未達上限時維持原管徑。例如冰水管 11 RT 為 1-1/2&quot;，12 RT 才升為 2&quot;；2 RT 則為 1&quot;。GPM、LPM 與原始對照表完全不變。若已達最後一級上限，會提示另行校核。本工具非流速、摩擦損失或壓降設計校核。</p></section>
-<section class="panel insulation-panel" id="insulation-panel"><h2>❄️ 冰水管保溫厚度參考（mm／吋切換）</h2>
-<p class="note">可使用上方的「管徑顯示單位」切換 DN（mm）或公稱英吋（"）；保溫厚度也會同步切換，英吋厚度為 mm ÷ 25.4 的近似值。DN 不是實際鋼管外徑。</p>
-<div class="insulation-selector"><label for="insulation-material">保溫材料與工程規範範例</label><select id="insulation-material"><option value="rubber">橡塑合成發泡保溫材</option><option value="pe">非鹵素聚乙烯發泡保溫材</option></select></div>
-<div class="insulation-card" id="insulation-result" aria-live="polite"><div class="insulation-sub">請在上方選擇冰水管並輸入流量或 RT，系統將顯示對應保溫厚度。</div></div>
-<div class="table-scroll"><table><thead><tr><th id="insulation-size-heading">冰水管公稱管徑（吋）</th><th id="insulation-rubber-heading">橡塑厚度（吋）</th><th id="insulation-pe-heading">非鹵素聚乙烯厚度（吋）</th></tr></thead><tbody id="insulation-table"></tbody></table></div>
-<p class="note">資料來源：公共工程第 15080 章「空調用保溫」工程規範範例。此處為工程規範參考值，並非所有工程一致適用的法定最低厚度。實際應優先依契約圖說、材料導熱係數、管內水溫、環境露點及防結露計算確認；室外或特殊環境可能需加厚。</p>
-<p class="note">參考資料：<a href="https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636696069421917462" target="_blank" rel="noopener noreferrer">衛福部食藥署工程規範 15080 範例</a></p></section>
-<section class="panel"><h2>原始管徑對照表（未升級） <span class="count" id="tablelabel"></span></h2><div class="table-scroll"><table><thead><tr><th id="reference-size-heading">建議管徑（吋）</th><th>GPM 範圍</th><th>LPM 範圍</th><th>RT 上限</th></tr></thead><tbody id="reference"></tbody></table></div><p class="note">表格資料依上傳影像逐列人工建置，請在正式施工設計前以核准的設計基準再次核對。</p></section>
-<section class="panel"><h2>查詢紀錄 <span class="count" id="recordcount">0 筆</span></h2><div class="table-scroll"><table><thead><tr><th>管路</th><th>輸入條件</th><th id="records-size-heading">建議管徑</th><th>操作</th></tr></thead><tbody id="records"><tr><td colspan="4" class="muted">尚無紀錄</td></tr></tbody></table></div><div class="buttons"><button id="export" class="primary">匯出 CSV（Excel 可開啟）</button><button id="print">列印紀錄</button><button id="clear" class="danger">清除所有紀錄</button></div><p class="note">紀錄僅保存在目前瀏覽器的本機儲存空間，不會上傳網路。跨電腦傳送此 HTML 檔不會自動包含既有紀錄；請先匯出 CSV 留存。瀏覽器清除網站資料或使用無痕模式可能導致紀錄消失。</p></section><p class="footer">HVAC Pipe Size Lookup · Mobile Voice Edition · 依提供對照表查詢，非工程設計計算書</p></main>
-<script>
-(()=>{'use strict';
-// 每列：[GPM下限,GPM上限,LPM下限,LPM上限,RT上限,管徑]
-const data={
-chilled:[[0,5,0,20,2,'3/4"'],[6,10,21,40,4,'1"'],[11,20,41,79,8,'1-1/4"'],[21,32,80,124,12,'1-1/2"'],[33,60,125,230,23,'2"'],[61,100,231,380,38,'2-1/2"'],[101,165,381,630,63,'3"'],[166,360,631,1368,137,'4"'],[361,650,1369,2470,247,'5"'],[651,1100,2471,4180,418,'6"'],[1101,2300,4181,8740,874,'8"'],[2301,4000,8741,15200,1520,'10"'],[4001,6500,15201,24700,2470,'12"'],[6501,8400,24701,31920,3192,'14"'],[8401,12000,31921,45600,4560,'16"']],
-cooling:[[0,3,1,12,1,'3/4"'],[4,8,13,31,2.4,'1"'],[9,14,32,55,4,'1-1/4"'],[15,23,56,88,7,'1-1/2"'],[24,45,89,170,13,'2"'],[46,82,171,312,24,'2-1/2"'],[83,130,313,494,38,'3"'],[131,270,495,1026,79,'4"'],[271,500,1027,1900,146,'5"'],[501,800,1901,3040,234,'6"'],[801,1600,3041,6080,468,'8"'],[1601,2900,6081,11020,848,'10"'],[2901,4600,11021,17480,1345,'12"'],[4601,6000,17481,22800,1754,'14"'],[6001,8200,22801,31160,2397,'16"']],
-head:[[0,240,0,910,70,'4"'],[241,400,911,1520,117,'5"'],[401,700,1521,2660,205,'6"'],[701,1500,2661,5700,438,'8"'],[1501,2700,5701,10260,789,'10"'],[2701,4200,10261,15960,1228,'12"'],[4201,5300,15961,20140,null,'14"'],[5301,7600,20141,28880,2222,'16"']]};
-const names={chilled:'冰水管（密閉）',cooling:'冷卻水管（開放）',head:'集水頭（HEAD）'};
-const inchToDN={'3/4"':20,'1"':25,'1-1/4"':32,'1-1/2"':40,'2"':50,'2-1/2"':65,'3"':80,'4"':100,'5"':125,'6"':150,'8"':200,'10"':250,'12"':300,'14"':350,'16"':400};
-const displayUnit=()=>document.getElementById('display-unit').value;
-const formatPipeSize=inch=>displayUnit()==='mm'?'DN'+inchToDN[inch]+'（mm）':inch;
+/* V1.8 UI polish: all functional JavaScript and data remain unchanged. */
+:root{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#18364e;background:#d9f5f8;--navy:#073866;--teal:#009bab;--ink:#16364d;--line:#dbe9f0}
+body{background:radial-gradient(ellipse at 94% 36%,rgba(95,223,224,.46),transparent 44%),radial-gradient(ellipse at 4% 72%,rgba(115,203,231,.42),transparent 45%),linear-gradient(160deg,#dceffb 0%,#edf9fc 48%,#d0f1ed 100%);min-height:100vh}
+.top{position:relative;isolation:isolate;overflow:hidden;padding:0 22px;color:white;background:linear-gradient(115deg,#052c57 2%,#094471 52%,#0f9caa 100%);box-shadow:0 12px 30px rgba(0,52,89,.18)}
+.top:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 14%,rgba(151,249,249,.34),transparent 25%),repeating-radial-gradient(ellipse at 90% 150%,transparent 0 23px,rgba(101,232,237,.13) 25px,transparent 27px);opacity:.85}
+.top-inner{max-width:1320px;margin:0 auto;padding:15px 0 24px}.top-eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.04em;font-size:13px;font-weight:600;color:#cceff6}.top .snowflake{font-size:26px;color:#9bf5ff;line-height:1}.top-divider{color:#6ea5bf}.top .version{margin-left:auto;background:#ffffff25;border:1px solid #ffffff45;color:#dcfaff;border-radius:30px;padding:4px 11px;font-size:11px}.hero-main{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:170px}.hero-copy{position:relative;z-index:2}.hero-icon{display:none}.top h1{font-size:clamp(25px,3.15vw,43px);line-height:1.22;letter-spacing:.02em;margin:10px 0 8px;font-weight:800;text-shadow:0 3px 13px #02294855}.hero-multiply{color:#8cfcf7}.top p{font-size:14px;line-height:1.8;color:#d7eff9;max-width:760px;margin:0}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.hero-tags span{border:1px solid #6de0ea9c;border-radius:999px;background:#09aaba30;color:#e8ffff;font-size:12px;padding:5px 12px;font-weight:600}
+.hero-art{position:relative;width:300px;height:150px;flex-shrink:0;opacity:.88;filter:drop-shadow(0 12px 16px #00304f70)}.air-unit{position:absolute;right:0;top:0;width:240px;height:86px;border:2px solid #b4f1f5;background:linear-gradient(165deg,#e5ffff,#9fcfdb 55%,#5ba5b7);border-radius:20px 20px 12px 12px;transform:skew(-8deg);box-shadow:inset 0 -13px #216c89,0 8px 0 #053e67}.air-unit i{position:relative;display:block;height:2px;margin:15px 17px;background:#3d8397;opacity:.65}.air-unit b{position:absolute;right:14px;bottom:11px;font-size:11px;color:#07557b;letter-spacing:2px}.fan-unit{position:absolute;left:0;bottom:0;width:190px;height:86px;display:flex;gap:12px;align-items:center;justify-content:center;border:3px solid #c5faff;background:linear-gradient(145deg,#aedfe7,#4c9cae);border-radius:10px;box-shadow:inset 0 0 0 5px #4789a1,0 11px 0 #075075}.fan-circle{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;border:4px solid #39788e;background:radial-gradient(circle,#194c68,#4c95aa);font-size:53px;color:#bceef3;line-height:1}.flow-lines{position:absolute;right:-10px;bottom:5px;width:125px;height:22px;border-top:2px solid #81e8ef;border-bottom:2px solid #81e8ef;border-radius:50%;transform:rotate(-8deg)}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 18px 34px}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 18px;padding:7px;border-radius:18px;background:#ffffffd9;border:1px solid #eef7fb;box-shadow:0 9px 25px #0a4e7820}.tabs button{padding:13px 8px;min-height:49px;border:1px solid transparent;border-radius:12px;color:#315a76;font-size:14px;font-weight:700;background:transparent;transition:background .15s,box-shadow .15s,transform .15s}.tabs button:hover{background:#e5f5fa;transform:translateY(-1px)}.tabs button.active{color:white;background:linear-gradient(110deg,#117ea9,#00a59f);border-color:transparent;box-shadow:0 6px 14px #018eae30}
+.panel{background:#fffffff1;border:1px solid #dfedf5;border-radius:20px;padding:25px;margin-bottom:18px;box-shadow:0 13px 30px #0b55721c}.panel h2{font-size:19px;line-height:1.4;color:#123a61;margin:0 0 16px;font-weight:800}.panel h2:first-letter{color:#137daa}.hint{font-size:12.5px;line-height:1.8;color:#657f94}.field{font-size:13px;font-weight:650;color:#385a71;gap:7px}input,select{min-height:39px;padding:9px 11px;border:1px solid #cbdce9;border-radius:9px;background:#fcfeff;color:#173a50;outline-color:#0baeb1}input:focus,select:focus{border-color:#24afbe;box-shadow:0 0 0 3px #1ab9bc23}.btn{font-weight:700;background:linear-gradient(120deg,#137ba4,#009ea4);border-radius:9px;padding:10px 15px;box-shadow:0 4px 11px #078dae21}.btn:hover{filter:brightness(1.04)}.btn.secondary{background:#e9f6fb;color:#126a84;border:1px solid #d0e7f0;box-shadow:none}.btn.danger{box-shadow:none}.buttons{gap:10px;margin:18px 0}.scroll{border:1px solid #e4edf4;border-radius:12px;overflow:auto;background:#fff}.data{font-size:13px}.data th{background:#e6f1f9;color:#244e6b;padding:12px 10px;font-weight:750}.data td{padding:10px;border-bottom:1px solid #eaf1f5;color:#28495c}.data tbody tr:nth-child(even){background:#f8fcfe}.data tbody tr:hover{background:#eefbfc}.data input,.data select{border-radius:8px}.pill,.tag{background:#e1f0f9;color:#255c81;border-radius:999px;padding:4px 9px;display:inline-block}.notice{border:1px solid #f7dfb4;background:#fffbf2;border-radius:10px;border-left:4px solid #e8af56;padding:13px 15px;line-height:1.7}.stats{gap:15px}.stat{padding:18px;border:1px solid #dceaf3;background:linear-gradient(145deg,#eef9fc,#e6f4fb);border-radius:13px}.stat b{font-size:26px;color:#075e82}.stat span{color:#54778a}.compliance-intro{border:1px solid #cce5f2;background:#eff9ff;border-radius:11px;border-left:4px solid #1686af}.compliance-alert{border-radius:11px}.foot{color:#486c7e;font-size:11.5px;line-height:1.85;padding:6px 3px}
+@media(max-width:850px){.hero-art{width:195px;transform:scale(.76);transform-origin:right center;margin-left:-40px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:13px}.wrap{padding:15px 12px}.panel{padding:17px}}
+@media(max-width:600px){.top{padding:0 16px}.top-inner{padding:14px 0 20px}.top h1{font-size:25px}.top-eyebrow{font-size:11px}.hero-main{min-height:0}.hero-art{display:none}.top p{font-size:12px}.hero-tags{gap:6px;margin-top:12px}.hero-tags span{font-size:11px;padding:4px 9px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px;border-radius:14px}.tabs button{min-height:44px;padding:9px 6px;font-size:12px}.formgrid,.stats,.catalog-form{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{border-radius:14px;padding:15px}.panel h2{font-size:17px}.stat b{font-size:21px}.scroll{margin:0 -2px}}
+@media(max-width:390px){.top h1{font-size:22px}.formgrid,.catalog-form{grid-template-columns:1fr}.hero-tags span{font-size:10px}}
+@media print{body{background:white}.hero-art,.hero-tags{display:none}.top{box-shadow:none}.panel{box-shadow:none}.tabs{display:none!important}}
 
-const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US');let kind='chilled',current=null;const key='hvac_water_pipe_offline_records_v1';let records=[];try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
-function lookup(){
- const raw=$('value').value,unit=$('unit').value,v=Number(raw);
- current=null;
- if(raw.trim()===''||!Number.isFinite(v)||v<0){
-  $('result').className='result empty';
-  $('result').innerHTML='<div class="minor">請輸入有效的非負數值進行查詢。</div>';
-  return;
- }
- const x=unit==='rt'?v:Math.ceil(v);
- const idx=unit==='gpm'?1:unit==='lpm'?3:4;
- const minidx=unit==='gpm'?0:2;
- const rows=data[kind];
- const originalIndex=rows.findIndex(r=>(unit==='rt'?r[4]!==null&&x<=r[4]:x>=r[minidx]&&x<=r[idx]));
- if(originalIndex<0){
-  $('result').className='result warn';
-  $('result').innerHTML='<b>超出原表可查詢範圍，或該區間缺少有效對應。</b><div class="minor">請確認輸入單位，或交由工程設計人員另行校核。</div>';
-  return;
- }
- const base=rows[originalIndex];
- // RT 僅在達到本級原表「RT 上限」時跨入下一個公稱管徑。
- // 例如 11 RT < 12 RT 上限 => 1-1/2"；12 RT = 上限 => 2"。
- // GPM、LPM 仍以原表區間為準，不做任何升級。
- const upgraded=unit==='rt' && base[4]!==null && x>=base[4];
- const finalIndex=upgraded?originalIndex+1:originalIndex;
- if(finalIndex>=rows.length){
-  $('result').className='result warn';
-  $('result').innerHTML='<b>RT 已達原表最後一級上限，表內沒有下一級管徑。</b><div class="minor">原始表格對應 '+formatPipeSize(base[5])+'，但表內沒有下一級可供建議。請依設計流量與壓降另行選管。</div>';
-  return;
- }
- const selected=rows[finalIndex];
- let caution='';
- if(upgraded&&kind==='head'&&selected[4]===null){
-  caution='<div class="minor">⚠️ 集水頭 '+formatPipeSize(selected[5])+' 的 RT 上限在原始表格中未提供；此處僅依指定的「RT 臨界值升一級」規則呈現，應另以 GPM/LPM 校核。</div>';
- }
- if(upgraded&&kind==='head'&&v>1228){
-  caution+='<div class="minor">⚠️ 原始集水頭 14 吋的 RT 上限空白；請確認原始 RT 對照是否足夠作為選管依據。</div>';
- }
- const note=upgraded?'<div class="minor">RT 已達本級上限 '+fmt(base[4])+'：原表 '+formatPipeSize(base[5])+' → <strong>升一級 '+formatPipeSize(selected[5])+'</strong></div>':unit==='rt'?'<div class="minor">RT 尚未達本級上限 '+fmt(base[4])+'，維持 '+formatPipeSize(selected[5])+'</div>':'';
- current={kind:names[kind],input:fmt(v)+' '+unit.toUpperCase(),size:selected[5]};
- $('result').className='result';
- $('result').innerHTML='<div class="minor">'+names[kind]+' · 查詢結果</div><div class="size">'+formatPipeSize(selected[5])+'</div>'+note+'<div class="minor">原始表格對應：'+fmt(base[0])+'～'+fmt(base[1])+' GPM ｜ '+fmt(base[2])+'～'+fmt(base[3])+' LPM ｜ RT 上限：'+(base[4]===null?'原表未提供':fmt(base[4]))+'</div>'+caution;
+@media(max-width:700px){
+  .top-inner{padding:12px 0 18px}
+  .top-eyebrow{flex-wrap:wrap;gap:8px;font-size:12px}
+  .top .version{margin-left:0}
+  .hero-main{display:block;min-height:auto}
+  .hero-art{display:none}
+  .hero-tags span{font-size:11px;padding:5px 10px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:6px}
+  .tabs button{min-height:46px;padding:11px 6px;border-radius:10px}
+  .buttons .btn{flex:1 1 calc(50% - 8px);min-width:140px}
+  .panel{border-radius:16px}
+  .scroll{margin-top:8px}
+}
+@media(max-width:520px){
+  .wrap{padding:12px 10px 26px}
+  .tabs{grid-template-columns:1fr 1fr}
+  .formgrid,.stats,.catalog-form{grid-template-columns:1fr!important}
+  .buttons .btn{flex:1 1 100%;width:100%}
+  input,select,.btn{font-size:16px}
+  .panel h2{font-size:18px}
+  .hint,.foot{font-size:12px}
+  .top h1{font-size:28px}
 }
 
-function drawTable(){document.getElementById('reference-size-heading').textContent=displayUnit()==='mm'?'建議管徑（DN／mm）':'建議管徑（吋）';const d=data[kind];$('tablelabel').textContent=names[kind]+' · '+d.length+' 筆';$('reference').innerHTML=d.map(r=>'<tr><td><b>'+formatPipeSize(r[5])+'</b></td><td>'+fmt(r[0])+' ～ '+fmt(r[1])+'</td><td>'+fmt(r[2])+' ～ '+fmt(r[3])+'</td><td>'+(r[4]===null?'未註明':fmt(r[4]))+'</td></tr>').join('')}
-function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch(e){alert('瀏覽器無法儲存紀錄。請使用匯出 CSV 保存。')}}
-function drawRecords(){ $('recordcount').textContent=records.length+' 筆';const tb=$('records');tb.innerHTML='';if(!records.length){tb.innerHTML='<tr><td colspan="4" class="muted">尚無紀錄</td></tr>';return}records.forEach((r,i)=>{let tr=document.createElement('tr');[r.kind,r.input,r.size].forEach((t,j)=>{let td=document.createElement('td');td.textContent=j===2&&inchToDN[t]?formatPipeSize(t):t;tr.appendChild(td)});let td=document.createElement('td'),bt=document.createElement('button');bt.textContent='刪除';bt.className='small';bt.onclick=()=>{records.splice(i,1);save();drawRecords()};td.appendChild(bt);tr.appendChild(td);tb.appendChild(tr)})}
-// 語音輸入只修改 RT 的數字欄位，其他查詢及資料不變。
-const VoiceRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recognition=null, listening=false;
-const voiceBtn=$('voice'), voiceHelp=$('voiceHelp');
-function showVoice(){const rt=$('unit').value==='rt';voiceBtn.style.display=rt?'inline-block':'none';voiceHelp.textContent=rt?'可說「一百二十噸」、「120噸」。如無法啟動，請使用手機鍵盤上的語音輸入鍵。':'切換到 RT 後可按麥克風說出噸數。';voiceHelp.classList.remove('error');}
-function chineseNumber(text){
- const digit={'零':0,'〇':0,'○':0,'洞':0,'一':1,'二':2,'兩':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
- const units={'十':10,'拾':10,'百':100,'佰':100,'千':1000,'仟':1000,'萬':10000,'万':10000};
- const chunk=t=>{let total=0,num=0,seen=false;for(const c of t){if(digit[c]!==undefined){num=digit[c];seen=true}else if(units[c]&&units[c]<10000){total+=(num||1)*units[c];num=0;seen=true}else{return null}}return seen?total+num:null};
- if(!text)return null;
- let str=text.replace(/[，,\s]/g,'').replace(/(冷凍|冷冻)?(噸數|吨数|噸|吨|RT|rt)/g,'').replace(/^(大約|大概|約|差不多)/g,'').trim();
- const arabic=str.match(/\d+(?:\.\d+)?/);if(arabic)return Number(arabic[0]);
- str=str.replace(/兩/g,'二').replace(/两/g,'二');
- const parts=str.split(/[點点\.]/);if(parts.length>2)return null;
- let main=parts[0];let value;
- if(/^[零〇○洞一二三四五六七八九]+$/.test(main)) value=Number([...main].map(c=>digit[c]).join(''));
- else if(main.includes('萬')||main.includes('万')){const seg=main.split(/[萬万]/);if(seg.length!==2)return null;const first=chunk(seg[0]);const second=seg[1]?chunk(seg[1]):0;value=first===null||second===null?null:first*10000+second;}
- else value=chunk(main);
- if(value===null||!Number.isFinite(value))return null;
- if(parts.length===2){let frac=[...parts[1]].map(c=>digit[c]);if(!frac.length||frac.some(x=>x===undefined))return null;value+=Number('0.'+frac.join(''));}
- return value;
+
+/* V1.8 one-space / multi-system capacity allocation */
+.alloc-intro{background:linear-gradient(120deg,#e8f8ff,#eafbf6);border:1px solid #bfe9e8;padding:14px 16px;border-radius:12px;margin:14px 0;line-height:1.75;color:#174d64;font-size:13px}
+.alloc-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 16px}.alloc-room{background:#f4f9fd;border:1px solid #dce9f1;border-radius:14px;padding:13px 14px;margin:14px 0}.alloc-room h3{margin:0 0 9px;font-size:16px;color:#154a6b}.alloc-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.alloc-meta span{font-size:12px}.alloc-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr 1.2fr 1.4fr 1fr 1fr 1fr auto;gap:9px;align-items:end;margin-top:10px}.alloc-grid .field{min-width:0}.alloc-grid select,.alloc-grid input{width:100%;min-width:0}.alloc-grid .btn{min-width:48px;padding:10px 8px}.alloc-total{font-weight:700;color:#1b6377}.alloc-status{font-size:12px;line-height:1.6;margin-top:10px}.system-table{min-width:840px}.system-table .btn{white-space:nowrap}.system-list .data{min-width:780px}.allocation-help{font-size:12px;color:#567486;line-height:1.75}.mini-badge{display:inline-block;padding:4px 10px;border-radius:100px;background:#e2f2fb;color:#215977;font-size:12px}.mini-badge.bad{background:#ffebeb;color:#a22}.mini-badge.ok{background:#d9f5e5;color:#087448}.alloc-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.alloc-summary>div{background:#f3fbfd;border:1px solid #d5edf0;border-radius:12px;padding:13px}.alloc-summary b{display:block;font-size:22px;margin-top:6px}.allocation-action{white-space:nowrap}
+@media(max-width:1100px){.alloc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.alloc-grid .allocation-action{align-self:end}}
+@media(max-width:620px){.alloc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.alloc-grid .field{font-size:12px}.alloc-grid .field.wide{grid-column:span 2}.alloc-summary{grid-template-columns:1fr}.alloc-room{padding:12px}.alloc-room h3{font-size:15px}}
+
+/* V1.8 連結率與HP試算，型錄日常隱藏 */
+.catalog-admin-entry{display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(110deg,#e9f9f9,#ecf3fc);border:1px solid #cae5ed;border-radius:14px;padding:14px 18px;margin:5px 0 18px}
+.catalog-admin-entry p{margin:5px 0 0}.hp-explainer{line-height:1.85;color:#244e64;background:#ebf7fa;border:1px solid #c5e3ec;border-left:4px solid #0e9ca7;padding:14px 17px;border-radius:12px;margin:12px 0 20px;font-size:13px}
+.hp-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.hp-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;background:#edf8fb;border:1px solid #d4e9f0;border-radius:12px;padding:13px;margin:10px 0}
+.hp-card>div{font-size:12px;color:#526e7f}.hp-card strong{display:block;font-size:18px;color:#096b82;margin-top:3px}
+.hp-alert{font-size:12px;color:#89510a;background:#fff7e8;padding:9px 12px;border-radius:8px;line-height:1.7}
+.hp-small{font-size:12px;color:#567585}.hp-draft{background:#fff9ed;border:1px solid #f3dfb6;border-radius:8px;padding:10px 12px;margin:7px 0;color:#805e24;font-size:12px;line-height:1.7}
+@media(max-width:720px){.hp-controls{grid-template-columns:1fr 1fr}.hp-card{grid-template-columns:1fr 1fr}.catalog-admin-entry{align-items:stretch;flex-direction:column}}
+@media(max-width:480px){.hp-controls{grid-template-columns:1fr}}
+
+.auto-outdoor-message{margin:12px 0;padding:12px 14px;border:1px solid #bce3da;border-radius:10px;background:#ebfaf5;font-size:13px;line-height:1.6}
+.auto-outdoor-message.warn{border-color:#f1d5a7;background:#fff8e9}
+
+/* V1.8: temperature comparison and clearly identified optional sensitivity model */
+.scenario-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0}.scenario-action{display:flex;flex-direction:column;justify-content:end;gap:7px}.scenario-summary{background:linear-gradient(120deg,#e6f5fc,#eafaf5);border:1px solid #bcdde9;padding:14px;border-radius:12px;margin:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.scenario-summary div{padding:8px}.scenario-summary small{display:block;color:#526d81;margin-bottom:5px}.scenario-summary strong{font-size:20px;color:#126b83}.scenario-note{background:#fff8e8;border:1px solid #f3db9c;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.7}.scenario-pos{color:#0c855e;font-weight:700}.scenario-neg{color:#bd6e17;font-weight:700}@media(max-width:720px){.scenario-controls,.scenario-summary{grid-template-columns:1fr}}
+
+/* V1.8 multi-system layout and visual grouping */
+.system-allocation-card{padding:13px;border:1px solid #d2e7f0;border-radius:13px;background:#fff;margin:12px 0;box-shadow:0 3px 12px #1057770a}
+.system-allocation-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 4px 12px;border-bottom:1px solid #e4f0f4;font-weight:750;color:#0f5273;font-size:14px}
+.system-allocation-heading span:last-child{font-size:12px;font-weight:600}
+.alloc-room .alloc-meta .btn{font-size:12px;padding:9px 11px}
+@media(max-width:650px){.system-allocation-card{padding:10px}.system-allocation-heading{display:flex;flex-direction:column;gap:5px}.alloc-room .alloc-meta .btn{flex:1 1 45%}}
+
+/* V1.8 bi-directional indoor-unit matching */
+.match-quick-help{border:1px solid #a9dce5;background:linear-gradient(120deg,#e9f7fc,#effcf8);padding:14px 16px;border-radius:12px;color:#1b5c73;font-size:13px;line-height:1.8;margin:12px 0 18px}
+.match-mode-note{display:block;font-size:11px;color:#527c91;line-height:1.45;margin-top:4px;min-height:16px}
+.match-reset{font-size:11px!important;margin-top:8px;padding:6px 8px!important;width:100%;box-shadow:none!important}
+.alloc-total{line-height:1.75}
+@media(max-width:700px){.match-quick-help{font-size:12px;padding:10px 12px}.match-mode-note{font-size:11px}}
+
+/* V1.8 per-space floors and floor level reporting */
+.floor-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;line-height:1.4;border-radius:8px;padding:4px 9px;color:#085a7a;background:#e2f3fa;border:1px solid #b9deeb;white-space:nowrap}
+.floor-input{min-width:86px!important;max-width:125px}
+.floor-overview{margin-bottom:18px;padding:14px;border-radius:14px;border:1px solid #d8e8f1;background:#f6fbfe}
+.floor-overview h3{font-size:15px;color:#174e69;margin:0 0 10px}
+.floor-report{min-width:590px}
+.floor-report td{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.floor-input{min-width:76px!important}.floor-overview{padding:10px}}
+
+/* V1.8 balancing controls and visible load feedback */
+.btn-balance-on{background:#0b7d82!important;color:#fff!important;border:1px solid #0b8b8b!important;box-shadow:none!important}
+.alloc-room .allocation-help{font-size:12px;line-height:1.65;color:#527285}
+.alloc-room input[type=number]:focus{border-color:#05a8a9;box-shadow:0 0 0 3px #04a8a924}
+</style><meta name="theme-color" content="#083765"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="空調負荷選機"><meta name="application-name" content="空調負荷選機"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=3"><link rel="manifest" href="./manifest.webmanifest"></head><body><header class="top"><div class="top-inner"><div class="top-eyebrow"><span class="snowflake">❄</span> 空調工程計算平台 <span class="top-divider">│</span> 智慧工程設計工具 <span class="version">V1.8</span></div><div class="hero-main"><div class="hero-copy"><div class="hero-icon">▣ <span>﹏</span></div><h1>空調負荷計算 <span class="hero-multiply">×</span> 多廠牌選機</h1><p>從空間負荷計算、廠牌型錄匹配到設備數量統計，一站完成初步空調系統規劃。</p><div class="hero-tags"><span>✓ 分離式</span><span>✓ VRV / VRF</span><span>✓ 冰水系統</span><span>✓ 多廠牌型錄</span><span>✓ 26°C 節能提醒</span></div></div><div class="hero-art" aria-hidden="true"><div class="air-unit"><i></i><i></i><i></i><b>HVAC</b></div><div class="fan-unit"><div class="fan-circle">✳</div><div class="fan-circle">✳</div></div><div class="flow-lines"></div></div></div></div></header><main class="wrap"><div class="tabs" role="navigation" aria-label="主要功能分頁"><button class="active" data-tab="rooms">▦ &nbsp;空間與負荷</button><button data-tab="match">▱ &nbsp;系統選機</button><button data-tab="compliance">♧ &nbsp;節能法規檢核</button><button data-tab="report">▥ &nbsp;統計與匯出</button></div>
+<section id="rooms" class="panel"><h2>01　案件與空間負荷</h2><div class="formgrid"><label class="field">案件名稱<input id="project" placeholder="例如：○○辦公室空調改善"></label><label class="field">新增空間預設樓層<input id="floor" placeholder="例如：2F"></label><label class="field">面積單位<select id="areaUnit"><option value="ping">坪</option><option value="m2">m²</option></select></label><label class="field">負荷單位<select id="loadUnit"><option value="kcal">kcal/h／坪或m²</option><option value="kw">kW／坪或m²</option></select></label></div><div class="notice">設計負荷與設備型錄應採相同設計條件。初版採用原表 1 kW ≈ 860 kcal/h；原表冰水容量以 1 RT = 3000 kcal/h 計，僅供延續原計算方式。<br><b>多系統配置：</b>本頁的系統類別、廠牌、系統編號為新空間的預設值；一個空間要分配 S1／S2 或不同類別，請按最右側「配置系統」，在下一頁設定每套配機的分配負荷與室外機。</div><div class="buttons"><button class="btn" onclick="addRoom()">＋ 新增空間</button><button class="btn secondary" onclick="duplicateLast()">複製上一筆</button></div><div class="scroll"><table class="data"><thead><tr><th>樓層／區域</th><th>室名</th><th>面積</th><th>負荷密度</th><th>預設系統類別</th><th>預設廠牌</th><th>預設編號</th><th>負荷 kW</th><th>負荷 kcal/h</th><th>操作</th></tr></thead><tbody id="roomRows"></tbody></table></div><datalist id="floorSuggestions"><option value="B2"><option value="B1"><option value="1F"><option value="2F"><option value="3F"><option value="4F"><option value="5F"><option value="RF"></datalist><p class="hint">同一案件可分別輸入 B1／1F／2F／3F 等樓層。上方樓層欄位僅作為「新增空間」的預設值；每筆空間的樓層可以獨立修改。</p></section>
+<section id="match" class="panel hidden"><h2>02　自動選機及手動指定</h2><p class="hint">第一頁輸入面積與熱負荷後，先選廠牌，系統會依該廠牌自動選出符合需求的最小型錄冷房能力與機型；也可手動改選機型、冷房 kW 或台數。更換廠牌／機型會清除該筆手動 kW，重新讀取型錄。系統編號用於 VRF 外機分組。</p><div class="scroll"><table class="data"><thead><tr><th>室名／系統</th><th>需求 kW</th><th>先選廠牌</th><th>建議／指定室內機</th><th>單台冷房 kW（可手改）</th><th>台數</th><th>總容量 kW</th><th>容量裕度 %</th><th>判斷</th></tr></thead><tbody id="matchRows"></tbody></table></div><h2 style="margin-top:24px">VRV / VRF 室外機分組</h2><p class="hint">請在下面輸入各系統室外機的「型錄額定冷房能力 kW」，即可計算室內機額定容量總和／室外機額定容量的名目連結率。此值不是廠牌的實際能力修正或可連接性保證。</p><div class="scroll"><table class="data"><thead><tr><th>系統編號</th><th>室內機額定合計 kW</th><th>外機型號（手填）</th><th>外機額定 kW</th><th>名目連結率</th><th>狀態</th></tr></thead><tbody id="outdoorRows"></tbody></table></div></section>
+<section id="catalog" class="panel hidden"><button class="btn secondary" onclick="closeCatalogAdmin()" style="float:right">← 返回統計報表</button><h2>型錄資料庫｜管理模式</h2><p class="hint">已整合五份型錄部分已核對的具體機型及冷房 kW，並保留原 Excel 示範容量。每筆標示來源年度及頁碼；型錄尚未全部逐項建檔。正式型錄可逐筆新增，亦可透過 CSV 大量匯入。冰水原表僅有風量級，未填實際冷房能力前不會參與自動選機。</p><div class="catalog-form"><label class="field">廠牌<input id="cbrand" placeholder="例：大金"></label><label class="field">系統<select id="ctype"><option>分離式</option><option>VRF</option><option>冰水</option></select></label><label class="field">系列<input id="cseries" placeholder="例：吊隱式"></label><label class="field">型號<input id="cmodel" placeholder="完整型號"></label><label class="field">額定冷房能力 kW<input type="number" id="ckw" min="0" step="0.01" placeholder="例如 5.6"></label><label class="field">風量 CMH（選填）<input type="number" id="cair" min="0" placeholder="例如 800"></label></div><div class="buttons"><button class="btn" onclick="addCatalog()">＋ 新增型錄規格</button><button class="btn secondary" onclick="document.getElementById('csvFile').click()">匯入型錄 CSV</button><button class="btn secondary" onclick="catalogTemplate()">下載 CSV 範本</button><input id="csvFile" type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></div><div class="formgrid" style="margin:12px 0"><label class="field">查詢廠牌或型號<input id="csearch" oninput="renderCatalog()" placeholder="輸入關鍵字"></label><label class="field">篩選類別<select id="cfilter" onchange="renderCatalog()"><option value="">全部</option><option>分離式</option><option>VRF</option><option>冰水</option></select></label></div><div class="scroll"><table class="data"><thead><tr><th>廠牌</th><th>系統</th><th>系列</th><th>型號</th><th>能力 kW</th><th>風量 CMH</th><th>備註</th><th>操作</th></tr></thead><tbody id="catalogRows"></tbody></table></div></section>
+<section id="compliance" class="panel hidden"><h2>05　2026 節能法規與設計溫度檢核</h2>
+<div class="compliance-intro"><b>適用原則：</b>指定的供公眾出入營業場所，室內冷氣平均溫度原則上不得低於 <b>26°C</b>，但有法定例外。這是<b>營運／現場檢查</b>規範，不是規定所有工程都必須以 26°C 做冷房負荷設計。此頁是設計階段的提醒，不代表官方檢驗或合規認證。</div>
+<div class="formgrid" style="margin-top:16px"><label class="field">案件營業場所適用狀態<select id="lawScope" onchange="updateCompliance('lawScope',this.value)"><option value="unknown">尚未確認適用</option><option value="designated">屬指定營業場所</option><option value="other">非指定營業場所／其他用途</option></select></label><label class="field">設計用室內溫度參考 °C<input type="number" id="lawDefaultTemp" min="10" max="40" step="0.5" onchange="updateCompliance('lawDefaultTemp',this.value)"></label><label class="field">適用場所類別<input id="lawVenue" placeholder="例如：辦公室、餐館、量販店" onchange="updateCompliance('lawVenue',this.value)"></label><label class="field">法規覆核人員／備註<input id="lawReviewer" placeholder="記錄覆核人員或說明" onchange="updateCompliance('lawReviewer',this.value)"></label></div>
+<div class="compliance-alert"><b>例外情形（應依現場事實認定）：</b>室外溫度低於 26°C；室外相對濕度高於 85%；餐館／附設餐廳指定時段；運動、健身、舞蹈、表演或沐浴活動期間；旅館客房入住期間。例外不等於永久豁免。<br><b>檢查方式：</b>依各單一空調空間取樣，量測平均室溫；作業要點規定平均值容許誤差 1°C，這是現場判定程序，<b>不是設計溫度可以直接設為 25°C 的許可</b>。</div>
+<h2>設計溫度與冷房負荷情境比較</h2><p class="hint">調整溫度後會立即顯示溫差與法規判斷；要估算負荷變動，請輸入有工程依據的「每升高 1°C 減少的顯熱負荷 kW」。未輸入時不會捏造新的負荷值，也不會擅自修改既有選機。</p><div id="scenarioControls" class="scenario-controls"><label class="field">原始負荷採用的參考室溫 °C<input type="number" id="scenarioBaseTemp" value="26" min="10" max="40" step="0.5" onchange="updateScenarioBase(this.value)"></label><label class="field">全案顯熱溫差敏感度（kW／°C，選填）<input type="number" id="scenarioSlope" min="0" step="0.01" placeholder="需有工程計算依據" onchange="updateScenarioSlope(this.value)"></label><div class="scenario-action"><button class="btn secondary" onclick="applyProjectTemp()">將上方溫度套用各空間</button><span class="hint">只更改設計溫度，不改原負荷及設備</span></div></div><div class="scenario-summary" id="scenarioSummary"></div>
+<div class="scroll"><table class="data"><thead><tr><th>樓層</th><th>室名</th><th>系統</th><th>設計室溫 °C</th><th>與基準差 °C</th><th>原始負荷 kW</th><th>試算負荷 kW</th><th>負荷差異</th><th>提示／檢核</th></tr></thead><tbody id="lawRoomRows"></tbody></table></div>
+<div id="lawSummary" class="notice"></div>
+<h2>法規條文與設計檢核</h2><div class="rule-links"><b>主要依據：</b><br><a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0130002">能源管理法（115/09/23 修正）</a>：第 8 條、第 19-1 條、第 21 條、第 24 條。<br><a target="_blank" rel="noopener" href="https://law.moea.gov.tw/LawContent.aspx?id=FL070645">室內冷氣溫度限值現場檢查程序作業要點</a>：限值、適用對象、例外及測量程序；115/04/16 修正，115/10/27 另公告修正檢查表單。<br><b>罰則提醒：</b>違反節約能源規定經限期改善仍未改善，依第 21 條可處 10–50 萬元；規避、妨礙、拒絕檢查或提供不實資料，依第 24 條可處 15–75 萬元，均須依實際法定構成要件與程序判斷。<br>本頁顯示的是設計階段風險提醒，最終仍須確認現行公告、指定用戶類型、現場例外與正式檢測結果。</div>
+</section>
+<section id="report" class="panel hidden"><h2>04　案件統計與報表</h2><div class="catalog-admin-entry"><div><strong>型錄資料庫｜背景維護</strong><p class="hint">型錄仍會自動提供室內外機選型；日常設計不顯示繁雜規格表，需要更新資料時才展開。</p></div><button class="btn secondary" onclick="openCatalogAdmin()">⚙ 開啟型錄資料庫</button></div><div class="stats" id="stats"></div><div id="systemReport" style="margin-top:20px"></div><div id="hpReport" style="margin-top:20px"></div><div class="buttons"><button class="btn" onclick="downloadCSV()">匯出選機清單 CSV</button><button class="btn secondary" onclick="downloadJSON()">備份整個案件 JSON</button><button class="btn secondary" onclick="document.getElementById('jsonFile').click()">匯入案件備份</button><button class="btn secondary" onclick="window.print()">列印報表</button><input id="jsonFile" type="file" accept=".json" hidden onchange="importJSON(this)"></div></section><p id="notice"></p><p class="foot">型錄已核對規格屬於初步選機；多聯室內外機配對、管長、能力修正及允許連結率仍未自動認證。萬士益2024與2025為不同年度型錄，不能自行混搭。 本工具目前是單機瀏覽器試用版：資料使用此瀏覽器 localStorage 儲存，並非伺服器雲端資料庫；換電腦／清除瀏覽器資料可能遺失，請定期匯出備份。正式線上版需另行部署網站、帳號與共用資料庫。2026 節能法規：指定營業場所營運時室內平均冷氣溫度原則不得低於 26°C（有法定例外），設計溫度與現場實測值必須區分；請使用「節能法規檢核」頁面。 操作：第一頁先選廠牌，第二頁自動匹配，亦可修改機型、冷房 kW 與台數。手改 kW 僅影響該空間，不修改正式型錄。型錄匹配僅為初步建議，VRF 配管、容量修正、允許連結率，以及冰水系統盤管、風量、機外靜壓等均須以實際廠牌技術資料與工程設計覆核。</p></main>
+<script>const SEED=[{"id": "official1", "brand": "萬士益", "type": "分離式", "series": "2025 鼎極 TH 壁掛", "model": "RA-28TH32M", "kw": 2.8, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 4, "note": "2025 型錄 P.4｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official2", "brand": "萬士益", "type": "分離式", "series": "2025 鼎極 TH 壁掛", "model": "RA-36TH32M", "kw": 3.6, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 4, "note": "2025 型錄 P.4｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official3", "brand": "萬士益", "type": "分離式", "series": "2025 鼎極 TH 壁掛", "model": "RA-41TH32M", "kw": 4.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 4, "note": "2025 型錄 P.4｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official4", "brand": "萬士益", "type": "分離式", "series": "2025 鼎極 TH 壁掛", "model": "RA-50TH32M", "kw": 5.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 4, "note": "2025 型錄 P.4｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official5", "brand": "萬士益", "type": "分離式", "series": "2025 鼎極 TH 壁掛", "model": "RA-63TH32M", "kw": 6.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 4, "note": "2025 型錄 P.4｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official6", "brand": "萬士益", "type": "分離式", "series": "2025 鼎極 TH 壁掛", "model": "RA-72TH32M", "kw": 7.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 4, "note": "2025 型錄 P.4｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official7", "brand": "萬士益", "type": "分離式", "series": "2025 尊榮 NH 壁掛", "model": "RA-28NH32", "kw": 2.8, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 5, "note": "2025 型錄 P.5｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official8", "brand": "萬士益", "type": "分離式", "series": "2025 尊榮 NH 壁掛", "model": "RA-36NH32", "kw": 3.7, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 5, "note": "2025 型錄 P.5｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official9", "brand": "萬士益", "type": "分離式", "series": "2025 尊榮 NH 壁掛", "model": "RA-41NH32", "kw": 4.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 5, "note": "2025 型錄 P.5｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official10", "brand": "萬士益", "type": "分離式", "series": "2025 尊榮 NH 壁掛", "model": "RA-50NH32", "kw": 5.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 5, "note": "2025 型錄 P.5｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official11", "brand": "萬士益", "type": "分離式", "series": "2025 尊榮 NH 壁掛", "model": "RA-72NH32", "kw": 7.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 5, "note": "2025 型錄 P.5｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official12", "brand": "萬士益", "type": "分離式", "series": "2025 尊榮 NH 壁掛", "model": "RA-85NH32", "kw": 8.6, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 5, "note": "2025 型錄 P.5｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official13", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-28PHN32", "kw": 2.8, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official14", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-36PHN32", "kw": 3.6, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official15", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-41PHN32", "kw": 4.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official16", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-50PHN32", "kw": 5.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official17", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-63PHN32", "kw": 6.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official18", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-72PHN32", "kw": 7.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official19", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-80PHN32", "kw": 8.0, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official20", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-28PC32", "kw": 2.8, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official21", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-36PC32", "kw": 3.6, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official22", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-41PC32", "kw": 4.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official23", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-50PC32", "kw": 5.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official24", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-63PC32", "kw": 6.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official25", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-72PC32", "kw": 7.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official26", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-80PC32", "kw": 8.0, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official27", "brand": "萬士益", "type": "分離式", "series": "2025 超值 SC 壁掛", "model": "RA-28SC32", "kw": 2.8, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official28", "brand": "萬士益", "type": "分離式", "series": "2025 超值 SC 壁掛", "model": "RA-36SC32", "kw": 3.6, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official29", "brand": "萬士益", "type": "分離式", "series": "2025 超值 SC 壁掛", "model": "RA-41SC32", "kw": 4.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official30", "brand": "萬士益", "type": "分離式", "series": "2025 超值 SC 壁掛", "model": "RA-50SC32", "kw": 5.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official31", "brand": "萬士益", "type": "分離式", "series": "2025 超值 SC 壁掛", "model": "RA-72SC32", "kw": 7.4, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official32", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-28TC", "kw": 2.8, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official33", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-36TC", "kw": 3.6, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official34", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-41TC", "kw": 4.4, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official35", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-50TC", "kw": 5.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official36", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-63TC", "kw": 6.3, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official37", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-72TC", "kw": 7.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official38", "brand": "萬士益", "type": "分離式", "series": "2025 超級 TC 壁掛", "model": "RA-85TC", "kw": 8.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 8, "note": "2025 型錄 P.8｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official39", "brand": "萬士益", "type": "分離式", "series": "2025 超級 MSN 壁掛", "model": "RA-100MSN", "kw": 10.1, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 9, "note": "2025 型錄 P.9｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official40", "brand": "萬士益", "type": "分離式", "series": "2025 超級 MSN 壁掛", "model": "RA-112MSN", "kw": 11.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 9, "note": "2025 型錄 P.9｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official41", "brand": "萬士益", "type": "分離式", "series": "2025 超級 MSN 壁掛", "model": "RA-140MSN", "kw": 14.1, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 9, "note": "2025 型錄 P.9｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official42", "brand": "萬士益", "type": "分離式", "series": "2025 超級 MSN 壁掛", "model": "RA-160MSN", "kw": 16.0, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 9, "note": "2025 型錄 P.9｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official43", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-85PHN32", "kw": 8.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official44", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PHN 壁掛", "model": "RA-90PHN32", "kw": 9.0, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official45", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-85PC32", "kw": 8.5, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official46", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PC 壁掛", "model": "RA-90PC32", "kw": 9.0, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 7, "note": "2025 型錄 P.7｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official47", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PH 壁掛", "model": "RA-100PH32", "kw": 10.1, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official48", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PH 壁掛", "model": "RA-112PH32", "kw": 11.2, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official49", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PH 壁掛", "model": "RA-140PH32", "kw": 14.1, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official50", "brand": "萬士益", "type": "分離式", "series": "2025 旗艦 PH 壁掛", "model": "RA-160PH32", "kw": 16.0, "airflow": "", "year": 2025, "role": "室內機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 6, "note": "2025 型錄 P.6｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official51", "brand": "萬士益", "type": "VRF", "series": "2025 小多聯 MRV 室外機", "model": "MRV-052NH32", "kw": 5.2, "airflow": "", "year": 2025, "role": "室外機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 10, "note": "2025 型錄 P.10｜小多聯室外機；需依原廠配對表檢查可連接室內機"}, {"id": "official52", "brand": "萬士益", "type": "VRF", "series": "2025 小多聯 MRV 室外機", "model": "MRV-074NH32", "kw": 7.4, "airflow": "", "year": 2025, "role": "室外機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 10, "note": "2025 型錄 P.10｜小多聯室外機；需依原廠配對表檢查可連接室內機"}, {"id": "official53", "brand": "萬士益", "type": "VRF", "series": "2025 小多聯 MRV 室外機", "model": "MRV-085NH32", "kw": 8.5, "airflow": "", "year": 2025, "role": "室外機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 10, "note": "2025 型錄 P.10｜小多聯室外機；需依原廠配對表檢查可連接室內機"}, {"id": "official54", "brand": "萬士益", "type": "VRF", "series": "2025 小多聯 MRV 室外機", "model": "MRV-105NH32", "kw": 10.5, "airflow": "", "year": 2025, "role": "室外機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 10, "note": "2025 型錄 P.10｜小多聯室外機；需依原廠配對表檢查可連接室內機"}, {"id": "official55", "brand": "萬士益", "type": "VRF", "series": "2025 小多聯 MRV 室外機", "model": "MRV-130NH32", "kw": 13.0, "airflow": "", "year": 2025, "role": "室外機", "source": "萬士益114年摺頁型錄0409(縮小版).pdf", "page": 10, "note": "2025 型錄 P.10｜小多聯室外機；需依原廠配對表檢查可連接室內機"}, {"id": "official56", "brand": "萬士益", "type": "VRF", "series": "2024 HMD 落地室內機", "model": "RXV-120HMD", "kw": 11.2, "airflow": "", "year": 2024, "role": "室內機", "source": "萬士益113年度商用空調型錄.pdf", "page": 10, "note": "2024 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official57", "brand": "萬士益", "type": "VRF", "series": "2024 HMD 落地室內機", "model": "RXV-140HMD", "kw": 14.0, "airflow": "", "year": 2024, "role": "室內機", "source": "萬士益113年度商用空調型錄.pdf", "page": 10, "note": "2024 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official58", "brand": "萬士益", "type": "VRF", "series": "2024 HMD 落地室內機", "model": "RXV-160HMD", "kw": 16.0, "airflow": "", "year": 2024, "role": "室內機", "source": "萬士益113年度商用空調型錄.pdf", "page": 10, "note": "2024 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official59", "brand": "三菱重工", "type": "分離式", "series": "2025 未來 ZSXT 壁掛", "model": "DXK25ZSXT2-W", "kw": 2.5, "airflow": "", "year": 2025, "role": "室內機", "source": "三菱重工_2025_分離式Catalog.pdf", "page": 10, "note": "2025 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official60", "brand": "三菱重工", "type": "分離式", "series": "2025 未來 ZSXT 壁掛", "model": "DXK35ZSXT2-W", "kw": 3.5, "airflow": "", "year": 2025, "role": "室內機", "source": "三菱重工_2025_分離式Catalog.pdf", "page": 10, "note": "2025 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official61", "brand": "三菱重工", "type": "分離式", "series": "2025 未來 ZSXT 壁掛", "model": "DXK41ZSXT2-W", "kw": 4.1, "airflow": "", "year": 2025, "role": "室內機", "source": "三菱重工_2025_分離式Catalog.pdf", "page": 10, "note": "2025 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official62", "brand": "三菱重工", "type": "分離式", "series": "2025 未來 ZSXT 壁掛", "model": "DXK50ZSXT2-W", "kw": 5.0, "airflow": "", "year": 2025, "role": "室內機", "source": "三菱重工_2025_分離式Catalog.pdf", "page": 10, "note": "2025 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official63", "brand": "三菱重工", "type": "分離式", "series": "2025 未來 ZSXT 壁掛", "model": "DXK60ZSXT2-W", "kw": 6.1, "airflow": "", "year": 2025, "role": "室內機", "source": "三菱重工_2025_分離式Catalog.pdf", "page": 10, "note": "2025 型錄 P.10｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official64", "brand": "大金", "type": "分離式", "series": "2023 橫綱 V 壁掛", "model": "FTXM22VVLT", "kw": 2.2, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official65", "brand": "大金", "type": "分離式", "series": "2023 橫綱 V 壁掛", "model": "FTXM28VVLT", "kw": 2.8, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official66", "brand": "大金", "type": "分離式", "series": "2023 橫綱 V 壁掛", "model": "FTXM36VVLT", "kw": 3.5, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official67", "brand": "大金", "type": "分離式", "series": "2023 橫綱 V 壁掛", "model": "FTXM41VVLT", "kw": 4.1, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official68", "brand": "大金", "type": "分離式", "series": "2023 橫綱 V 壁掛", "model": "FTXM50VVLT", "kw": 5.0, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official69", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV22XVLT", "kw": 2.2, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official70", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV28XVLT", "kw": 2.8, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official71", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV41XVLT", "kw": 4.1, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official72", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV50XVLT", "kw": 5.0, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official73", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV60XVLT", "kw": 6.0, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official74", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV71XVLT", "kw": 7.2, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official75", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV80XVLT", "kw": 8.0, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official76", "brand": "大金", "type": "分離式", "series": "2023 橫綱 X 壁掛", "model": "FTXV90XVLT", "kw": 8.7, "airflow": "", "year": 2023, "role": "室內機", "source": "2023大金型錄.pdf", "page": 49, "note": "2023 型錄 P.49｜型錄額定冷房能力；選機仍需核對配對及運轉條件"}, {"id": "official77", "brand": "大金", "type": "VRF", "series": "2023 家用小型多聯室外機", "model": "2MXP50TVLT", "kw": 5.0, "airflow": "", "year": 2023, "role": "室外機", "source": "2023大金型錄.pdf", "page": 52, "note": "2023 型錄 P.52｜家用多聯室外機，非商用 VRV H；必須按配對表核對"}, {"id": "official78", "brand": "大金", "type": "VRF", "series": "2023 家用小型多聯室外機", "model": "2MXP85WVLT", "kw": 8.5, "airflow": "", "year": 2023, "role": "室外機", "source": "2023大金型錄.pdf", "page": 52, "note": "2023 型錄 P.52｜家用多聯室外機，非商用 VRV H；必須按配對表核對"}, {"id": "official79", "brand": "大金", "type": "VRF", "series": "2023 家用小型多聯室外機", "model": "2MXM56RVLT", "kw": 5.6, "airflow": "", "year": 2023, "role": "室外機", "source": "2023大金型錄.pdf", "page": 52, "note": "2023 型錄 P.52｜家用多聯室外機，非商用 VRV H；必須按配對表核對"}, {"id": "official80", "brand": "大金", "type": "VRF", "series": "2023 家用小型多聯室外機", "model": "2MXM75RVLT", "kw": 7.2, "airflow": "", "year": 2023, "role": "室外機", "source": "2023大金型錄.pdf", "page": 52, "note": "2023 型錄 P.52｜家用多聯室外機，非商用 VRV H；必須按配對表核對"}, {"id": "official81", "brand": "大金", "type": "VRF", "series": "2023 家用小型多聯室外機", "model": "3MXM90RVLT", "kw": 8.5, "airflow": "", "year": 2023, "role": "室外機", "source": "2023大金型錄.pdf", "page": 52, "note": "2023 型錄 P.52｜家用多聯室外機，非商用 VRV H；必須按配對表核對"}, {"id": "official82", "brand": "大金", "type": "VRF", "series": "2023 家用小型多聯室外機", "model": "4MXM110RVLT", "kw": 10.5, "airflow": "", "year": 2023, "role": "室外機", "source": "2023大金型錄.pdf", "page": 52, "note": "2023 型錄 P.52｜家用多聯室外機，非商用 VRV H；必須按配對表核對"}, {"id": "official83", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ8AYLT", "kw": 22.4, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official84", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ10AYLT", "kw": 28.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official85", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ12AYLT", "kw": 33.5, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official86", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ14AYLT", "kw": 40.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official87", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ16AYLT", "kw": 45.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official88", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ18AYLT", "kw": 50.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official89", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ20AYLT", "kw": 54.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 24, "note": "2020 型錄 P.24｜商用 VRV H；配對/修正須另行審核"}, {"id": "official90", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ22ANYLT", "kw": 61.5, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official91", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ24ANYLT", "kw": 67.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official92", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ26ANYLT", "kw": 73.5, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official93", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ28ANYLT", "kw": 78.5, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official94", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ30ANYLT", "kw": 85.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official95", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ32ANYLT", "kw": 90.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official96", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ34ANYLT", "kw": 95.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 25, "note": "2020 型錄 P.25｜商用 VRV H；配對/修正須另行審核"}, {"id": "official97", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ36ANYLT", "kw": 100.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 26, "note": "2020 型錄 P.26｜商用 VRV H；配對/修正須另行審核"}, {"id": "official98", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ38ANYLT", "kw": 104.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 26, "note": "2020 型錄 P.26｜商用 VRV H；配對/修正須另行審核"}, {"id": "official99", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ40ANYLT", "kw": 108.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 26, "note": "2020 型錄 P.26｜商用 VRV H；配對/修正須另行審核"}, {"id": "official100", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ42ANYLT", "kw": 117.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 26, "note": "2020 型錄 P.26｜商用 VRV H；配對/修正須另行審核"}, {"id": "official101", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ44ANYLT", "kw": 121.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 26, "note": "2020 型錄 P.26｜商用 VRV H；配對/修正須另行審核"}, {"id": "official102", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ46ANYLT", "kw": 130.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 26, "note": "2020 型錄 P.26｜商用 VRV H；配對/修正須另行審核"}, {"id": "official103", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ48ANYLT", "kw": 135.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "official104", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ50ANYLT", "kw": 140.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "official105", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ52ANYLT", "kw": 145.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "official106", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ54ANYLT", "kw": 150.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "official107", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ56ANYLT", "kw": 154.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "official108", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ58ANYLT", "kw": 158.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "official109", "brand": "大金", "type": "VRF", "series": "2020 VRV H RXYQ-A 室外機", "model": "RXYQ60ANYLT", "kw": 162.0, "airflow": "", "year": 2020, "role": "室外機", "source": "2020年 VRV H 電子版型錄.pdf", "page": 27, "note": "2020 型錄 P.27｜商用 VRV H；配對/修正須另行審核"}, {"id": "cat1", "brand": "萬士益", "type": "分離式", "series": "R410 吊隱", "model": "容量級 2.8 kW（型號待補）", "kw": 2.8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat2", "brand": "萬士益", "type": "分離式", "series": "R410 吊隱", "model": "容量級 4.1 kW（型號待補）", "kw": 4.1, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat3", "brand": "萬士益", "type": "分離式", "series": "R410 吊隱", "model": "容量級 5 kW（型號待補）", "kw": 5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat4", "brand": "萬士益", "type": "分離式", "series": "R410 吊隱", "model": "容量級 7.2 kW（型號待補）", "kw": 7.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat5", "brand": "萬士益", "type": "分離式", "series": "R410 吊隱", "model": "容量級 8.5 kW（型號待補）", "kw": 8.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat6", "brand": "萬士益", "type": "分離式", "series": "R410 吊隱", "model": "容量級 9 kW（型號待補）", "kw": 9, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat7", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 2.8 kW（型號待補）", "kw": 2.8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat8", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 4.1 kW（型號待補）", "kw": 4.1, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat9", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 5 kW（型號待補）", "kw": 5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat10", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 7.2 kW（型號待補）", "kw": 7.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat11", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 8.5 kW（型號待補）", "kw": 8.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat12", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 9 kW（型號待補）", "kw": 9, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat13", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 10 kW（型號待補）", "kw": 10, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat14", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 11.2 kW（型號待補）", "kw": 11.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat15", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 14 kW（型號待補）", "kw": 14, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat16", "brand": "萬士益", "type": "分離式", "series": "R32 吊隱", "model": "容量級 16 kW（型號待補）", "kw": 16, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat17", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 2.8 kW（型號待補）", "kw": 2.8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat18", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 3.6 kW（型號待補）", "kw": 3.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat19", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 4.5 kW（型號待補）", "kw": 4.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat20", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 5.6 kW（型號待補）", "kw": 5.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat21", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 7.1 kW（型號待補）", "kw": 7.1, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat22", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 8 kW（型號待補）", "kw": 8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat23", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 9 kW（型號待補）", "kw": 9, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat24", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 11.2 kW（型號待補）", "kw": 11.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat25", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 14 kW（型號待補）", "kw": 14, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat26", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 16 kW（型號待補）", "kw": 16, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat27", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 22.4 kW（型號待補）", "kw": 22.4, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat28", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 28 kW（型號待補）", "kw": 28, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat29", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 33.5 kW（型號待補）", "kw": 33.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat30", "brand": "萬士益", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 40 kW（型號待補）", "kw": 40, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat31", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 2.8 kW（型號待補）", "kw": 2.8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat32", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 3.6 kW（型號待補）", "kw": 3.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat33", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 4.5 kW（型號待補）", "kw": 4.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat34", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 5.6 kW（型號待補）", "kw": 5.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat35", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 7.1 kW（型號待補）", "kw": 7.1, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat36", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 8 kW（型號待補）", "kw": 8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat37", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 9 kW（型號待補）", "kw": 9, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat38", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 11.2 kW（型號待補）", "kw": 11.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat39", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 14 kW（型號待補）", "kw": 14, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat40", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 16 kW（型號待補）", "kw": 16, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat41", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 22.4 kW（型號待補）", "kw": 22.4, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat42", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 28 kW（型號待補）", "kw": 28, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat43", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 33.5 kW（型號待補）", "kw": 33.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat44", "brand": "萬士益", "type": "VRF", "series": "大商空 VRV 吊隱", "model": "容量級 40 kW（型號待補）", "kw": 40, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat45", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 2.2 kW（型號待補）", "kw": 2.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat46", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 2.8 kW（型號待補）", "kw": 2.8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat47", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 3.6 kW（型號待補）", "kw": 3.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat48", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 4.5 kW（型號待補）", "kw": 4.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat49", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 5.6 kW（型號待補）", "kw": 5.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat50", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 7.1 kW（型號待補）", "kw": 7.1, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat51", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 9 kW（型號待補）", "kw": 9, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat52", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 11.2 kW（型號待補）", "kw": 11.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat53", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 14 kW（型號待補）", "kw": 14, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat54", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 16 kW（型號待補）", "kw": 16, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat55", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 22.4 kW（型號待補）", "kw": 22.4, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat56", "brand": "三菱", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 28 kW（型號待補）", "kw": 28, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat57", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 2.2 kW（型號待補）", "kw": 2.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat58", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 2.8 kW（型號待補）", "kw": 2.8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat59", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 3.6 kW（型號待補）", "kw": 3.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat60", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 4.5 kW（型號待補）", "kw": 4.5, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat61", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 5.6 kW（型號待補）", "kw": 5.6, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat62", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 7.1 kW（型號待補）", "kw": 7.1, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat63", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 8 kW（型號待補）", "kw": 8, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat64", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 9 kW（型號待補）", "kw": 9, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat65", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 11.2 kW（型號待補）", "kw": 11.2, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat66", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 14 kW（型號待補）", "kw": 14, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat67", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 16 kW（型號待補）", "kw": 16, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat68", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 22.4 kW（型號待補）", "kw": 22.4, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat69", "brand": "開利", "type": "VRF", "series": "VRV 吊隱", "model": "容量級 28 kW（型號待補）", "kw": 28, "airflow": "", "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat70", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "400 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 400, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat71", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "600 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 600, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat72", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "800 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 800, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat73", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "1000 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 1000, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat74", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "1200 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 1200, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat75", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "1400 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 1400, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat76", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "1600 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 1600, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat77", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "2200 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 2200, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}, {"id": "cat78", "brand": "原表送風機", "type": "冰水", "series": "送風機風量級", "model": "2800 CMH（示範容量，須確認盤管性能）", "kw": "", "airflow": 2800, "note": "舊版示範容量，非已驗證完整機型；不參與預設自動選機", "role": "示範", "year": "原 Excel", "source": "空調熱負荷計算書-自動選機.xlsx", "page": ""}];
+const KEY='hvac_proto_v02';let state;const $=x=>document.getElementById(x);const num=x=>Number(x)||0;const fixed=(x,n=2)=>Number(x||0).toFixed(n);const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const token=()=>Math.random().toString(36).slice(2,10);function initial(){return {compliance:{lawScope:'unknown',lawDefaultTemp:26,lawVenue:'',lawReviewer:''},project:'',floor:'',areaUnit:'ping',loadUnit:'kcal',rooms:[{id:token(),name:'空間 1',floor:'1F',area:5,density:700,type:'分離式',sys:'S1',brand:'',qty:1,selected:'',manualKw:'',designTemp:''}],catalog:SEED,outdoors:{}}}try{state=JSON.parse(localStorage.getItem(KEY))||initial()}catch{state=initial()}if(!Array.isArray(state.catalog))state.catalog=SEED;if(!Array.isArray(state.rooms))state.rooms=[];state.rooms.forEach(r=>{if(r.brand===undefined)r.brand='';if(r.manualKw===undefined)r.manualKw='';if(r.floor===undefined||r.floor===null)r.floor=state.floor||'未指定樓層'});state.outdoors ||= {};state.compliance ||= {lawScope:'unknown',lawDefaultTemp:26,lawVenue:'',lawReviewer:''};function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){message('儲存失敗，請先匯出備份')}}function message(t){$('notice').textContent=t}function loadKw(r){let a=num(r.area),d=num(r.density);return a*d*(state.areaUnit==='m2'?1:1)/(state.loadUnit==='kcal'?860:1)}function areaToKcal(r){return loadKw(r)*860}function brandsFor(r){return [...new Set(state.catalog.filter(x=>x.type===r.type&&x.role!=='室外機'&&x.role!=='示範'&&num(x.kw)>0).map(x=>x.brand))].sort((a,b)=>a.localeCompare(b,'zh-Hant'))}function brandChoice(r){let names=brandsFor(r);return `<select class="brand" onchange="updateRoom('${r.id}','brand',this.value)"><option value="" ${!r.brand?'selected':''}>請先選廠牌</option>${names.map(b=>`<option value="${esc(b)}" ${r.brand===b?'selected':''}>${esc(b)}</option>`).join('')}</select>`}function optionsFor(r){return state.catalog.filter(x=>x.type===r.type&&x.brand===r.brand&&x.role!=='室外機'&&x.role!=='示範'&&num(x.kw)>0).sort((a,b)=>num(a.kw)-num(b.kw)||String(a.model).localeCompare(String(b.model)))}function bestAutoPlan(r){
+ const opts=optionsFor(r),need=loadKw(r);
+ if(!opts.length)return null;
+ // Automatic mode minimizes the count of indoor units before excess capacity.
+ // With an explicitly edited quantity, keep that quantity and show an insufficient-capacity warning if needed.
+ const maxQty=24,locked=!!r.qtyManual;
+ const quantities=locked?[Math.max(1,Math.round(num(r.qty)))]:Array.from({length:maxQty},(_,i)=>i+1);
+ for(const qty of quantities){
+   const m=opts.find(x=>num(x.kw)*qty+1e-7>=need);
+   if(m)return {machine:m,qty};
+ }
+ // When no complete match is possible, still show a real catalog model instead of a blank field.
+ const qty=locked?Math.max(1,Math.round(num(r.qty))):maxQty;
+ return {machine:opts[opts.length-1],qty,insufficient:true};
 }
-voiceBtn.addEventListener('click',()=>{
- if(listening){recognition&&recognition.stop();return;}
- if(!VoiceRecognition){voiceHelp.textContent='此瀏覽器不支援網頁語音辨識，請點數字輸入框，使用手機鍵盤的麥克風語音輸入。';voiceHelp.classList.add('error');$('value').focus();return;}
- try{
- recognition=new VoiceRecognition();recognition.lang='zh-TW';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=3;
- recognition.onstart=()=>{listening=true;voiceBtn.textContent='■ 停止聆聽';voiceBtn.classList.add('listening');voiceHelp.textContent='正在聆聽，請說出噸數…';voiceHelp.classList.remove('error');};
- recognition.onresult=e=>{let value=null,spoken='';for(const alt of e.results[0]){const result=chineseNumber(alt.transcript);if(result!==null&&result>=0){value=result;spoken=alt.transcript;break}}if(value===null){voiceHelp.textContent='沒有辨識到噸數，請重試或手動輸入。';voiceHelp.classList.add('error');return;}$('unit').value='rt';$('value').value=String(value);lookup();voiceHelp.textContent='已辨識「'+spoken+'」→ '+value+' RT，已更新建議管徑。';};
- recognition.onerror=e=>{const message=e.error==='not-allowed'?'請允許瀏覽器使用麥克風，或改用鍵盤語音輸入。':e.error==='no-speech'?'未聽到語音，請再試一次。':'語音辨識無法使用，請改用手機鍵盤的語音輸入功能。';voiceHelp.textContent=message;voiceHelp.classList.add('error');};
- recognition.onend=()=>{listening=false;voiceBtn.textContent='🎙 說噸數';voiceBtn.classList.remove('listening');};
- recognition.start();
- }catch(e){voiceHelp.textContent='無法啟動語音辨識，請使用手機鍵盤的麥克風。';voiceHelp.classList.add('error');}
-});
-$('display-unit').addEventListener('change',()=>{drawTable();drawRecords();lookup()});$('unit').addEventListener('change',()=>{if(listening&&recognition)recognition.stop();showVoice()});showVoice();
-$('tabs').addEventListener('click',e=>{const btn=e.target.closest('[data-kind]');if(!btn)return;kind=btn.dataset.kind;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===btn));drawTable();lookup()});['value','unit'].forEach(id=>$(id).addEventListener(id==='value'?'input':'change',lookup));$('add').onclick=()=>{if(!current){alert('請先輸入有效數值並產生查詢結果。');return}records.push({...current});save();drawRecords()};$('reset').onclick=()=>{$('value').value='';lookup();$('value').focus()};$('clear').onclick=()=>{if(records.length&&confirm('確定要清除全部 '+records.length+' 筆紀錄嗎？')){records=[];save();drawRecords()}};$('print').onclick=()=>window.print();$('export').onclick=()=>{if(!records.length){alert('目前尚無可匯出的紀錄。');return}const rows=[['管路類型','輸入條件','建議管徑'],...records.map(r=>[r.kind,r.input,inchToDN[r.size]?formatPipeSize(r.size):r.size])];let csv='\ufeff'+rows.map(r=>r.map(t=>'"'+String(t).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.href=u;a.download='空調管徑查詢紀錄.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};drawTable();drawRecords();lookup();})();
+function suggested(r){return bestAutoPlan(r)?.machine||null}
+function selected(r){if(!r.brand)return null;return optionsFor(r).find(x=>x.id===r.selected)||suggested(r)}
+function unitKw(r){let m=selected(r);return r.manualKw!==''&&r.manualKw!==null&&r.manualKw!==undefined&&Number.isFinite(Number(r.manualKw))&&Number(r.manualKw)>0?num(r.manualKw):(m?num(m.kw):0)}
+function syncAutoMatches(){
+ for(const r of state.rooms){
+   if(!r.brand||r.selected||r.manualKw!==''&&r.manualKw!=null||r.qtyManual)continue;
+   const plan=bestAutoPlan(r);
+   if(plan)r.qty=plan.qty;
+ }
+}
+function choose(r){
+ if(!r.brand)return '<span class="warn">請先選擇廠牌</span>';
+ let opts=optionsFor(r),auto=bestAutoPlan(r);
+ if(!opts.length)return '<span class="bad">此廠牌尚無對應類型的型錄資料</span>';
+ const label=auto?`自動：${auto.machine.model} (${auto.machine.kw} kW)`: '自動匹配（依負荷）';
+ return `<select class="machine" onchange="updateRoom('${r.id}','selected',this.value)"><option value="" ${!r.selected?'selected':''}>${esc(label)}</option>${opts.map(x=>`<option value="${esc(x.id)}" ${r.selected===x.id?'selected':''}>${esc(x.model)} (${x.kw} kW)</option>`).join('')}</select>`;
+}
+function manualInput(r){let m=selected(r),v=r.manualKw!==''&&r.manualKw!==null&&r.manualKw!==undefined?r.manualKw:(m?m.kw:'');return `<input class="manualkw" type="number" min="0" step="0.01" value="${esc(v)}" placeholder="${m?esc(m.kw):'請填 kW'}" onchange="updateRoom('${r.id}','manualKw',this.value)"><span class="manualhint">${r.manualKw!==''&&r.manualKw!=null?'已手動調整':'型錄自動帶入'}</span>`}function updateRoom(id,k,v){
+ let r=state.rooms.find(x=>x.id===id);if(!r)return;
+ r[k]=['area','density','qty'].includes(k)?num(v):v;
+ if(k==='type'){/* 第一頁僅更換新配機的預設類別，保留舊設備資料供核對 */}
+ if(k==='brand'){r.selected='';r.manualKw='';r.qtyManual=false;r.qty=1}
+ if(k==='selected'){r.selected=v;r.manualKw='';if(v)r.qtyManual=true;else r.qtyManual=false}
+ if(k==='qty'){r.qtyManual=true}
+ if(k==='area'||k==='density'){if(!r.selected&&!r.qtyManual)r.manualKw=''}
+ save();renderAll();
+}function addRoom(){state.rooms.push({id:token(),name:'空間 '+(state.rooms.length+1),floor:state.floor||'未指定樓層',area:0,density:700,type:'分離式',brand:'',sys:'S1',qty:1,selected:'',manualKw:'',designTemp:''});save();renderAll()}function duplicateLast(){if(!state.rooms.length)return addRoom();state.rooms.push({...state.rooms.at(-1),id:token(),name:state.rooms.at(-1).name+' 複製'});save();renderAll()}function removeRoom(id){state.rooms=state.rooms.filter(r=>r.id!==id);save();renderAll()}function renderRooms(){$('roomRows').innerHTML=state.rooms.map(r=>`<tr><td><input class="small floor-input" list="floorSuggestions" value="${esc(r.floor??state.floor??'')}" placeholder="如 2F" onchange="updateRoom('${r.id}','floor',this.value)"></td><td><input class="room" value="${esc(r.name)}" onchange="updateRoom('${r.id}','name',this.value)"></td><td><input class="small" type="number" min="0" step="0.01" value="${esc(r.area)}" onchange="updateRoom('${r.id}','area',this.value)"></td><td><input class="small" type="number" min="0" step="10" value="${esc(r.density)}" onchange="updateRoom('${r.id}','density',this.value)"></td><td><select onchange="updateRoom('${r.id}','type',this.value)">${['分離式','VRF','冰水'].map(t=>`<option ${r.type===t?'selected':''}>${t}</option>`).join('')}</select></td><td>${brandChoice(r)}</td><td><input class="small" value="${esc(r.sys)}" onchange="updateRoom('${r.id}','sys',this.value)"></td><td>${fixed(loadKw(r))}</td><td>${fixed(areaToKcal(r),0)}</td><td><button class="btn danger" onclick="removeRoom('${r.id}')">刪除</button></td></tr>`).join('')||'<tr><td colspan="9">尚無空間，請新增。</td></tr>'}function renderMatch(){$('matchRows').innerHTML=state.rooms.map(r=>{let m=selected(r),need=loadKw(r),unit=unitKw(r),cap=unit*Math.max(1,num(r.qty)),diff=cap-need,has=unit>0;return `<tr><td>${esc(r.name)} <span class="pill">${esc(r.type)} · ${esc(r.sys)}</span></td><td>${fixed(need)}</td><td>${brandChoice(r)}</td><td>${choose(r)}</td><td>${manualInput(r)}</td><td><input class="small" type="number" min="1" step="1" value="${esc(r.qty)}" onchange="updateRoom('${r.id}','qty',Math.max(1,Math.round(Number(this.value)||1)))"><span class="manualhint">${r.qtyManual?'手動台數':'自動台數'}</span></td><td>${has?fixed(cap):'—'}</td><td>${has&&need>0?fixed(diff/need*100,1)+'%':'—'}</td><td class="${!has?'warn':diff>=-1e-7?'ok':'bad'}">${!r.brand?'待選廠牌':!has?'待選機／填容量':diff>=-1e-7?'初步足夠':'容量不足'}</td></tr>`}).join('');let groups=[...new Set(state.rooms.filter(r=>r.type==='VRF').map(r=>r.sys))];$('outdoorRows').innerHTML=groups.map(g=>{let rs=state.rooms.filter(r=>r.type==='VRF'&&r.sys===g);let sum=rs.reduce((a,r)=>a+unitKw(r)*num(r.qty),0);let o=state.outdoors[g]||{};let ratio=num(o.kw)>0?sum/num(o.kw)*100:null;let brands=[...new Set(rs.map(r=>r.brand).filter(Boolean))];let catalog=state.catalog.filter(c=>c.role==='室外機'&&c.type==='VRF'&&(!brands.length||brands.includes(c.brand)));let conflict=brands.length>1;return `<tr><td>${esc(g)}${conflict?'<span class="bad">（多廠牌混用，請檢查）</span>':''}</td><td>${fixed(sum)}</td><td><select style="min-width:230px" onchange="setOutdoorCatalog('${esc(g)}',this.value)"><option value="">手動輸入／選擇型錄</option>${catalog.map(c=>`<option value="${esc(c.id)}" ${o.model===c.model?'selected':''}>${esc(c.brand)} ${esc(c.model)} (${c.kw} kW)</option>`).join('')}</select><input style="margin-top:5px" value="${esc(o.model||'')}" placeholder="外機型號" onchange="updateOutdoor('${esc(g)}','model',this.value)"></td><td><input class="small" type="number" min="0" step="0.01" value="${esc(o.kw||'')}" onchange="updateOutdoor('${esc(g)}','kw',this.value)"></td><td>${ratio===null?'—':fixed(ratio,1)+'%'}</td><td class="warn">${conflict?'須統一廠牌':ratio===null?'待填外機':'須核對型錄限制'}</td></tr>`}).join('')||'<tr><td colspan="6">尚未建立 VRF 系統。</td></tr>'}function setOutdoorCatalog(g,id){let c=state.catalog.find(x=>x.id===id);if(!c)return;state.outdoors[g]={model:c.model,kw:c.kw};save();renderMatch()}function updateOutdoor(g,k,v){state.outdoors[g] ||= {};state.outdoors[g][k]=v;save();renderMatch()}function renderCatalog(){let q=$('csearch').value.toLowerCase(),f=$('cfilter').value;let data=state.catalog.filter(c=>(!f||c.type===f)&&[c.brand,c.model,c.series].join(' ').toLowerCase().includes(q));$('catalogRows').innerHTML=data.slice(0,300).map(c=>`<tr><td>${esc(c.brand)}</td><td>${esc(c.type)}</td><td>${esc(c.series)}<small style="display:block;color:#6a8193">${esc(c.role||'室內機')}</small></td><td>${esc(c.model)}</td><td>${esc(c.kw||'—')}</td><td>${esc(c.airflow||'—')}</td><td>${esc(c.note||'')}</td><td><button class="btn danger" onclick="deleteCatalog('${c.id}')">刪除</button></td></tr>`).join('')+ (data.length>300?'<tr><td colspan="8">僅顯示前 300 筆，請使用查詢縮小範圍。</td></tr>':'')}function addCatalog(){let brand=$('cbrand').value.trim(),model=$('cmodel').value.trim(),type=$('ctype').value,kw=num($('ckw').value);if(!brand||!model||!(kw>0)){message('請填寫廠牌、型號及大於 0 的冷房能力 kW');return}state.catalog.push({id:token(),brand,type,series:$('cseries').value.trim(),model,kw,airflow:num($('cair').value)||'',note:'手動新增'});save();renderAll();message('已新增型錄資料')}function deleteCatalog(id){if(!confirm('確定刪除此型錄項目？'))return;state.catalog=state.catalog.filter(x=>x.id!==id);save();renderAll()}function renderReport(){let sum=state.rooms.reduce((a,r)=>a+loadKw(r),0),qty=state.rooms.reduce((a,r)=>a+num(r.qty),0),bad=state.rooms.filter(r=>!unitKw(r)||unitKw(r)*num(r.qty)<loadKw(r)-1e-7).length;let items=[['空間數',state.rooms.length],['總設計負荷 kW',fixed(sum)],['室內機台數',qty],['需確認空間',bad]];$('stats').innerHTML=items.map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');let groups={};state.rooms.forEach(r=>{let m=selected(r),key=r.type+' / '+r.sys+' / '+(r.brand||'未選廠牌')+' '+(m?m.model:'手動容量／未匹配')+' ('+(unitKw(r)||0)+' kW)';groups[key]=(groups[key]||0)+num(r.qty)});$('systemReport').innerHTML='<h2>各系統設備統計</h2><div class="scroll"><table class="data"><thead><tr><th>系統／設備</th><th>數量</th></tr></thead><tbody>'+Object.entries(groups).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')+'</tbody></table></div>'}
+function updateCompliance(k,v){state.compliance ||= {};state.compliance[k]=k==='lawDefaultTemp'?(v===''?'':Number(v)):v;save();renderCompliance()}
+function updateDesignTemp(id,v){let r=state.rooms.find(x=>x.id===id);if(!r)return;r.designTemp=v===''?'':Number(v);save();renderCompliance()}
+function renderCompliance(){let c=state.compliance||{};for(let k of ['lawScope','lawDefaultTemp','lawVenue','lawReviewer']){let el=$(k);if(el&&document.activeElement!==el)el.value=c[k]??''}
+let alertCount=0,unset=0;
+$('lawRoomRows').innerHTML=state.rooms.map(r=>{let t=r.designTemp===''||r.designTemp===undefined||r.designTemp===null?null:Number(r.designTemp);let designated=c.lawScope==='designated';let warn=designated&&t!==null&&t<26;if(warn)alertCount++;if(t===null)unset++;let msg=t===null?'尚未填寫設計室溫':c.lawScope==='unknown'?'請先確認案件是否屬指定場所':c.lawScope==='other'?'目前未標記為指定場所，仍應確認相關節能規範':warn?'低於 26°C：設計與營運條件須特別覆核（可能有例外）':'設計溫度 ≥26°C；不代表已通過現場室溫檢測';return `<tr><td><span class="floor-badge">${esc(r.floor||'未指定樓層')}</span></td><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td><input class="ctemp" type="number" min="10" max="40" step="0.5" value="${t===null?'':esc(t)}" placeholder="如 26" onchange="updateDesignTemp('${r.id}',this.value)"></td><td>${fixed(loadKw(r))}</td><td class="${warn?'bad':'warn'}">${esc(msg)}</td></tr>`}).join('')||'<tr><td colspan="5">尚無空間</td></tr>';
+$('lawSummary').textContent=`設計提醒：已記錄 ${state.rooms.length} 個空間；尚未填設計溫度 ${unset} 個；標記為指定場所且設計溫度低於 26°C 的空間 ${alertCount} 個。這不是法定現場檢測結果。`;}
+function renderAll(){syncAutoMatches();renderRooms();renderMatch();renderCatalog();renderCompliance();renderReport()}for(let id of ['project','floor','areaUnit','loadUnit']){$(id).value=state[id]||($(id).options?$(id).options[0].value:'');$(id).addEventListener('change',e=>{state[id]=e.target.value;save();renderAll()})}document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));renderAll()}));function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}function makeCsv(rows){return '\ufeff'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n')}function download(text,name,type){let blob=new Blob([text],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},100)}function downloadCSV(){let rows=[['案件','樓層','室名','系統','系統編號','面積','負荷密度','需求kW','指定廠牌','型號','每台冷房能力kW（含手動修正）','數量','總容量kW','容量判斷','能力來源','設計室溫°C','場所適用狀態']];state.rooms.forEach(r=>{let c=selected(r),unit=unitKw(r),cap=unit*num(r.qty),source=r.manualKw!==''&&r.manualKw!=null?'手動修改':'廠牌型錄';rows.push([state.project,state.floor,r.name,r.type,r.sys,r.area,r.density,fixed(loadKw(r)),r.brand||'',c?.model||'',unit||'',r.qty,unit?fixed(cap):'',!r.brand?'待選廠牌':!unit?'缺容量':cap>=loadKw(r)?'初步足夠':'不足',source,r.designTemp??'',state.compliance?.lawScope||'unknown'])});download(makeCsv(rows),'空調選機清單.csv','text/csv;charset=utf-8')}function downloadJSON(){download(JSON.stringify(state,null,2),'空調負荷案件備份.json','application/json')}function importJSON(el){let f=el.files[0];if(!f)return;f.text().then(t=>{try{let v=JSON.parse(t);if(!Array.isArray(v.rooms)||!Array.isArray(v.catalog))throw Error('格式不符');state=v;state.rooms.forEach(r=>{if(r.brand===undefined)r.brand='';if(r.manualKw===undefined)r.manualKw=''});state.outdoors ||= {};state.compliance ||= {lawScope:'unknown',lawDefaultTemp:26,lawVenue:'',lawReviewer:''};save();['project','floor','areaUnit','loadUnit'].forEach(id=>$(id).value=state[id]||'');renderAll();message('案件備份已匯入')}catch(e){message('匯入失敗：'+e.message)}});el.value=''}function catalogTemplate(){download(makeCsv([['brand','type','series','model','kw','airflow','note'],['示範廠牌','分離式','壁掛式','示範型號',5.6,'','請填實際廠牌型錄']]),'型錄匯入範本.csv','text/csv;charset=utf-8')}function parseCSV(s){let rows=[],row=[],cur='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===','&&!q){row.push(cur);cur=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cur);if(row.some(x=>x.trim()))rows.push(row);row=[];cur=''}else cur+=c}row.push(cur);if(row.some(x=>x.trim()))rows.push(row);return rows}function importCSV(el){let f=el.files[0];if(!f)return;f.text().then(t=>{let rows=parseCSV(t.replace(/^\ufeff/,'')),head=rows.shift().map(x=>x.trim().toLowerCase());let keys=['brand','type','series','model','kw','airflow','note'];if(!keys.slice(0,5).every(k=>head.includes(k))){message('CSV 缺少必要欄位：brand,type,series,model,kw');return}let ok=0;for(let r of rows){let x=Object.fromEntries(keys.map(k=>[k,(r[head.indexOf(k)]||'').trim()]));if(!['分離式','VRF','冰水'].includes(x.type)||!(Number(x.kw)>0)||!x.brand||!x.model)continue;state.catalog.push({...x,id:token(),kw:Number(x.kw),airflow:num(x.airflow)||''});ok++}save();renderAll();message('已匯入 '+ok+' 筆有效設備型錄')}).catch(e=>message('CSV 讀取失敗'));el.value=''}renderAll();
 </script><script>
+
 (function(){
-'use strict';
-const ids=[['3/4"',20],['1"',25],['1-1/4"',32],['1-1/2"',40],['2"',50],['2-1/2"',65],['3"',80],['4"',100],['5"',125],['6"',150],['8"',200],['10"',250],['12"',300],['14"',350],['16"',400]];
-const table=document.getElementById('insulation-table');
-const result=document.getElementById('insulation-result');
-const material=document.getElementById('insulation-material');
-const display=document.getElementById('display-unit');
-const getThickness=(dn,kind)=>kind==='rubber'?(dn<=40?25:dn<=65?30:dn<=100?38:50):(dn<=32?25:dn<=50?30:dn<=80?38:50);
-const formatThickness=mm=>display.value==='mm'?mm+' mm':(mm/25.4).toFixed(2)+'"';
-const sizeText=([inch,dn])=>display.value==='mm'?'DN'+dn+'（mm）':inch;
-function buildTable(){
- document.getElementById('insulation-size-heading').textContent=display.value==='mm'?'冰水管公稱管徑（DN／mm）':'冰水管公稱管徑（吋）';
- document.getElementById('insulation-rubber-heading').textContent='橡塑保溫厚度（'+(display.value==='mm'?'mm':'吋')+'）';
- document.getElementById('insulation-pe-heading').textContent='聚乙烯保溫厚度（'+(display.value==='mm'?'mm':'吋')+'）';
- table.innerHTML=ids.map(item=>'<tr data-inch="'+item[0].replace(/"/g,'&quot;')+'"><td>'+sizeText(item)+'</td><td>'+formatThickness(getThickness(item[1],'rubber'))+'</td><td>'+formatThickness(getThickness(item[1],'pe'))+'</td></tr>').join('');
-}
-function update(){
- const chilled=document.querySelector('#tabs .tab.active')?.dataset.kind==='chilled';
- document.getElementById('insulation-panel').style.display=chilled?'':'none';
- if(!chilled)return;
- const found=document.querySelector('#result .size')?.textContent.trim()||'';
- const item=ids.find(row=>found===sizeText(row));
- table.querySelectorAll('tr').forEach(tr=>tr.classList.toggle('selected',!!item&&tr.dataset.inch===item[0]));
- if(!item){result.innerHTML='<div class="insulation-sub">請在上方輸入冰水流量或 RT，查出管徑後會自動顯示對應保溫厚度。</div>';return;}
- const [inch,dn]=item,thick=getThickness(dn,material.value);
- result.innerHTML='<div class="insulation-sub">查詢結果｜公稱管徑 <strong>'+sizeText(item)+'</strong><br>對應規格：DN'+dn+' ／ '+inch+'</div><div class="insulation-num">保溫厚度 '+formatThickness(thick)+'<small>原始工程參考厚度：'+thick+' mm</small></div><div class="insulation-sub">'+(material.value==='rubber'?'橡塑合成發泡保溫材':'非鹵素聚乙烯發泡保溫材')+'｜依所選工程規範範例</div>';
-}
-['input','change','click','pipe-unit-change'].forEach(ev=>document.addEventListener(ev,()=>requestAnimationFrame(()=>{buildTable();update()})));
-buildTable();update();
+  // V1.8 migration: original space rows and catalog remain untouched.
+  const oldRenderRooms=renderRooms, oldRemoveRoom=removeRoom, oldUpdateRoom=updateRoom;
+  const oldAddRoom=addRoom, oldDuplicateLast=duplicateLast;
+  const matchEl=document.getElementById('match');
+  matchEl.innerHTML=`<h2>02　多系統分配與自動選機</h2>
+    <div class="alloc-intro"><b>V1.8：同一空間可快速拆成 S1／S2／S3，多系統各自選機與計算台數。</b><br>第二頁未選廠牌的配置會優先繼承第一頁同類型空間的指定廠牌；若廠牌僅建檔較大型室內機（例如萬士益 VRF 11.2 kW 起），會標記容量偏大，並不虛構小型號。<br><b>新增：一個空間可以搭配多套系統；多個空間也能共用同一套系統。</b><br>先在「空間與負荷」輸入總需求 kW，再於此頁分配每套系統負責的 kW；各分配負荷加總應等於該空間需求。VRV／VRF 室外機可在下方新增多台，系統額定容量會自動合計。分離式的不同系統應分開編號；室內外機配對需依型錄確認。</div>
+    <div class="match-quick-help"><b>配機連動：</b>空間熱負荷 → 分配需求 kW → 選廠牌 → 自動推薦機型、單台 kW 與台數。<b>修改單台 kW</b>，自動算台數；<b>修改台數</b>，從該廠牌型錄自動重選單台 kW。手動改過的數值可按「回復自動選機」。</div><div id="allocSummary" class="alloc-summary"></div><div id="allocRooms"></div>
+    <h2 style="margin-top:26px">VRV／VRF 室外機系統配置與 HP 試算</h2><p class="allocation-help">不同空間若使用相同系統編號與廠牌，將加總室內機額定容量。同一套系統可新增多台室外機（僅計算名目總容量；不代表廠商允許並聯），每台可獨立選型、輸入容量及台數。不同廠牌不可視為同一套系統。系統編號例如 S1、S2、VRF-A。</p>
+    <div id="vrfSystems" class="system-list"></div>
+    <div class="notice">⚠ 型錄自動匹配僅為初步容量選擇。多台室外機組合的允許容量、內外機配對、連結率上下限、冷媒配管長度、高低差、運轉條件與能力修正都必須由廠商正式選型資料及工程師複核；不能把名目連結率當作合規證明。</div>`;
+  // Add guidance on room table
+  const h=document.querySelector('#rooms .data thead tr');if(h)h.insertAdjacentHTML('beforeend','<th>配機方案</th>');
+  const safe=(v)=>esc(v);
+  function initAllocations(){
+    for(const r of state.rooms){if(r.floor===undefined||r.floor===null)r.floor=state.floor||'未指定樓層';}
+    if(!Array.isArray(state.allocations)){
+      state.allocations=state.rooms.map(r=>({id:token(),roomId:r.id,type:r.type||'分離式',brand:r.brand||'',sys:r.sys||'S1',need:loadKw(r),selected:r.selected||'',manualKw:r.manualKw??'',qty:Math.max(1,num(r.qty)||1),qtyManual:!!r.qtyManual}));
+    }
+    state.outdoorUnits ||= {};
+    // Existing rooms with no matching allocation get a default row.
+    for(const r of state.rooms){
+      if(!state.allocations.some(a=>a.roomId===r.id))state.allocations.push({id:token(),roomId:r.id,type:r.type||'分離式',brand:r.brand||'',sys:r.sys||'S1',need:loadKw(r),selected:'',manualKw:'',qty:1,qtyManual:false});
+    }
+    state.allocations=state.allocations.filter(a=>state.rooms.some(r=>r.id===a.roomId));
+    // V1.8 migration: an empty allocation brand inherits its parent room brand.
+    // Explicitly configured different brands are never overwritten.
+    for(const a of state.allocations){
+      const room=state.rooms.find(r=>r.id===a.roomId);
+      if(room&&!a.brand&&room.brand&&a.type===room.type){
+        a.brand=room.brand;
+        a.selected='';a.manualKw='';a.qtyManual=false;a.qty=1;
+      }
+    }
+  }
+  initAllocations();
+  const findA=id=>state.allocations.find(a=>a.id===id);
+  function capOptions(a){return state.catalog.filter(c=>c.type===a.type&&c.brand===a.brand&&c.role!=='室外機'&&c.role!=='示範'&&num(c.kw)>0).sort((x,y)=>num(x.kw)-num(y.kw));}
+  // Auto-selection, fixed-count and fixed-capacity are three mutually exclusive states.
+  // Old saved projects are migrated in place without deleting room/system allocations.
+  function getMode(a){
+    if(a.matchMode==='hold' && !(num(a.preservedKw)>0))return 'auto';
+    if(a.matchMode)return a.matchMode;
+    if(num(a.manualKw)>0)return 'kw';
+    if(a.selected)return 'model';
+    if(a.qtyManual)return 'qty';
+    return 'auto';
+  }
+  function plan(a){
+    const opts=capOptions(a),need=Math.max(0,num(a.need));
+    if(!opts.length||!(need>0))return null;
+    const mode=getMode(a);
+    if(mode==='kw'||mode==='hold')return null; // User-entered kW is not a verified catalog model.
+    if(mode==='model'){
+      const m=opts.find(c=>c.id===a.selected);
+      if(m)return {model:m,qty:Math.max(1,Math.ceil((need-1e-9)/num(m.kw))),status:'selected-model'};
+    }
+    const counts=mode==='qty'?[Math.max(1,Math.round(num(a.qty)||1))]:Array.from({length:24},(_,i)=>i+1);
+    const matches=[];
+    for(const q of counts)for(const m of opts){
+      const total=num(m.kw)*q;
+      if(total+1e-7<need)continue;
+      const surplus=(total-need)/need;
+      matches.push({model:m,qty:q,score:surplus*100+q*0.8,status:mode==='qty'?'fixed-count':'auto'});
+    }
+    matches.sort((x,y)=>x.score-y.score||x.qty-y.qty||num(x.model.kw)-num(y.model.kw));
+    if(matches.length)return matches[0];
+    // Avoid fabricating a matching model. Show the real largest model and shortage.
+    const q=counts[counts.length-1];
+    return {model:opts[opts.length-1],qty:q,status:'insufficient'};
+  }
+  function chosen(a){
+    if(getMode(a)==='kw'||getMode(a)==='hold')return null;
+    if(getMode(a)==='model')return capOptions(a).find(c=>c.id===a.selected)||null;
+    return plan(a)?.model||null;
+  }
+  function cap(a){const c=chosen(a);if(getMode(a)==='hold')return num(a.preservedKw);return getMode(a)==='kw'&&num(a.manualKw)>0?num(a.manualKw):c?num(c.kw):0;}
+  function qty(a){return Math.max(1,Math.round(num(a.qty)||1));}
+  function autoSync(){
+    for(const a of state.allocations){
+      const mode=getMode(a),need=Math.max(0,num(a.need));
+      if(mode==='kw'){
+        a.qty=Math.max(1,Math.ceil((need-1e-9)/Math.max(.001,num(a.manualKw))));
+      }else if(mode==='model'){
+        const m=capOptions(a).find(c=>c.id===a.selected);
+        if(m)a.qty=Math.max(1,Math.ceil((need-1e-9)/num(m.kw)));
+        else {a.matchMode='auto';a.selected='';const p=plan(a);if(p)a.qty=p.qty;}
+      }else if(mode==='auto'){
+        const p=plan(a);if(p)a.qty=p.qty;
+      } // mode=qty: keep the user-requested count; recompute the catalog model dynamically.
+    }
+  }
+  // V1.8: optional residual balancing. This only redistributes design demand;
+  // it never edits the room's measured/calculated total load.
+  function roomBalanceOn(roomId){
+    state.roomBalanceModes ||= {};
+    return state.roomBalanceModes[roomId] !== false;
+  }
+  function toggleRoomBalance(roomId){
+    state.roomBalanceModes ||= {};
+    state.roomBalanceModes[roomId] = !roomBalanceOn(roomId);
+    save();renderAll();
+    message(roomBalanceOn(roomId)?'已啟用自動補足：修改某套分配需求，其餘套會分配剩餘負荷。':'已關閉自動補足：可自行調整各套，請注意分配總和是否平衡。');
+  }
+  window.toggleRoomBalance=toggleRoomBalance;
+  function rebalanceRemainder(roomId,editedId){
+    const room=state.rooms.find(r=>r.id===roomId);
+    if(!room)return;
+    const all=state.allocations.filter(a=>a.roomId===roomId),edited=all.find(a=>a.id===editedId);
+    if(!edited||all.length<2)return;
+    const total=Math.max(0,Math.round(loadKw(room)*1000));
+    let selected=Math.max(0,Math.round(num(edited.need)*1000));
+    if(selected>total){selected=total;edited.need=selected/1000;message('單套需求不能超過空間總負荷；已調整至 '+edited.need.toFixed(3)+' kW。');}
+    const rest=all.filter(a=>a.id!==editedId);
+    const remaining=total-selected;
+    // Preserve original proportions of the other systems when possible.
+    const old=rest.map(a=>Math.max(0,num(a.need)));
+    const sum=old.reduce((a,b)=>a+b,0);
+    let used=0;
+    rest.forEach((a,i)=>{
+      const part=i===rest.length-1?remaining-used:Math.min(remaining-used,Math.round(remaining*(sum>0?old[i]/sum:1/rest.length)));
+      a.need=part/1000; used+=part;
+    });
+  }
+  function updateAllocation(id,k,value){
+    const a=findA(id);if(!a)return;
+    if(k==='need')value=Math.max(0,num(value));
+    if(k==='qty')value=Math.max(1,Math.round(num(value)||1));
+    // Snapshot the currently displayed actual selection BEFORE changing the system.
+    // Never silently erase the previously keyed model, capacity or quantity.
+    if((k==='type'||k==='brand') && a[k]!==value){
+      const previousModel=chosen(a);
+      const previousKw=cap(a);
+      const previousQty=qty(a);
+      const previousName=getMode(a)==='hold'?a.preservedModel:(previousModel?.model || (num(a.manualKw)>0?'手動輸入容量':''));
+      const previousType=getMode(a)==='hold'?a.preservedFromType:a.type;
+      const previousBrand=getMode(a)==='hold'?a.preservedFromBrand:a.brand;
+      if(previousKw>0){
+        a.preservedKw=previousKw;
+        a.preservedModel=previousName||'未指定機型';
+        a.preservedFromType=previousType;
+        a.preservedFromBrand=previousBrand;
+        a.preservedQty=previousQty;
+        a.qty=previousQty;
+        a.selected='';
+        a.manualKw='';
+        a.qtyManual=true;
+        a.matchMode='hold';
+      }
+    }
+    if(k==='manualKw'){
+      const kw=num(value);
+      a.manualKw=kw>0?kw:'';
+      a.matchMode=kw>0?'kw':'auto';
+      a.selected='';a.qtyManual=false;
+      if(a.matchMode!=='hold')clearPreserved(a);
+    }else if(k==='qty'){
+      a.qty=value;
+      if(getMode(a)==='hold'){
+        // While holding a pre-switch design, editing the quantity must not replace its kW/model.
+        a.preservedQty=value;
+      }else{
+        a.matchMode='qty';a.qtyManual=true;
+        a.selected='';a.manualKw='';clearPreserved(a);
+      }
+    }else if(k==='selected'){
+      a.selected=value;
+      a.matchMode=value?'model':'auto';a.manualKw='';a.qtyManual=false;
+      clearPreserved(a);
+    }else{
+      a[k]=value;
+      if(k==='need' && roomBalanceOn(a.roomId))rebalanceRemainder(a.roomId,a.id);
+      // Changing type or brand no longer destroys the user's existing configuration.
+      // The preserved design remains a manual, unverified draft until reselected.
+    }
+    autoSync();save();renderAll();
+  }
+  function clearPreserved(a){delete a.preservedKw;delete a.preservedModel;delete a.preservedQty;delete a.preservedFromType;delete a.preservedFromBrand;}
+  window.updateAllocation=updateAllocation;
+  function resetAllocationMatch(id){
+    const a=findA(id);if(!a)return;
+    a.selected='';a.manualKw='';a.qtyManual=false;a.matchMode='auto';clearPreserved(a);
+    autoSync();save();renderAll();
+    message('已回復自動匹配：依分配負荷與廠牌型錄選擇容量及台數。');
+  }
+  window.resetAllocationMatch=resetAllocationMatch;
+
+  function inheritAllocationBrand(id){
+    const a=findA(id),r=a&&state.rooms.find(r=>r.id===a.roomId);
+    if(!a||!r||a.type!==r.type||!r.brand){message('請先在第一頁選擇與本配置相同系統類別的廠牌');return;}
+    updateAllocation(id,'brand',r.brand);message('已帶入「'+r.name+'」指定廠牌：'+r.brand+'；舊配機如有資料則保留待核對。');
+  }
+  window.inheritAllocationBrand=inheritAllocationBrand;
+  function addAllocation(roomId){const rs=state.allocations.filter(a=>a.roomId===roomId),r=state.rooms.find(r=>r.id===roomId);if(!r)return;const donor=rs.slice().sort((a,b)=>num(b.need)-num(a.need))[0];let share=donor?Number((num(donor.need)/2).toFixed(2)):loadKw(r);if(donor)donor.need=Number((num(donor.need)-share).toFixed(2));const systems=new Set(state.allocations.map(a=>a.sys));let n=2;while(systems.has('S'+n))n++;
+    state.allocations.push({id:token(),roomId,type:donor?.type||r.type||'分離式',brand:donor?.brand||r.brand||'',sys:'S'+n,need:share,selected:'',manualKw:'',qty:1,qtyManual:false});save();renderAll();}
+  window.addAllocation=addAllocation;
+  function splitRoomSystems(roomId,count){
+    const room=state.rooms.find(r=>r.id===roomId);if(!room)return;
+    let configs=state.allocations.filter(a=>a.roomId===roomId);
+    while(configs.length<count){
+      const used=new Set(state.allocations.map(a=>a.sys));
+      let n=1;while(used.has('S'+n))n++;
+      const base=configs[0];
+      const a={id:token(),roomId,type:base?.type||room.type||'分離式',brand:base?.brand||room.brand||'',
+        sys:'S'+n,need:0,selected:'',manualKw:'',qty:1,qtyManual:false};
+      state.allocations.push(a);configs.push(a);
+    }
+    // Do not silently remove existing systems when reducing a target count.
+    const required=Math.max(count,configs.length),load=loadKw(room),piece=Number((load/required).toFixed(3));
+    configs.forEach((a,i)=>{
+      a.need=i===configs.length-1?Number((load-piece*(configs.length-1)).toFixed(3)):piece;
+      // Any manually assigned model and quantity remain untouched; only unpinned choices refresh.
+      if(!a.selected&&!a.qtyManual&&!num(a.manualKw))a.qty=1;
+    });
+    save();renderAll();
+    message(room.name+' 已拆分成 '+configs.length+' 套系統，請核對各套室內外機型與配管條件。');
+  }
+  window.splitRoomSystems=splitRoomSystems;
+  function deleteAllocation(id){const a=findA(id);if(!a)return;const same=state.allocations.filter(x=>x.roomId===a.roomId);if(same.length<=1){message('每個空間至少需要一筆配置');return;}state.allocations=state.allocations.filter(x=>x.id!==id);save();renderAll();}
+  window.deleteAllocation=deleteAllocation;
+  function rebalance(id){const r=state.rooms.find(r=>r.id===id);const xs=state.allocations.filter(a=>a.roomId===id);if(!r||!xs.length)return;const share=Number((loadKw(r)/xs.length).toFixed(3));xs.forEach((a,i)=>a.need=i===xs.length-1?Number((loadKw(r)-share*(xs.length-1)).toFixed(3)):share);save();renderAll();}
+  window.rebalance=rebalance;
+  function goAllocate(id){const tab=document.querySelector('[data-tab="match"]');tab.click();document.getElementById('alloc-'+id)?.scrollIntoView({behavior:'smooth',block:'center'});}
+  window.goAllocate=goAllocate;
+  function renderAllocationRooms(){autoSync();let totalNeed=state.rooms.reduce((n,r)=>n+loadKw(r),0),allocNeed=state.allocations.reduce((n,a)=>n+num(a.need),0),capTotal=state.allocations.reduce((n,a)=>n+cap(a)*qty(a),0);
+    $('allocSummary').innerHTML=`<div>總空間需求<b>${fixed(totalNeed)} kW</b></div><div>已分配的負荷<b>${fixed(allocNeed)} kW</b></div><div>已選室內機名目容量<b>${fixed(capTotal)} kW</b></div>`;
+    $('allocRooms').innerHTML=state.rooms.map(r=>{const as=state.allocations.filter(a=>a.roomId===r.id),allocated=as.reduce((s,a)=>s+num(a.need),0),difference=allocated-loadKw(r),warn=Math.abs(difference)>.011;
+      return `<div class="alloc-room" id="alloc-${r.id}"><h3><span class="mini-badge floor-badge">${safe(r.floor||'未指定樓層')}</span> ${safe(r.name)} <span class="mini-badge">空間負荷 ${fixed(loadKw(r))} kW</span> <span class="mini-badge">共 ${as.length} 套配置</span></h3><div class="alloc-meta"><span class="${warn?'bad':'ok'} mini-badge">已分配 ${fixed(allocated)} kW　${warn?'差額 '+fixed(difference)+' kW（請調整）':'✓ 分配平衡'}</span><button class="btn secondary" onclick="splitRoomSystems('${r.id}',2)">拆成 2 套系統</button><button class="btn secondary" onclick="splitRoomSystems('${r.id}',3)">拆成 3 套系統</button><button class="btn secondary" onclick="addAllocation('${r.id}')">＋ 第 ${as.length+1} 套</button><button class="btn secondary" onclick="rebalance('${r.id}')">平均分配負荷</button><button class="btn ${roomBalanceOn(r.id)?'btn-balance-on':'secondary'}" onclick="toggleRoomBalance('${r.id}')">${roomBalanceOn(r.id)?'✓ 自動補足其餘套：開':'自動補足其餘套：關'}</button></div><p class="allocation-help" style="margin:7px 0 12px">可以非平均分配：直接修改某套「分配負荷 kW」，${roomBalanceOn(r.id)?'其餘套會依原比例補足剩餘需求，總和保持等於空間負荷。':'目前為獨立手動模式，請核對各套負荷加總等於空間負荷。'}室內機配機會依新的分配需求重新試算；切換分離式／VRF 時，會保留已選機型、單台 kW 與台數，並提示跨系統相容性待確認。按「回復自動選機」才會重新選型。</p>
+      ${as.map(a=>{const opts=capOptions(a),auto=plan(a),m=chosen(a),u=cap(a),installed=u*qty(a),d=installed-num(a.need),bNames=[...new Set(state.catalog.filter(c=>c.type===a.type&&c.role!=='室外機'&&c.role!=='示範'&&num(c.kw)>0).map(c=>c.brand))].sort();
+        return `<div class="system-allocation-card"><div class="system-allocation-heading"><span>第 ${as.indexOf(a)+1} 套｜${safe(a.sys||'未編號')}　${safe(a.type)}</span><span class="${u&&d>=-.001?'ok':'warn'}">分配 ${fixed(num(a.need))} kW · 室內機 ${u?fixed(installed)+' kW':'待選型'}</span></div><div class="alloc-grid">
+        <label class="field">分配負荷 kW<input type="number" step="0.01" min="0" value="${safe(a.need)}" onchange="updateAllocation('${a.id}','need',this.value)"></label>
+        <label class="field">系統類別<select onchange="updateAllocation('${a.id}','type',this.value)">${['分離式','VRF','冰水'].map(t=>`<option ${a.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+        <label class="field">指定廠牌<select onchange="updateAllocation('${a.id}','brand',this.value)"><option value="">選擇廠牌</option>${a.brand&&!bNames.includes(a.brand)?`<option value="${safe(a.brand)}" selected>${safe(a.brand)}（舊配置保留／待核對）</option>`:''}${bNames.map(b=>`<option value="${safe(b)}" ${a.brand===b?'selected':''}>${safe(b)}</option>`).join('')}</select>${!a.brand&&r.brand&&a.type===r.type?`<button type="button" class="btn secondary" style="padding:5px 8px;font-size:12px;margin-top:5px" onclick="inheritAllocationBrand('${a.id}')">↪ 帶入空間廠牌：${safe(r.brand)}</button>`:''}</label>
+        <label class="field">系統編號<input value="${safe(a.sys)}" onchange="updateAllocation('${a.id}','sys',this.value.trim())" placeholder="如 S1"></label>
+        <label class="field wide">室內機型號<select onchange="updateAllocation('${a.id}','selected',this.value)"><option value="">${getMode(a)==='hold'?'保留：'+safe(a.preservedModel||'原配置')+' ('+fixed(a.preservedKw)+' kW)':!a.brand?'請先選擇廠牌':getMode(a)==='kw'?'手動輸入單台 kW（待核對型錄）':!num(a.need)?'負荷為 0，暫不選機':auto?'自動：'+safe(auto.model.model)+' ('+auto.model.kw+' kW)':'此廠牌缺少對應室內機型錄'}</option>${opts.map(c=>`<option value="${safe(c.id)}" ${a.selected===c.id?'selected':''}>${safe(c.model)} (${c.kw} kW)</option>`).join('')}</select><small class="match-mode-note">${getMode(a)==='hold'?'✓ 原有機型、kW、台數保留；新系統相容性未驗證（請重新選型或按回復自動選機）':getMode(a)==='qty'?'指定台數 → 自動挑選對應容量級距':getMode(a)==='kw'?'指定單台 kW → 自動反推所需台數（須核對實機型號）':getMode(a)==='model'?'指定型號 → 自動反推所需台數':'依負荷自動選擇型錄機型與台數'}</small></label>
+        <label class="field">單台冷房能力 kW<input type="number" min="0" step="0.01" value="${u||''}" onchange="updateAllocation('${a.id}','manualKw',this.value)"><small class="match-mode-note">改 kW → 自動計算台數</small></label>
+        <label class="field">設備台數<input type="number" min="1" step="1" value="${qty(a)}" onchange="updateAllocation('${a.id}','qty',this.value)"><small class="match-mode-note">改台數 → 自動重選機型／單台 kW</small></label>
+        <label class="field">配機結果<strong class="alloc-total">需求 ${fixed(num(a.need))} kW<br>配置 ${u?fixed(installed)+' kW':'尚未選型'}</strong><span class="${getMode(a)==='hold'?'warn':u&&d>=-.001?'ok':'warn'}">${getMode(a)==='hold'?'⚠ 保留原配置：'+safe(a.preservedModel||'手動容量')+'（原 '+safe(a.preservedFromType||'')+'／'+safe(a.preservedFromBrand||'')+'），新系統配對待確認':!u?(a.brand?'⚠ 型錄資料不足／待選型':'⚠ 請先選廠牌'):d<-.001?'⚠ 容量不足 '+fixed(-d)+' kW':num(a.need)>0&&installed/num(a.need)>1.8?'⚠ 容量偏大（+'+fixed(d)+' kW），請檢查':'✓ 初步足夠（裕度 +'+fixed(d)+' kW）'}</span><button type="button" class="btn secondary match-reset" onclick="resetAllocationMatch('${a.id}')">↻ 回復自動選機</button></label>
+        <button class="btn danger allocation-action" onclick="deleteAllocation('${a.id}')">刪除此套</button></div></div>`;}).join('')}</div>`;}).join('');
+  }
+  // Keep one outdoor system per type + brand + sys, grouping allocations across rooms.
+  function allVRF(){const groups=new Map();for(const a of state.allocations.filter(a=>a.type==='VRF')){const key=JSON.stringify([a.brand||'',a.sys||'']);if(!groups.has(key))groups.set(key,{key,brand:a.brand,sys:a.sys,items:[]});groups.get(key).items.push(a);}return [...groups.values()];}
+  let vrfGroups=[];
+  function outdoorEntries(g){if(!Array.isArray(state.outdoorUnits[g.key])){
+    let old=state.outdoors?.[g.sys];state.outdoorUnits[g.key]=old&&num(old.kw)>0?[{id:token(),model:old.model||'',kw:num(old.kw),qty:1}]:[{id:token(),model:'',kw:0,qty:1}];}
+    return state.outdoorUnits[g.key];}
+  function addOutdoor(gi){const g=vrfGroups[gi];if(!g)return;outdoorEntries(g).push({id:token(),model:'',kw:0,qty:1,manualFixed:true});save();renderSystems();}
+  window.addOutdoor=addOutdoor;
+  function removeOutdoor(gi,id){const g=vrfGroups[gi];if(!g)return;const x=outdoorEntries(g);if(x.length===1){message('每個 VRF 系統至少要有一筆室外機配置');return;}state.outdoorUnits[g.key]=x.filter(u=>u.id!==id);save();renderSystems();}
+  window.removeOutdoor=removeOutdoor;
+  function changeOutdoor(gi,id,k,v){const g=vrfGroups[gi];if(!g)return;let e=outdoorEntries(g).find(e=>e.id===id);if(!e)return;e.manualFixed=true;e.autoAssigned=false;e[k]=['kw','qty','hp'].includes(k)?num(v):v;if(k==='catalog'){let c=state.catalog.find(c=>c.id===v);if(c){e.model=c.model;e.kw=num(c.kw);e.hp=num(c.hp)||(String(c.model).match(/RXYQ(\d+)/i)?Number(String(c.model).match(/RXYQ(\d+)/i)[1]):0);e.estimated=false;}}else if(k==='kw'||k==='model'){e.estimated=false;}else if(k==='hp'&&!(num(e.kw)>0)){e.kw=Number((num(v)*hpFactor()).toFixed(2));e.estimated=true;}save();renderSystems();}
+  window.changeOutdoor=changeOutdoor;
+  // HP is a planning unit. Use a project-editable kW/HP factor rather than claiming all brands share it.
+  state.hpPolicy ||= {kwPerHP:2.8,targetRatio:100,maxModules:3};
+  function hpFactor(){return Math.max(.1,num(state.hpPolicy.kwPerHP)||2.8)}
+  function hpTarget(){return Math.min(200,Math.max(50,num(state.hpPolicy.targetRatio)||100))}
+  function hpMaxModules(){return Math.min(8,Math.max(1,Math.round(num(state.hpPolicy.maxModules)||3)))}
+  function hpProposal(inside){
+    if(!(inside>0))return null;
+    const required=inside/(hpTarget()/100)/hpFactor();
+    const standards=[8,10,12,14,16,18,20],plans=[];
+    // Enumerate combinations without treating these as manufacturer-approved combinations.
+    function walk(arr,minIdx){
+      if(arr.length){const hp=arr.reduce((a,b)=>a+b,0),kw=hp*hpFactor(),ratio=inside/kw*100;
+        if(hp+1e-8>=required)plans.push({modules:[...arr],hp,kw,ratio});}
+      if(arr.length>=hpMaxModules())return;
+      for(let i=minIdx;i<standards.length;i++)walk([...arr,standards[i]],i);
+    }
+    walk([],0);
+    plans.sort((a,b)=>a.hp-b.hp||a.modules.length-b.modules.length||a.modules.join(',').localeCompare(b.modules.join(',')));
+    return {required,ideal:plans[0]||null};
+  }
+  function updateHPPolicy(k,v){state.hpPolicy[k]=num(v);save();renderSystems();renderHPReport()}
+  window.updateHPPolicy=updateHPPolicy;
+  function useHPDraft(gi){
+    const g=vrfGroups[gi];if(!g)return;
+    const inside=g.items.reduce((t,a)=>t+cap(a)*qty(a),0),p=hpProposal(inside);
+    if(!p?.ideal){message('試算無可用組合；請調整模組台數上限或手動輸入型錄。');return;}
+    // Replace only after explicit click. Still labeled as unverified trial and does not set any real model.
+    state.outdoorUnits[g.key]=p.ideal.modules.map(hp=>({id:token(),model:'HP試算／待確認型錄',hp,kw:Number((hp*hpFactor()).toFixed(2)),qty:1,estimated:true,manualFixed:true}));
+    save();renderSystems();renderHPReport();message('已將HP試算組合帶入室外機草稿，請改選實際廠牌型錄並確認容量。');
+  }
+  window.useHPDraft=useHPDraft;
+  function openCatalogAdmin(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!=='catalog'));renderCatalog();window.scrollTo({top:0,behavior:'smooth'});}
+  window.openCatalogAdmin=openCatalogAdmin;
+  function closeCatalogAdmin(){document.querySelector('[data-tab="report"]').click()}
+  window.closeCatalogAdmin=closeCatalogAdmin;
+  function renderHPReport(){
+    const groups=allVRF();
+    let h='<h2>VRV／VRF 系統連結率與室外機 HP 統計</h2><div class="scroll"><table class="data"><thead><tr><th>系統</th><th>廠牌</th><th>室內機額定 kW</th><th>室外機額定 kW</th><th>室外機 HP</th><th>名目連結率</th><th>按目標推算 HP</th><th>覆核</th></tr></thead><tbody>';
+    for(const g of groups){const inside=g.items.reduce((t,a)=>t+cap(a)*qty(a),0),us=outdoorEntries(g),ok=us.reduce((t,u)=>t+num(u.kw)*Math.max(1,num(u.qty)),0),hp=us.reduce((t,u)=>t+num(u.hp)*Math.max(1,num(u.qty)),0),p=hpProposal(inside),estimated=us.some(u=>u.estimated||!u.model||u.model.includes('HP試算'));
+      h+=`<tr><td>${esc(g.sys)}</td><td>${esc(g.brand)}</td><td>${fixed(inside)}</td><td>${fixed(ok)}</td><td>${hp?fixed(hp,0):'未建檔'}</td><td>${ok?fixed(inside/ok*100,1)+'%':'—'}</td><td>${p?fixed(p.required,1)+' HP':'—'}</td><td class="${estimated?'warn':'ok'}">${estimated?'試算／須查型錄':'仍須查配對表'}</td></tr>`;
+    }
+    h+='</tbody></table></div><p class="hint">本表連結率 = 室內機額定冷房能力總和 ÷ 室外機額定冷房能力總和 × 100%；HP 欄若為試算不代表機型可連接。不同廠牌不可跨系統合併。</p>';
+    $('hpReport').innerHTML=h;
+  }
+  // Auto outdoor sizing: nominal capacity matching using same-brand and same-series catalogue entries.
+  // No assertion about manufacturer-approved indoor/outdoor pairing is made.
+  function outdoorCataloguePlan(g,inside){
+    if(!(inside>0)||!g.brand)return null;
+    const models=state.catalog.filter(c=>c.type==='VRF'&&c.role==='室外機'&&c.brand===g.brand&&num(c.kw)>0);
+    if(!models.length)return null;
+    const groups=new Map();
+    for(const c of models){const key=c.series||'未分類';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c);}
+    const target=inside/(hpTarget()/100), plans=[];
+    for(const [series,listed] of groups){
+      // Never mix different model series. Keep the best unique 16 capacity levels per series.
+      const seen=new Set();const candidates=listed.slice().sort((a,b)=>num(a.kw)-num(b.kw)).filter(c=>{const k=String(c.model)+'/'+c.kw;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,16);
+      function visit(start,arr,kw){
+        if(arr.length&&kw+1e-7>=target){
+          const ratio=inside/kw*100;
+          plans.push({items:arr.slice(),kw,ratio,series,excess:kw-target});
+          return;
+        }
+        if(arr.length>=hpMaxModules())return;
+        for(let i=start;i<candidates.length;i++){
+          const c=candidates[i];
+          // Avoid enormous trial combinations on catalogue changes.
+          if(kw+num(c.kw)>target*2.6 && arr.length)continue;
+          visit(i,[...arr,c],kw+num(c.kw));
+        }
+      }
+      visit(0,[],0);
+    }
+    plans.sort((a,b)=>{
+      // Prioritize commercial VRV H catalogue over unrelated residential multi-split series for 大金.
+      const score=p=>(/VRV H|RXYQ/i.test(p.series)?0:1);
+      return score(a)-score(b)||a.excess-b.excess||a.items.length-b.items.length||a.series.localeCompare(b.series);
+    });
+    return plans[0]||null;
+  }
+  function outdoorFingerprint(g,inside){
+    return JSON.stringify([g.brand,g.sys,Number(inside.toFixed(3)),hpTarget(),hpMaxModules(),
+      state.catalog.filter(c=>c.role==='室外機'&&c.type==='VRF'&&c.brand===g.brand).map(c=>[c.id,c.kw,c.series])]);
+  }
+  function syncOutdoorAuto(g,inside){
+    // A retained split-system indoor unit is NOT verified as a VRF indoor unit.
+    // Do not automatically select an outdoor unit from unverified cross-system capacities.
+    if(g.items.some(a=>getMode(a)==='hold'))return;
+    const entries=outdoorEntries(g);
+    // Respect user-edited equipment. Only replace unconfigured or previously auto-created schedules.
+    if(entries.some(u=>u.manualFixed||(!u.autoAssigned&&(u.model||num(u.kw)>0))))return;
+    const stamp=outdoorFingerprint(g,inside);
+    if(entries[0]?.autoFingerprint===stamp)return;
+    const match=outdoorCataloguePlan(g,inside);
+    if(match){
+      const units=[];
+      for(const c of match.items){
+        const prev=units.find(u=>u.catalogId===c.id);
+        if(prev){prev.qty++;continue;}
+        const parsed=String(c.model).match(/RXYQ(\d+)/i);
+        units.push({id:token(),catalogId:c.id,model:c.model,series:c.series,
+          hp:num(c.hp)||(parsed?Number(parsed[1]):0),kw:num(c.kw),qty:1,
+          estimated:false,autoAssigned:true});
+      }
+      units[0].autoFingerprint=stamp;
+      state.outdoorUnits[g.key]=units;
+    }else{
+      const p=hpProposal(inside);
+      // A missing brand catalogue must never produce a fabricated model number.
+      state.outdoorUnits[g.key]=[{id:token(),model:'',kw:0,hp:0,qty:1,
+        estimated:true,autoAssigned:true,autoFingerprint:stamp,needsCatalogue:true,
+        suggestedHP:p?.ideal?.hp||0}];
+    }
+    save();
+  }
+  function autoOutdoorNow(gi){
+    const g=vrfGroups[gi];if(!g)return;
+    delete state.outdoorUnits[g.key];
+    const inside=g.items.reduce((t,a)=>t+cap(a)*qty(a),0);
+    syncOutdoorAuto(g,inside);
+    renderSystems();
+    message('已依指定廠牌與目標連結率重新搜尋室外機；請覆核實際配對與能力修正。');
+  }
+  window.autoOutdoorNow=autoOutdoorNow;
+  function lockOutdoorManual(gi){
+    const g=vrfGroups[gi];if(!g)return;
+    const us=outdoorEntries(g);
+    us.forEach(u=>{u.manualFixed=true;u.autoAssigned=false;delete u.autoFingerprint;});
+    save();renderSystems();message('室外機已切換手動模式，不會再被自動匹配覆蓋。');
+  }
+  window.lockOutdoorManual=lockOutdoorManual;
+  function renderSystems(){
+    vrfGroups=allVRF();
+    const policy=`<div class="hp-controls"><label class="field">每 HP 換算 kW（試算基準）<input type="number" min="0.1" step="0.1" value="${hpFactor()}" onchange="updateHPPolicy('kwPerHP',this.value)"></label><label class="field">目標名目連結率 %（自行設定）<input type="number" min="50" max="200" step="1" value="${hpTarget()}" onchange="updateHPPolicy('targetRatio',this.value)"></label><label class="field">試算最大模組台數<input type="number" min="1" max="8" step="1" value="${hpMaxModules()}" onchange="updateHPPolicy('maxModules',this.value)"></label></div>`;
+    $('vrfSystems').innerHTML=policy+vrfGroups.map((g,gi)=>{
+      const inside=g.items.reduce((t,a)=>t+cap(a)*qty(a),0);syncOutdoorAuto(g,inside);const us=outdoorEntries(g),outcap=us.reduce((t,u)=>t+num(u.kw)*Math.max(1,num(u.qty)),0),hpSum=us.reduce((t,u)=>t+num(u.hp)*Math.max(1,num(u.qty)),0),ratio=outcap>0?inside/outcap*100:null,proposal=hpProposal(inside);
+      const catalog=state.catalog.filter(c=>c.type==='VRF'&&c.role==='室外機'&&c.brand===g.brand);
+      return `<div class="alloc-room"><h3>${esc(g.sys||'尚未指定系統')} <span class="mini-badge">${esc(g.brand||'未選廠牌')}</span></h3>
+      <div class="alloc-meta"><span>共同空間：${esc([...new Set(g.items.map(a=>state.rooms.find(r=>r.id===a.roomId)?.name||''))].join('、'))}</span></div>
+      ${g.items.some(a=>getMode(a)==='hold')?'<div class="compliance-alert">⚠ 這套 VRF 系統含跨系統保留的室內機配置。已保留原容量與台數供設計核對，但尚未確認 VRF 相容性；系統暫停依此自動選配室外機。</div>':''}
+      <div class="hp-card"><div>室內機額定合計<strong>${fixed(inside)} kW</strong></div><div>目前外機額定合計<strong>${fixed(outcap)} kW</strong></div><div>目前名目連結率<strong>${ratio===null?'—':fixed(ratio,1)+'%'}</strong></div><div>已登錄室外機馬力<strong>${hpSum?fixed(hpSum,0)+' HP':'—'}</strong></div></div>
+      <div class="hp-alert">依目標 ${hpTarget()}% 試算，理論至少需 ${proposal?fixed(proposal.required,1)+' HP':'—'}；${proposal?.ideal?'常見模組草稿 '+proposal.ideal.modules.join(' + ')+' HP（共 '+proposal.ideal.hp+' HP；估 '+fixed(proposal.ideal.kw)+' kW，名目連結率約 '+fixed(proposal.ideal.ratio,1)+'%）':'尚無符合模組上限的組合'}。**此僅是依 1 HP 換算係數推估，不是廠商核定連接表。**</div>
+      <div class="auto-outdoor-message ${us.some(u=>u.needsCatalogue)?'warn':'ok'}">${us.some(u=>u.needsCatalogue)
+      ?'⚠ 此廠牌目前缺少可匹配的 VRF 室外機型錄，不能自動指定真實型號；估算需求約 '+fixed(proposal?.required||0,1)+' HP，請補入型錄或手動選機。'
+      :us.every(u=>u.autoAssigned)?'✓ 已依廠牌型錄自動帶入室外機（名目容量初選），請確認廠商允許配對。':'目前為手動設定／試算方案。'}
+      </div><div class="buttons"><button class="btn" onclick="autoOutdoorNow(${gi})">↻ 重新自動匹配室外機</button><button class="btn secondary" onclick="lockOutdoorManual(${gi})">✎ 改為手動指定</button><button class="btn secondary" onclick="useHPDraft(${gi})" ${proposal?.ideal?'':'disabled'}>↪ 套用 HP 試算草稿（待覆核）</button></div>
+      <div class="scroll"><table class="data system-table"><thead><tr><th>序</th><th>廠商型錄外機</th><th>室外機型號</th><th>HP（可填）</th><th>額定 kW</th><th>台數</th><th>總 kW</th><th>操作</th></tr></thead><tbody>
+      ${us.map((u,i)=>`<tr><td>${i+1}</td><td><select onchange="changeOutdoor(${gi},'${u.id}','catalog',this.value)"><option value="">手動／試算草稿</option>${catalog.map(c=>`<option value="${esc(c.id)}" ${u.model===c.model?'selected':''}>${esc(c.model)} (${c.kw} kW)</option>`).join('')}</select></td><td><input value="${esc(u.model||'')}" onchange="changeOutdoor(${gi},'${u.id}','model',this.value)"></td><td><input class="small" type="number" min="0" step="1" value="${esc(u.hp||'')}" placeholder="HP" onchange="changeOutdoor(${gi},'${u.id}','hp',this.value)"></td><td><input class="small" type="number" min="0" step="0.01" value="${esc(u.kw||'')}" onchange="changeOutdoor(${gi},'${u.id}','kw',this.value)"></td><td><input class="small" type="number" min="1" step="1" value="${esc(u.qty)}" onchange="changeOutdoor(${gi},'${u.id}','qty',this.value)"></td><td>${fixed(num(u.kw)*Math.max(1,num(u.qty)))}</td><td><button class="btn danger" onclick="removeOutdoor(${gi},'${u.id}')">刪除</button></td></tr>`).join('')}
+      </tbody></table></div><div class="buttons"><button class="btn secondary" onclick="addOutdoor(${gi})">＋ 增加室外機</button></div><p class="allocation-help">${us.some(u=>u.estimated)?'目前包含以 HP 換算的試算容量；請以型錄修正。':'若為實際廠商型號，仍須覆核允許配對。'} 連結率僅為名目容量比例；管長、高低差、冷媒配管、實際冷房能力及廠商並聯限制均未自動認證。</p></div>`;
+    }).join('')||'<div class="notice">目前沒有 VRV／VRF 系統，請先在上方空間配置中新增 VRF。</div>';
+    renderHPReport();
+  }
+
+  function renderRoomsAugmented(){oldRenderRooms();document.querySelectorAll('#roomRows tr').forEach((tr,i)=>{let r=state.rooms[i];if(r){let td=document.createElement('td');td.innerHTML=`<button class="btn secondary" onclick="goAllocate('${r.id}')">配置系統</button>`;tr.appendChild(td);}});}
+  function renderReportAlloc(){const loads=state.rooms.reduce((s,r)=>s+loadKw(r),0),allocated=state.allocations.reduce((s,a)=>s+num(a.need),0),capacity=state.allocations.reduce((s,a)=>s+cap(a)*qty(a),0);const items=[['空間數',state.rooms.length],['設計負荷 kW',fixed(loads)],['配機配置筆數',state.allocations.length],['VRF 系統數',allVRF().length]];$('stats').innerHTML=items.map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+    let rows=state.allocations.map(a=>{let r=state.rooms.find(r=>r.id===a.roomId);return `<tr><td><span class="floor-badge">${safe(r?.floor||'未指定樓層')}</span></td><td>${safe(r?.name)}</td><td>${safe(a.type)}</td><td>${safe(a.sys)}</td><td>${safe(a.brand)}</td><td>${safe((getMode(a)==='hold'?'保留：'+(a.preservedModel||'原配置')+'（待核對）':getMode(a)==='kw'?'手動容量（未確認機型）':chosen(a)?.model||'待選'))}</td><td>${fixed(a.need)}</td><td>${cap(a)?fixed(cap(a)*qty(a)):'—'}</td></tr>`;}).join('');$('systemReport').innerHTML=`<h2>各空間／系統配機明細</h2><div id="floorOverview" class="floor-overview"></div><div class="scroll"><table class="data"><thead><tr><th>樓層</th><th>空間</th><th>類別</th><th>系統</th><th>廠牌</th><th>型號</th><th>分配負荷 kW</th><th>室內機容量 kW</th></tr></thead><tbody>${rows}</tbody></table></div><p class="notice">設計總負荷 ${fixed(loads)} kW，配置分配負荷合計 ${fixed(allocated)} kW（差額 ${fixed(allocated-loads)} kW），已選室內機總容量 ${fixed(capacity)} kW。各房間分配負荷需逐一核對，勿將機型總容量誤認為房間設計負荷。</p>`;
+  }
+  // V1.8: floor-wise load summary: sum each room only once even when split among multiple systems.
+  function renderFloorOverview(){
+    const summaries=new Map();
+    for(const r of state.rooms){
+      const floor=(r.floor||'未指定樓層').trim()||'未指定樓層';
+      if(!summaries.has(floor))summaries.set(floor,{rooms:0,load:0,configs:0,indoor:0});
+      const x=summaries.get(floor);x.rooms++;x.load+=loadKw(r);
+      const all=state.allocations.filter(a=>a.roomId===r.id);x.configs+=all.length;
+      x.indoor+=all.reduce((t,a)=>t+cap(a)*qty(a),0);
+    }
+    const display=document.getElementById('floorOverview');if(!display)return;
+    display.innerHTML='<h3>各樓層負荷與配機統計</h3><div class="scroll"><table class="data floor-report"><thead><tr><th>樓層／區域</th><th>空間數</th><th>設計總負荷 kW</th><th>配機套數</th><th>室內機名目容量 kW</th></tr></thead><tbody>'+
+      [...summaries.entries()].sort((a,b)=>a[0].localeCompare(b[0],'zh-Hant',{numeric:true})).map(([level,x])=>`<tr><td><span class="floor-badge">${safe(level)}</span></td><td>${x.rooms}</td><td>${fixed(x.load)}</td><td>${x.configs}</td><td>${fixed(x.indoor)}</td></tr>`).join('')+'</tbody></table></div>';
+  }
+  // CSV export uses allocations so repeated room names do not duplicate their total room load.
+  window.downloadCSV=function(){let rs=[['案件','樓層','室名','空間總需求kW','本配置分配需求kW','系統類型','廠牌','系統編號','室內機型號','單台冷房kW','室內機台數','配機總容量kW','配置容量判斷','設計室溫°C']];for(const a of state.allocations){let r=state.rooms.find(r=>r.id===a.roomId);rs.push([state.project,r?.floor||'未指定樓層',r?.name||'',fixed(loadKw(r)),fixed(a.need),a.type,a.brand,a.sys,(getMode(a)==='hold'?'保留：'+(a.preservedModel||'原配置')+'（跨系統待核對）':getMode(a)==='kw'?'手動冷房能力（未指定實機型號）':chosen(a)?.model||''),cap(a)||'',qty(a),fixed(cap(a)*qty(a)),cap(a)*qty(a)>=num(a.need)?'初步足夠':'不足／未選機',r?.designTemp??'']);}rs.push([]);rs.push(['VRF系統','廠牌','系統編號','室內機容量合計kW','外機額定合計kW','外機HP合計','名目連結率%','推算最低HP','說明']);for(const g of allVRF()){const ins=g.items.reduce((s,a)=>s+cap(a)*qty(a),0),entries=outdoorEntries(g),out=entries.reduce((s,u)=>s+num(u.kw)*Math.max(1,num(u.qty)),0),hp=entries.reduce((s,u)=>s+num(u.hp)*Math.max(1,num(u.qty)),0),pr=hpProposal(ins);rs.push(['VRF',g.brand,g.sys,fixed(ins),fixed(out),hp||'',out?fixed(ins/out*100,1):'',pr?fixed(pr.required,1):'','HP為規劃試算，實際選機須依廠商核定']);}download(makeCsv(rs),'空調多系統配機清單.csv','text/csv;charset=utf-8')};
+  const origImportJSON=window.importJSON;
+  window.importJSON=function(el){let file=el.files[0];if(!file)return;file.text().then(t=>{try{let data=JSON.parse(t);if(!Array.isArray(data.rooms)||!Array.isArray(data.catalog))throw Error('案件備份格式不符');state=data;state.rooms.forEach(r=>{if(r.floor===undefined||r.floor===null)r.floor=state.floor||'未指定樓層'});state.outdoors ||= {};state.compliance ||= {lawScope:'unknown',lawDefaultTemp:26};if(!Array.isArray(state.allocations))delete state.allocations;initAllocations();['project','floor','areaUnit','loadUnit'].forEach(id=>$(id).value=state[id]||'');save();renderAll();message('案件備份已匯入（含多系統配機）');}catch(e){message('匯入失敗：'+e.message);}});el.value=''};
+  // Existing functions call renderAll by name; this new implementation preserves the previous tabs and compliance functions.
+  renderAll=function(){state.hpPolicy ||= {kwPerHP:2.8,targetRatio:100,maxModules:3};initAllocations();renderRoomsAugmented();renderAllocationRooms();renderSystems();renderCatalog();renderCompliance();renderReportAlloc();renderFloorOverview();};
+  // Sync changes in per-space need only for a single default allocation, without overwriting a deliberate split.
+  updateRoom=function(id,k,v){const r=state.rooms.find(x=>x.id===id);const before=r?loadKw(r):0,oldBrand=r?.brand||'';oldUpdateRoom(id,k,v);
+    if(r&&k==='brand'){
+      for(const a of state.allocations.filter(a=>a.roomId===id&&a.type===r.type)){
+        if(!a.brand||a.brand===oldBrand){a.brand=r.brand;a.selected='';a.manualKw='';a.qtyManual=false;a.qty=1;}
+      }
+      save();renderAll();
+    }
+if(r&&['area','density'].includes(k)){const aa=state.allocations.filter(a=>a.roomId===id);if(aa.length===1&&Math.abs(num(aa[0].need)-before)<.02){aa[0].need=loadKw(r);save();renderAll();}}
+    if(r&&k==='type'&&state.allocations.filter(a=>a.roomId===id).length===1){const a=state.allocations.find(a=>a.roomId===id);a.type=r.type;a.brand='';a.selected='';a.manualKw='';a.qtyManual=false;save();renderAll();}
+  };
+  removeRoom=function(id){oldRemoveRoom(id);state.allocations=state.allocations.filter(a=>a.roomId!==id);save();renderAll();};
+  renderAll();save();
 })();
-</script></body></html>
+
+</script>
+<script>
+/* V1.8 add-on: isolated scenario analysis, preserves original load calculations */
+(function(){
+  function n(v){return Number(v)}
+  function val(v){return v===''||v===undefined||v===null?null:Number(v)}
+  function f(v){return Number(v).toFixed(2)}
+  function init(){
+    state.compliance ||= {};
+    if(state.compliance.scenarioBaseTemp===undefined)state.compliance.scenarioBaseTemp=26;
+    if(state.compliance.scenarioSlope===undefined)state.compliance.scenarioSlope='';
+  }
+  function renderScenario(){
+    init();
+    const c=state.compliance, base=val(c.scenarioBaseTemp), slope=val(c.scenarioSlope), validSlope=slope!==null&&Number.isFinite(slope)&&slope>=0;
+    const b=document.getElementById('scenarioBaseTemp'),sl=document.getElementById('scenarioSlope');
+    if(b&&document.activeElement!==b)b.value=c.scenarioBaseTemp;
+    if(sl&&document.activeElement!==sl)sl.value=c.scenarioSlope;
+    let totalOriginal=0,totalTrial=0,hasTemps=0,under=0;
+    const rows=state.rooms.map(r=>{
+      const original=loadKw(r),t=val(r.designTemp),dt=t===null||base===null?null:t-base;
+      totalOriginal+=original;
+      if(t!==null)hasTemps++;
+      const law=c.lawScope==='designated'&&t!==null&&t<26;
+      if(law)under++;
+      const trial=dt!==null&&validSlope?Math.max(0, original-slope*dt):null;
+      if(trial!==null)totalTrial+=trial;
+      let msg=t===null?'尚未輸入設計溫度':law?'低於指定場所一般 26°C 營運限值；請核對例外':c.lawScope==='unknown'?'尚未確認是否適用指定場所規範':c.lawScope==='other'?'非指定場所：仍須檢查其他節能要求':'設計溫度記錄完成；非現場合規認證';
+      const delta=trial===null?null:trial-original;
+      return `<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td><input class="ctemp" type="number" min="10" max="40" step="0.5" value="${t===null?'':t}" onchange="updateDesignTemp('${r.id}',this.value)"></td><td>${dt===null?'—':(dt>0?'+':'')+dt.toFixed(1)}</td><td>${f(original)}</td><td>${trial===null?'待輸入敏感度':f(trial)}</td><td class="${delta===null?'':delta<0?'scenario-pos':'scenario-neg'}">${delta===null?'—':(delta>0?'+':'')+f(delta)+' kW'}</td><td class="${law?'bad':'warn'}">${esc(msg)}</td></tr>`;
+    });
+    const tbody=document.getElementById('lawRoomRows');
+    if(tbody)tbody.innerHTML=rows.join('')||'<tr><td colspan="9">尚無空間</td></tr>';
+    const complete=hasTemps===state.rooms.length&&validSlope&&base!==null;
+    const summary=document.getElementById('scenarioSummary');
+    if(summary) summary.innerHTML=`<div><small>原始設計負荷</small><strong>${f(totalOriginal)} kW</strong></div><div><small>情境試算負荷</small><strong>${complete?f(totalTrial)+' kW':'尚無完整試算'}</strong></div><div><small>兩者差異</small><strong>${complete?(totalTrial-totalOriginal>0?'+':'')+f(totalTrial-totalOriginal)+' kW':'—'}</strong></div><div style="grid-column:1/-1" class="scenario-note">此情境試算公式：Q新 = max(0, Q原 − 敏感度 ×（設計室溫 − 原始參考室溫）)。敏感度必須來自您的外殼／新風顯熱計算；不包含潛熱、濕度、人員、設備等可能的變化。<b>情境試算不會更動選機容量、原始負荷或 VRF 配機。</b></div>`;
+    const overall=document.getElementById('lawSummary');
+    if(overall)overall.textContent=`已記錄 ${state.rooms.length} 個空間，已填設計溫度 ${hasTemps} 個；指定場所低於 26°C 的空間 ${under} 個。上方全案溫度只是參考值，使用「套用」才會更新每筆空間。`;
+  }
+  window.updateScenarioBase=function(v){init();state.compliance.scenarioBaseTemp=v===''?'':Number(v);save();renderScenario()};
+  window.updateScenarioSlope=function(v){init();state.compliance.scenarioSlope=v===''?'':Number(v);save();renderScenario()};
+  window.applyProjectTemp=function(){const c=state.compliance||{},v=val(c.lawDefaultTemp);if(v===null||v<10||v>40){message('請輸入 10 至 40°C 的設計參考溫度');return;}state.rooms.forEach(r=>r.designTemp=v);save();renderScenario();message(`已將 ${v}°C 套用至 ${state.rooms.length} 個空間；原始負荷與機型未變更。`)};
+  renderCompliance=function(){let c=state.compliance||{};for(let k of ['lawScope','lawDefaultTemp','lawVenue','lawReviewer']){let el=$(k);if(el&&document.activeElement!==el)el.value=c[k]??'';}renderScenario();};
+  updateCompliance=function(k,v){state.compliance||={};state.compliance[k]=k==='lawDefaultTemp'?(v===''?'':Number(v)):v;save();renderCompliance();};
+  updateDesignTemp=function(id,v){let r=state.rooms.find(r=>r.id===id);if(!r)return;r.designTemp=v===''?'':Number(v);save();renderCompliance();};
+  renderCompliance();
+})();
+</script>
+</body></html>
