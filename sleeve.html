@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>套管與預留孔配置｜空調水管工程工具</title><link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/><link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/><link href="icon-512.png" rel="icon" sizes="512x512" type="image/png"/><link href="manifest.webmanifest" rel="manifest"/><meta content="#135d88" name="theme-color"/><style>
+:root{font-family:Arial,'Microsoft JhengHei','PingFang TC',sans-serif;color:#1b2c40;background:#f2f6fa}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:28px 18px 55px}.hero{background:#12365c;color:white;border-radius:17px;padding:25px 30px;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:27px}.hero p{margin:0;color:#d9e6f2;font-size:14px;line-height:1.65}.pill{display:inline-block;background:#e0f4e9;color:#166341;border-radius:30px;padding:4px 11px;font-size:12px;font-weight:bold;margin-bottom:10px}.panel{background:white;border:1px solid #dce6ee;border-radius:15px;padding:21px;margin:15px 0;box-shadow:0 2px 10px #16355208}h2{font-size:18px;margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;color:#52647a;display:block;margin-bottom:7px;font-weight:600}input,select{width:100%;border:1px solid #bbcbd9;border-radius:9px;background:white;padding:12px;font-size:16px;color:#172a3d}input:focus,select:focus{outline:2px solid #7cb5ed;border-color:#3277b8}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid #cbd9e6;background:#f4f8fc;padding:12px 18px;border-radius:9px;font-size:15px;cursor:pointer;color:#234362}.tab.active{color:white;background:#12619b;border-color:#12619b}.result{margin-top:18px;border-radius:12px;padding:18px 20px;background:#eaf5ff;border:1px solid #c9e3f9}.result.empty{background:#f4f6f9;border-color:#e1e7ee}.result.warn{background:#fff6e8;border-color:#f2d5a7}.result .size{font-size:34px;font-weight:800;color:#124d83;line-height:1.3}.result .minor{font-size:14px;color:#4d6074;line-height:1.8}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{cursor:pointer;font-weight:bold;font-size:14px;border-radius:9px;padding:11px 16px;border:1px solid #ccd9e6;background:#fff;color:#2e4a62}.primary{background:#1374b1;border-color:#1374b1;color:white}.danger{color:#a13333}.small{padding:7px 11px;font-size:12px}.note{font-size:12px;color:#617487;line-height:1.8;margin:13px 0 0}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th{background:#eaf1f8;color:#37516c;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid #e6edf3}tr:hover td{background:#f8fbfe}.muted{color:#7a8793}.count{float:right;font-size:13px;color:#617487}.footer{text-align:center;color:#8b99a9;font-size:12px;margin-top:25px}@media(max-width:640px){.fields{grid-template-columns:1fr}.hero h1{font-size:23px}.panel{padding:16px}.tab{flex:1;padding:11px 6px;font-size:13px}.wrap{padding:12px 10px}}@media print{body{background:#fff}.hero{color:#000;background:white;border:1px solid #ddd}.buttons,.tabs,.note,.hide-print{display:none!important}.panel{box-shadow:none}input,select{border:0}}
+@media(max-width:640px){html{-webkit-text-size-adjust:100%}body{background:#f3f6fa}.wrap{padding:0 0 32px}.hero{border-radius:0 0 19px 19px;padding:21px 17px 22px;margin-bottom:12px}.hero h1{font-size:24px;line-height:1.35}.hero p{font-size:13px}.panel{margin:10px 10px 14px;padding:16px;border-radius:15px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tab{min-height:62px;line-height:1.4;font-size:14px;padding:8px 4px;touch-action:manipulation}.fields{gap:13px}label{font-size:14px;margin-bottom:7px}input,select{min-height:53px;font-size:18px;padding:12px 14px}input{font-variant-numeric:tabular-nums}.result{padding:19px;margin-top:14px}.result .size{font-size:49px;line-height:1.25}.result .minor{font-size:14px}.buttons button{min-height:46px;flex:1}h2{font-size:18px}.table-scroll{-webkit-overflow-scrolling:touch}th,td{padding:11px 10px}.footer{padding:0 12px}.count{float:none;display:block;margin-top:3px}.pill{line-height:1.6}}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
+.voice-line{display:flex;gap:8px;align-items:stretch}.voice-line input{min-width:0;flex:1}.voice-btn{white-space:nowrap;background:#12619b;color:white;border-color:#12619b;font-size:16px;padding:10px 14px;min-width:105px}.voice-btn:disabled{opacity:.65}.voice-help{font-size:12px;line-height:1.6;color:#546a7c;margin-top:7px}.voice-help.error{color:#ab3b2f}.voice-btn.listening{background:#b83744;border-color:#b83744}@media(max-width:640px){.voice-btn{min-height:53px;min-width:103px}}
+
+/* 藍綠工業管線背景美編（不更動查詢邏輯） */
+html{min-height:100%;background:#e8f5fb}
+body{min-height:100vh;background:#e8f5fb url("hvac-water-background.jpg") center top / cover no-repeat;}
+.hero{background:linear-gradient(115deg,rgba(8,48,90,.94),rgba(9,114,144,.90));box-shadow:0 12px 30px rgba(7,65,103,.15);border:1px solid rgba(255,255,255,.36)}
+.panel{background:rgba(255,255,255,.96);border:1px solid rgba(207,234,244,.9);box-shadow:0 9px 24px rgba(12,67,112,.10);backdrop-filter:blur(5px)}
+.result{background:rgba(233,247,255,.96)}
+.tab.active,.primary{background:#096c9f;border-color:#096c9f}
+.footer{color:#315d78;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+@media(max-width:640px){body{background-size:auto 100%;background-position:40% top;background-attachment:scroll}.hero{border-radius:0 0 20px 20px}.panel{background:rgba(255,255,255,.97)}}
+@media print{body{background:#fff!important}.panel{background:#fff;box-shadow:none}}
+
+/* 網頁美編：可見的工業管線背景，取消頂部文字區。 */
+html{background:#e4f5fd}
+body{position:relative;min-height:100vh;background:transparent}
+body::before{content:"";position:fixed;z-index:-1;inset:0;background-image:linear-gradient(180deg,rgba(225,247,255,.04),rgba(225,247,255,.28)),url("hvac-water-background.jpg");background-position:center center;background-repeat:no-repeat;background-size:cover;pointer-events:none}
+.wrap{max-width:1120px;padding:18px 18px 55px}
+.scenic-banner{height:175px;margin:0 0 16px;border-radius:20px;background-image:url("hvac-water-background.jpg");background-size:cover;background-position:center 58%;border:1px solid rgba(225,250,255,.8);box-shadow:0 12px 32px rgba(3,71,117,.12)}
+.panel{background:rgba(255,255,255,.91);border:1px solid rgba(204,236,250,.98);box-shadow:0 9px 28px rgba(18,91,128,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.unit-switch{background:rgba(226,245,254,.8)}
+@media(max-width:640px){.wrap{padding:10px 0 28px}.scenic-banner{height:125px;margin:0 10px 12px;border-radius:16px;background-position:30% center}.panel{background:rgba(255,255,255,.94)}body::before{background-position:33% center}}
+@media print{body::before{display:none}.scenic-banner{display:none}}
+
+/* 參考資料預設收合，保留後台查詢資料與操作 */
+.ref-toggle{margin-top:15px;border:1px solid #d8e8f2;border-radius:12px;background:rgba(250,253,255,.92);overflow:hidden}
+.ref-toggle summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:13px 16px;color:#285878;font-size:14px;font-weight:700;touch-action:manipulation}
+.ref-toggle summary::-webkit-details-marker{display:none}
+.ref-toggle summary::before{content:'＋';width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;background:#e3f1fa;color:#135d85;font-size:17px}
+.ref-toggle[open] summary::before{content:'－'}
+.ref-toggle .ref-inner{padding:0 14px 15px}
+@media print{.ref-toggle:not([open]){display:none}}
+</style><style>
+.insulation-panel .insulation-selector{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.insulation-panel select{width:min(100%,370px);flex:1;min-width:190px}
+.insulation-card{background:#e9f8f6;border:1px solid #9cd6d0;border-radius:13px;padding:16px;margin:14px 0}
+.insulation-num{font-size:30px;font-weight:800;color:#065e62;margin:4px 0}
+.insulation-sub{font-size:14px;line-height:1.75;color:#355f68}
+.insulation-panel table{font-size:13px}
+.insulation-panel tr.selected td{background:#d4f0e9;font-weight:bold}
+.unit-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#eaf3fc;margin:0 0 8px;font-size:15px;font-weight:700;color:#234362}.unit-switch select{width:auto;min-width:150px;border-color:#99bfdc;color:#124d83;font-weight:bold}.unit-note{margin:3px 0 15px!important}.size-secondary{font-size:13px;font-weight:500;color:#62768a;margin-top:3px}.insulation-num small{font-size:14px;font-weight:500;display:block;margin-top:6px}@media(max-width:640px){.unit-switch{align-items:stretch;flex-direction:column}.unit-switch select{width:100%}}
+/* 只保留紅框內兩行文字與其必要深藍背景；其他原橫幅皆移除。 */
+body{background:transparent!important}
+html{background:#e9f5fb}
+body::before{z-index:0!important;opacity:1}
+.wrap{position:relative;z-index:1;max-width:1120px;padding-top:20px}
+.compact-heading{display:table;max-width:100%;width:auto;border-radius:14px;background:#15385c;color:#fff;padding:14px 20px;margin:0 0 16px;box-shadow:0 8px 26px rgba(13,65,101,.17);border:1px solid rgba(255,255,255,.4)}
+.compact-heading h1{font-size:24px;line-height:1.38;letter-spacing:.02em;margin:0 0 7px;font-weight:750}
+.compact-heading p{font-size:13px;color:#ecf7ff;margin:0;line-height:1.55}
+.panel{background:rgba(255,255,255,.94)}
+@media(max-width:640px){.wrap{padding-top:12px}.compact-heading{display:block;width:calc(100% - 20px);margin:0 10px 12px;padding:13px 14px;border-radius:13px}.compact-heading h1{font-size:21px}.compact-heading p{font-size:12px;line-height:1.7}}
+@media print{body::before{display:none!important}.compact-heading{color:#000;background:#fff;box-shadow:none;border:1px solid #ddd}}
+
+/* Sleeve & wall-penetration planner */
+.sleeve-panel{border:1px solid #afd8e5;background:rgba(255,255,255,.96)}.sleeve-intro{color:#4b6474;line-height:1.8;font-size:13px;margin:5px 0 16px}.sleeve-modes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.sleeve-modes button{flex:1;background:#eef7fc;border-color:#c9dce9;color:#234f68}.sleeve-modes button.on{background:#12619b;color:white;border-color:#12619b}.sleeve-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sleeve-row{display:grid;grid-template-columns:1.45fr .7fr .8fr auto;gap:8px;align-items:end;padding:11px 9px;background:#f5f9fc;border-radius:11px;margin:9px 0;border:1px solid #e2ebf2}.sleeve-row button{height:45px}.sleeve-row label,.sleeve-grid label{font-size:12px}.sleeve-row select,.sleeve-row input,.sleeve-grid input,.sleeve-grid select{padding:10px;font-size:16px;min-height:44px}.sleeve-extra{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sleeve-extra label{display:inline-flex;align-items:center;gap:7px;margin:0}.sleeve-results{margin-top:15px}.sleeve-hole{border:1px solid #d6e6eb;background:#f8fcfe;border-radius:14px;padding:15px;margin:10px 0}.sleeve-hole h3{margin:0 0 7px;font-size:16px;color:#114970}.sleeve-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sleeve-metric{background:#e7f5fa;border-radius:10px;padding:10px}.sleeve-metric small{display:block;color:#52697b;margin-bottom:5px}.sleeve-metric b{font-size:20px;color:#07516d}.sleeve-diagram{display:block;margin:10px auto;max-width:260px;width:100%;height:auto}.sleeve-note{font-size:12px;color:#526a76;line-height:1.8;margin-top:9px}.sleeve-summary{padding:12px;background:#eaf8f5;border-left:4px solid #0e9488;border-radius:9px;font-size:14px;line-height:1.7}.sleeve-error{color:#a33c32;background:#fff3f0;border:1px solid #eec9c3;border-radius:9px;padding:12px}.sleeve-foot{font-size:12px;color:#687c88;line-height:1.85}.sleeve-empty{font-size:13px;color:#617487;padding:10px;background:#f3f6fa;border-radius:8px}@media(max-width:640px){.sleeve-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sleeve-row{grid-template-columns:minmax(0,1fr) 76px 84px 44px;gap:5px;padding:8px 5px}.sleeve-row button{padding:4px}.sleeve-row label{font-size:11px}.sleeve-row select,.sleeve-row input{padding:8px 4px;font-size:14px}.sleeve-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sleeve-metric b{font-size:18px}}@media print{.sleeve-row button,.sleeve-modes,.sleeve-panel .buttons{display:none!important}}
+
+/* V3 液氣管同一套管孔：雙管欄位 */
+.sleeve-pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 90px 48px;gap:10px;padding:14px;background:#f5f9fc;border:1px solid #dcecf4;border-radius:12px;margin:10px 0;align-items:end}.sleeve-pair-part{display:flex;flex-direction:column;gap:7px}.sleeve-pair-part strong{color:#12619b;font-size:14px}.sleeve-pair-row label{margin:0;font-size:12px}.sleeve-pair-row select,.sleeve-pair-row input{min-height:43px;padding:8px;font-size:15px}.sleeve-pair-note{font-size:12px;color:#536c7d}.sleeve-pair-count{align-self:end}.sleeve-pair-remove{height:44px}.sleeve-unit-note{padding:9px 12px;border-radius:10px;background:#eaf8f3;color:#1a5f58;font-size:13px;line-height:1.7;margin:8px 0 12px}@media(max-width:640px){.sleeve-pair-row{grid-template-columns:1fr 1fr;gap:9px;padding:10px}.sleeve-pair-part{grid-column:span 1}.sleeve-pair-count,.sleeve-pair-remove{grid-column:span 1}.sleeve-pair-row select,.sleeve-pair-row input{width:100%;font-size:14px}}</style><style>
+/* 雙頁面分流：主功能完整保留，各頁只展示相應區塊 */
+.page-switch { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 16px; }
+.page-switch a {display:flex;gap:9px;justify-content:center;align-items:center;min-height:54px;padding:13px 12px;border:1px solid #b6d7e9;border-radius:13px;background:rgba(255,255,255,.94);color:#23536e;text-decoration:none;font-weight:750;box-shadow:0 6px 18px #173c5211;}
+.page-switch a.active{background:linear-gradient(120deg,#076aa1,#10a8a5);color:white;border-color:#0c8fa3;box-shadow:0 8px 22px #04798b33;}
+.sleeve-page main.wrap>section.panel:not(.sleeve-panel),.sleeve-page main.wrap>p.footer{display:none!important;}
+.lookup-page .sleeve-panel {display:none!important;}
+.sleeve-page .compact-heading {background:linear-gradient(118deg,#12395d,#0e747d);}
+.sleeve-page .sleeve-panel{margin-top:10px;}
+@media(max-width:640px){.page-switch{margin:11px 10px;gap:8px}.page-switch a{font-size:14px;min-height:55px;padding:9px 6px;}}
+</style><link href="theme-v5.css?v=5" rel="stylesheet"/></head><body class="sleeve-page"><main class="wrap"><header class="compact-heading"><h1>套管與預留孔配置計算</h1><p>冷媒液管＋氣管同孔｜冰水管含保溫／裸管孔徑估算</p></header><nav aria-label="功能頁面切換" class="page-switch"><a href="index.html">❄️ 管徑快速查詢</a><a aria-current="page" class="active" href="sleeve.html">🧰 套管／預留孔配置</a></nav>
+<section class="panel"><h2>管徑快速查詢 <span style="font-size:12px;color:#116c8c;background:#e5f8ff;padding:5px 9px;border-radius:16px;vertical-align:middle">RT 臨界值升一級版</span></h2><div class="unit-switch"><span>管徑顯示單位</span><select aria-label="切換管徑與保溫厚度顯示單位" id="display-unit"><option value="inch">吋（"）</option><option value="mm">mm（毫米）</option></select></div><p class="note unit-note">切換的是「管徑與保溫厚度的顯示」；GPM、LPM、RT 輸入方式不變。DN 為公稱尺寸，並非實際外徑。</p><div class="tabs" id="tabs"><button class="tab active" data-kind="chilled">❄️ 冰水管</button><button class="tab" data-kind="cooling">💧 冷卻水管</button><button class="tab" data-kind="head">🔩 集水頭</button></div><div class="fields"><div><label for="unit">查詢單位</label><select id="unit"><option value="gpm">GPM（加侖／分）</option><option value="lpm">LPM（公升／分）</option><option value="rt">RT（冷凍噸）</option></select></div><div><label for="value">輸入數值</label><div class="voice-line"><input aria-describedby="voiceHelp" id="value" inputmode="decimal" min="0" placeholder="例如：120" step="any" type="number"/><button aria-label="語音輸入冷凍噸數" class="voice-btn" id="voice" style="display:none" type="button">🎙 說噸數</button></div><div class="voice-help" id="voiceHelp">切換到 RT 後，可按麥克風說出噸數，例如「一百二十噸」。</div></div></div><div aria-live="polite" class="result empty" id="result"><div class="minor">請選擇管路類型、輸入流量或 RT，即顯示對照表的建議管徑。</div></div><div class="buttons"><button class="primary" id="add">＋ 加入查詢紀錄</button><button id="reset">清除輸入</button></div><p class="note">重要：RT 查詢只在「達到原表該級 RT 上限」時才升下一級，未達上限時維持原管徑。例如冰水管 11 RT 為 1-1/2"，12 RT 才升為 2"；2 RT 則為 1"。GPM、LPM 與原始對照表完全不變。若已達最後一級上限，會提示另行校核。本工具非流速、摩擦損失或壓降設計校核。</p></section>
+<section class="panel insulation-panel" id="insulation-panel"><h2>❄️ 冰水管保溫厚度參考（mm／吋切換）</h2>
+<p class="note">可使用上方的「管徑顯示單位」切換 DN（mm）或公稱英吋（"）；保溫厚度也會同步切換，英吋厚度為 mm ÷ 25.4 的近似值。DN 不是實際鋼管外徑。</p>
+<div class="insulation-selector"><label for="insulation-material">保溫材料與工程規範範例</label><select id="insulation-material"><option value="rubber">橡塑合成發泡保溫材</option><option value="pe">非鹵素聚乙烯發泡保溫材</option></select></div>
+<div aria-live="polite" class="insulation-card" id="insulation-result"><div class="insulation-sub">請在上方選擇冰水管並輸入流量或 RT，系統將顯示對應保溫厚度。</div></div>
+<details class="ref-toggle"><summary>顯示／隱藏保溫厚度完整對照表及資料來源</summary><div class="ref-inner">
+<div class="table-scroll"><table><thead><tr><th id="insulation-size-heading">冰水管公稱管徑（吋）</th><th id="insulation-rubber-heading">橡塑厚度（吋）</th><th id="insulation-pe-heading">非鹵素聚乙烯厚度（吋）</th></tr></thead><tbody id="insulation-table"></tbody></table></div>
+<p class="note">資料來源：公共工程第 15080 章「空調用保溫」工程規範範例。此處為工程規範參考值，並非所有工程一致適用的法定最低厚度。實際應優先依契約圖說、材料導熱係數、管內水溫、環境露點及防結露計算確認；室外或特殊環境可能需加厚。</p>
+<p class="note">參考資料：<a href="https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636696069421917462" rel="noopener noreferrer" target="_blank">衛福部食藥署工程規範 15080 範例</a></p></div></details></section>
+<section class="panel"><details class="ref-toggle"><summary>顯示／隱藏原始管徑對照表（未升級）</summary><div class="ref-inner"><h2>原始管徑對照表（未升級） <span class="count" id="tablelabel"></span></h2><div class="table-scroll"><table><thead><tr><th id="reference-size-heading">建議管徑（吋）</th><th>GPM 範圍</th><th>LPM 範圍</th><th>RT 上限</th></tr></thead><tbody id="reference"></tbody></table></div><p class="note">表格資料依上傳影像逐列人工建置，請在正式施工設計前以核准的設計基準再次核對。</p></div></details></section>
+<section class="panel sleeve-panel" id="sleeve-panel">
+<h2>🧰 套管與預留孔配置計算</h2>
+<p class="sleeve-intro">新增功能｜冷媒銅管以「液管＋氣管」為一組，兩管同孔、不拆組；冰水管依支數分孔，估算<strong>所需淨內徑</strong>和<strong>牆面預留孔徑</strong>。本功能與上方 RT／GPM 管徑查詢獨立。</p>
+<div class="sleeve-modes"><button class="on" id="sleeve-copper" type="button">冷媒銅管套管</button><button id="sleeve-chilled" type="button">冰水管預留孔</button></div>
+<div class="sleeve-grid">
+<div><label for="sleeve-holes">預計開孔數（孔）</label><input id="sleeve-holes" max="12" min="1" step="1" type="number" value="2"/></div>
+<div><label for="sleeve-gap">管與管淨距（mm）</label><input id="sleeve-gap" max="100" min="0" step="1" type="number" value="10"/></div>
+<div><label for="sleeve-clear">管束至套管內緣（mm）</label><input id="sleeve-clear" max="100" min="0" step="1" type="number" value="10"/></div>
+<div><label for="sleeve-wall">套管管壁厚（mm）</label><input id="sleeve-wall" max="50" min="0" step="0.5" type="number" value="3"/></div>
+<div><label for="sleeve-install">預留孔施工餘裕／單側（mm）</label><input id="sleeve-install" max="100" min="0" step="1" type="number" value="10"/></div>
+<div><label for="sleeve-mode">冰水管分孔依據</label><select id="sleeve-mode"><option value="insulated">含保溫外徑</option><option value="bare">不含保溫外徑</option></select></div>
+</div>
+<p class="sleeve-note">以上淨距、管壁與施工餘裕為可調整的<strong>設計假設值</strong>，不是統一法定尺寸。管徑使用實際外徑（OD）；穿越防火區劃時須依核准防火填塞系統確認可允許間隙。</p>
+<h3 id="sleeve-list-title" style="font-size:15px;margin:15px 0 8px">冷媒管組清單（液管＋氣管）</h3>
+<div id="sleeve-lines"></div>
+<div class="buttons"><button id="sleeve-add" type="button">＋ 新增冷媒管組規格</button><button class="primary" id="sleeve-calc" type="button">自動分孔・計算孔徑</button><button id="sleeve-print" type="button">列印配置</button></div>
+<div aria-live="polite" class="sleeve-results" id="sleeve-output"><p class="sleeve-empty">請輸入管徑、支數及開孔數，再點「自動分孔・計算孔徑」。</p></div>
+<p class="sleeve-foot">計算方式：單管外包直徑 = 管子實際外徑 + 兩側保溫厚度；冷媒管每組液管及氣管固定同孔，按組數分配；冰水管依支數分組。兩種模式均估算套管截面配置直徑。尺寸會進位到 10 mm 作為<strong>預留孔估算值</strong>，不是市售套管的標稱 DN。不同管材（例如 Sch 40 鋼管、配管用不銹鋼管）外徑可能不同，請核對實際選用規格、外加包覆材料及現場套管內徑。結果僅供預留孔初步配置，應另行檢查保溫連續、防水、防火封堵、管線支撐與施工順序。</p>
+<details class="ref-toggle"><summary>顯示／隱藏外徑資料參考</summary><div class="ref-inner"><p class="sleeve-foot">冷媒銅管採 ACR 銅管<strong>標示外徑</strong>（例如 5/8" = 15.875 mm），依 ASTM B280 型錄資料；冰水鋼管常用 OD 預設以 NPS 管外徑系列輸入，可自行改填實際 OD，並非所有管材通用。<a href="https://rimegroup.com/wp-content/themes/rime/assets/catalog/rime-Copper-Catalog-V1.1.pdf" rel="noopener noreferrer" target="_blank">銅管型錄</a> · <a href="https://www.engineeringtoolbox.com/ansi-steel-pipes-d_305.html" rel="noopener noreferrer" target="_blank">鋼管外徑參考</a></p></div></details>
+</section>
+<section class="panel"><h2>查詢紀錄 <span class="count" id="recordcount">0 筆</span></h2><div class="table-scroll"><table><thead><tr><th>管路</th><th>輸入條件</th><th id="records-size-heading">建議管徑</th><th>操作</th></tr></thead><tbody id="records"><tr><td class="muted" colspan="4">尚無紀錄</td></tr></tbody></table></div><div class="buttons"><button class="primary" id="export">匯出 CSV（Excel 可開啟）</button><button id="print">列印紀錄</button><button class="danger" id="clear">清除所有紀錄</button></div><p class="note">紀錄僅保存在目前瀏覽器的本機儲存空間，不會上傳網路。跨電腦傳送此 HTML 檔不會自動包含既有紀錄；請先匯出 CSV 留存。瀏覽器清除網站資料或使用無痕模式可能導致紀錄消失。</p></section><p class="footer">HVAC Pipe Size Lookup · Mobile Voice Edition · 依提供對照表查詢，非工程設計計算書</p></main>
+<script>
+(()=>{'use strict';
+// 每列：[GPM下限,GPM上限,LPM下限,LPM上限,RT上限,管徑]
+const data={
+chilled:[[0,5,0,20,2,'3/4"'],[6,10,21,40,4,'1"'],[11,20,41,79,8,'1-1/4"'],[21,32,80,124,12,'1-1/2"'],[33,60,125,230,23,'2"'],[61,100,231,380,38,'2-1/2"'],[101,165,381,630,63,'3"'],[166,360,631,1368,137,'4"'],[361,650,1369,2470,247,'5"'],[651,1100,2471,4180,418,'6"'],[1101,2300,4181,8740,874,'8"'],[2301,4000,8741,15200,1520,'10"'],[4001,6500,15201,24700,2470,'12"'],[6501,8400,24701,31920,3192,'14"'],[8401,12000,31921,45600,4560,'16"']],
+cooling:[[0,3,1,12,1,'3/4"'],[4,8,13,31,2.4,'1"'],[9,14,32,55,4,'1-1/4"'],[15,23,56,88,7,'1-1/2"'],[24,45,89,170,13,'2"'],[46,82,171,312,24,'2-1/2"'],[83,130,313,494,38,'3"'],[131,270,495,1026,79,'4"'],[271,500,1027,1900,146,'5"'],[501,800,1901,3040,234,'6"'],[801,1600,3041,6080,468,'8"'],[1601,2900,6081,11020,848,'10"'],[2901,4600,11021,17480,1345,'12"'],[4601,6000,17481,22800,1754,'14"'],[6001,8200,22801,31160,2397,'16"']],
+head:[[0,240,0,910,70,'4"'],[241,400,911,1520,117,'5"'],[401,700,1521,2660,205,'6"'],[701,1500,2661,5700,438,'8"'],[1501,2700,5701,10260,789,'10"'],[2701,4200,10261,15960,1228,'12"'],[4201,5300,15961,20140,null,'14"'],[5301,7600,20141,28880,2222,'16"']]};
+const names={chilled:'冰水管（密閉）',cooling:'冷卻水管（開放）',head:'集水頭（HEAD）'};
+const inchToDN={'3/4"':20,'1"':25,'1-1/4"':32,'1-1/2"':40,'2"':50,'2-1/2"':65,'3"':80,'4"':100,'5"':125,'6"':150,'8"':200,'10"':250,'12"':300,'14"':350,'16"':400};
+const displayUnit=()=>document.getElementById('display-unit').value;
+const formatPipeSize=inch=>displayUnit()==='mm'?'DN'+inchToDN[inch]+'（mm）':inch;
+
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US');let kind='chilled',current=null;const key='hvac_water_pipe_offline_records_v1';let records=[];try{records=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+function lookup(){
+ const raw=$('value').value,unit=$('unit').value,v=Number(raw);
+ current=null;
+ if(raw.trim()===''||!Number.isFinite(v)||v<0){
+  $('result').className='result empty';
+  $('result').innerHTML='<div class="minor">請輸入有效的非負數值進行查詢。</div>';
+  return;
+ }
+ const x=unit==='rt'?v:Math.ceil(v);
+ const idx=unit==='gpm'?1:unit==='lpm'?3:4;
+ const minidx=unit==='gpm'?0:2;
+ const rows=data[kind];
+ const originalIndex=rows.findIndex(r=>(unit==='rt'?r[4]!==null&&x<=r[4]:x>=r[minidx]&&x<=r[idx]));
+ if(originalIndex<0){
+  $('result').className='result warn';
+  $('result').innerHTML='<b>超出原表可查詢範圍，或該區間缺少有效對應。</b><div class="minor">請確認輸入單位，或交由工程設計人員另行校核。</div>';
+  return;
+ }
+ const base=rows[originalIndex];
+ // RT 僅在達到本級原表「RT 上限」時跨入下一個公稱管徑。
+ // 例如 11 RT < 12 RT 上限 => 1-1/2"；12 RT = 上限 => 2"。
+ // GPM、LPM 仍以原表區間為準，不做任何升級。
+ const upgraded=unit==='rt' && base[4]!==null && x>=base[4];
+ const finalIndex=upgraded?originalIndex+1:originalIndex;
+ if(finalIndex>=rows.length){
+  $('result').className='result warn';
+  $('result').innerHTML='<b>RT 已達原表最後一級上限，表內沒有下一級管徑。</b><div class="minor">原始表格對應 '+formatPipeSize(base[5])+'，但表內沒有下一級可供建議。請依設計流量與壓降另行選管。</div>';
+  return;
+ }
+ const selected=rows[finalIndex];
+ let caution='';
+ if(upgraded&&kind==='head'&&selected[4]===null){
+  caution='<div class="minor">⚠️ 集水頭 '+formatPipeSize(selected[5])+' 的 RT 上限在原始表格中未提供；此處僅依指定的「RT 臨界值升一級」規則呈現，應另以 GPM/LPM 校核。</div>';
+ }
+ if(upgraded&&kind==='head'&&v>1228){
+  caution+='<div class="minor">⚠️ 原始集水頭 14 吋的 RT 上限空白；請確認原始 RT 對照是否足夠作為選管依據。</div>';
+ }
+ const note=upgraded?'<div class="minor">RT 已達本級上限 '+fmt(base[4])+'：原表 '+formatPipeSize(base[5])+' → <strong>升一級 '+formatPipeSize(selected[5])+'</strong></div>':unit==='rt'?'<div class="minor">RT 尚未達本級上限 '+fmt(base[4])+'，維持 '+formatPipeSize(selected[5])+'</div>':'';
+ current={kind:names[kind],input:fmt(v)+' '+unit.toUpperCase(),size:selected[5]};
+ $('result').className='result';
+ $('result').innerHTML='<div class="minor">'+names[kind]+' · 查詢結果</div><div class="size">'+formatPipeSize(selected[5])+'</div>'+note+'<div class="minor">原始表格對應：'+fmt(base[0])+'～'+fmt(base[1])+' GPM ｜ '+fmt(base[2])+'～'+fmt(base[3])+' LPM ｜ RT 上限：'+(base[4]===null?'原表未提供':fmt(base[4]))+'</div>'+caution;
+}
+
+function drawTable(){document.getElementById('reference-size-heading').textContent=displayUnit()==='mm'?'建議管徑（DN／mm）':'建議管徑（吋）';const d=data[kind];$('tablelabel').textContent=names[kind]+' · '+d.length+' 筆';$('reference').innerHTML=d.map(r=>'<tr><td><b>'+formatPipeSize(r[5])+'</b></td><td>'+fmt(r[0])+' ～ '+fmt(r[1])+'</td><td>'+fmt(r[2])+' ～ '+fmt(r[3])+'</td><td>'+(r[4]===null?'未註明':fmt(r[4]))+'</td></tr>').join('')}
+function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch(e){alert('瀏覽器無法儲存紀錄。請使用匯出 CSV 保存。')}}
+function drawRecords(){ $('recordcount').textContent=records.length+' 筆';const tb=$('records');tb.innerHTML='';if(!records.length){tb.innerHTML='<tr><td colspan="4" class="muted">尚無紀錄</td></tr>';return}records.forEach((r,i)=>{let tr=document.createElement('tr');[r.kind,r.input,r.size].forEach((t,j)=>{let td=document.createElement('td');td.textContent=j===2&&inchToDN[t]?formatPipeSize(t):t;tr.appendChild(td)});let td=document.createElement('td'),bt=document.createElement('button');bt.textContent='刪除';bt.className='small';bt.onclick=()=>{records.splice(i,1);save();drawRecords()};td.appendChild(bt);tr.appendChild(td);tb.appendChild(tr)})}
+// 語音輸入只修改 RT 的數字欄位，其他查詢及資料不變。
+const VoiceRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null, listening=false;
+const voiceBtn=$('voice'), voiceHelp=$('voiceHelp');
+function showVoice(){const rt=$('unit').value==='rt';voiceBtn.style.display=rt?'inline-block':'none';voiceHelp.textContent=rt?'可說「一百二十噸」、「120噸」。如無法啟動，請使用手機鍵盤上的語音輸入鍵。':'切換到 RT 後可按麥克風說出噸數。';voiceHelp.classList.remove('error');}
+function chineseNumber(text){
+ const digit={'零':0,'〇':0,'○':0,'洞':0,'一':1,'二':2,'兩':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+ const units={'十':10,'拾':10,'百':100,'佰':100,'千':1000,'仟':1000,'萬':10000,'万':10000};
+ const chunk=t=>{let total=0,num=0,seen=false;for(const c of t){if(digit[c]!==undefined){num=digit[c];seen=true}else if(units[c]&&units[c]<10000){total+=(num||1)*units[c];num=0;seen=true}else{return null}}return seen?total+num:null};
+ if(!text)return null;
+ let str=text.replace(/[，,\s]/g,'').replace(/(冷凍|冷冻)?(噸數|吨数|噸|吨|RT|rt)/g,'').replace(/^(大約|大概|約|差不多)/g,'').trim();
+ const arabic=str.match(/\d+(?:\.\d+)?/);if(arabic)return Number(arabic[0]);
+ str=str.replace(/兩/g,'二').replace(/两/g,'二');
+ const parts=str.split(/[點点\.]/);if(parts.length>2)return null;
+ let main=parts[0];let value;
+ if(/^[零〇○洞一二三四五六七八九]+$/.test(main)) value=Number([...main].map(c=>digit[c]).join(''));
+ else if(main.includes('萬')||main.includes('万')){const seg=main.split(/[萬万]/);if(seg.length!==2)return null;const first=chunk(seg[0]);const second=seg[1]?chunk(seg[1]):0;value=first===null||second===null?null:first*10000+second;}
+ else value=chunk(main);
+ if(value===null||!Number.isFinite(value))return null;
+ if(parts.length===2){let frac=[...parts[1]].map(c=>digit[c]);if(!frac.length||frac.some(x=>x===undefined))return null;value+=Number('0.'+frac.join(''));}
+ return value;
+}
+voiceBtn.addEventListener('click',()=>{
+ if(listening){recognition&&recognition.stop();return;}
+ if(!VoiceRecognition){voiceHelp.textContent='此瀏覽器不支援網頁語音辨識，請點數字輸入框，使用手機鍵盤的麥克風語音輸入。';voiceHelp.classList.add('error');$('value').focus();return;}
+ try{
+ recognition=new VoiceRecognition();recognition.lang='zh-TW';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=3;
+ recognition.onstart=()=>{listening=true;voiceBtn.textContent='■ 停止聆聽';voiceBtn.classList.add('listening');voiceHelp.textContent='正在聆聽，請說出噸數…';voiceHelp.classList.remove('error');};
+ recognition.onresult=e=>{let value=null,spoken='';for(const alt of e.results[0]){const result=chineseNumber(alt.transcript);if(result!==null&&result>=0){value=result;spoken=alt.transcript;break}}if(value===null){voiceHelp.textContent='沒有辨識到噸數，請重試或手動輸入。';voiceHelp.classList.add('error');return;}$('unit').value='rt';$('value').value=String(value);lookup();voiceHelp.textContent='已辨識「'+spoken+'」→ '+value+' RT，已更新建議管徑。';};
+ recognition.onerror=e=>{const message=e.error==='not-allowed'?'請允許瀏覽器使用麥克風，或改用鍵盤語音輸入。':e.error==='no-speech'?'未聽到語音，請再試一次。':'語音辨識無法使用，請改用手機鍵盤的語音輸入功能。';voiceHelp.textContent=message;voiceHelp.classList.add('error');};
+ recognition.onend=()=>{listening=false;voiceBtn.textContent='🎙 說噸數';voiceBtn.classList.remove('listening');};
+ recognition.start();
+ }catch(e){voiceHelp.textContent='無法啟動語音辨識，請使用手機鍵盤的麥克風。';voiceHelp.classList.add('error');}
+});
+$('display-unit').addEventListener('change',()=>{drawTable();drawRecords();lookup()});$('unit').addEventListener('change',()=>{if(listening&&recognition)recognition.stop();showVoice()});showVoice();
+$('tabs').addEventListener('click',e=>{const btn=e.target.closest('[data-kind]');if(!btn)return;kind=btn.dataset.kind;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===btn));drawTable();lookup()});['value','unit'].forEach(id=>$(id).addEventListener(id==='value'?'input':'change',lookup));$('add').onclick=()=>{if(!current){alert('請先輸入有效數值並產生查詢結果。');return}records.push({...current});save();drawRecords()};$('reset').onclick=()=>{$('value').value='';lookup();$('value').focus()};$('clear').onclick=()=>{if(records.length&&confirm('確定要清除全部 '+records.length+' 筆紀錄嗎？')){records=[];save();drawRecords()}};$('print').onclick=()=>window.print();$('export').onclick=()=>{if(!records.length){alert('目前尚無可匯出的紀錄。');return}const rows=[['管路類型','輸入條件','建議管徑'],...records.map(r=>[r.kind,r.input,inchToDN[r.size]?formatPipeSize(r.size):r.size])];let csv='\ufeff'+rows.map(r=>r.map(t=>'"'+String(t).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.href=u;a.download='空調管徑查詢紀錄.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};drawTable();drawRecords();lookup();})();
+</script><script>
+(function(){
+'use strict';
+const ids=[['3/4"',20],['1"',25],['1-1/4"',32],['1-1/2"',40],['2"',50],['2-1/2"',65],['3"',80],['4"',100],['5"',125],['6"',150],['8"',200],['10"',250],['12"',300],['14"',350],['16"',400]];
+const table=document.getElementById('insulation-table');
+const result=document.getElementById('insulation-result');
+const material=document.getElementById('insulation-material');
+const display=document.getElementById('display-unit');
+const getThickness=(dn,kind)=>kind==='rubber'?(dn<=40?25:dn<=65?30:dn<=100?38:50):(dn<=32?25:dn<=50?30:dn<=80?38:50);
+const formatThickness=mm=>display.value==='mm'?mm+' mm':(mm/25.4).toFixed(2)+'"';
+const sizeText=([inch,dn])=>display.value==='mm'?'DN'+dn+'（mm）':inch;
+function buildTable(){
+ document.getElementById('insulation-size-heading').textContent=display.value==='mm'?'冰水管公稱管徑（DN／mm）':'冰水管公稱管徑（吋）';
+ document.getElementById('insulation-rubber-heading').textContent='橡塑保溫厚度（'+(display.value==='mm'?'mm':'吋')+'）';
+ document.getElementById('insulation-pe-heading').textContent='聚乙烯保溫厚度（'+(display.value==='mm'?'mm':'吋')+'）';
+ table.innerHTML=ids.map(item=>'<tr data-inch="'+item[0].replace(/"/g,'&quot;')+'"><td>'+sizeText(item)+'</td><td>'+formatThickness(getThickness(item[1],'rubber'))+'</td><td>'+formatThickness(getThickness(item[1],'pe'))+'</td></tr>').join('');
+}
+function update(){
+ const chilled=document.querySelector('#tabs .tab.active')?.dataset.kind==='chilled';
+ document.getElementById('insulation-panel').style.display=chilled?'':'none';
+ if(!chilled)return;
+ const found=document.querySelector('#result .size')?.textContent.trim()||'';
+ const item=ids.find(row=>found===sizeText(row));
+ table.querySelectorAll('tr').forEach(tr=>tr.classList.toggle('selected',!!item&&tr.dataset.inch===item[0]));
+ if(!item){result.innerHTML='<div class="insulation-sub">請在上方輸入冰水流量或 RT，查出管徑後會自動顯示對應保溫厚度。</div>';return;}
+ const [inch,dn]=item,thick=getThickness(dn,material.value);
+ result.innerHTML='<div class="insulation-sub">查詢結果｜公稱管徑 <strong>'+sizeText(item)+'</strong><br>對應規格：DN'+dn+' ／ '+inch+'</div><div class="insulation-num">保溫厚度 '+formatThickness(thick)+'<small>原始工程參考厚度：'+thick+' mm</small></div><div class="insulation-sub">'+(material.value==='rubber'?'橡塑合成發泡保溫材':'非鹵素聚乙烯發泡保溫材')+'｜依所選工程規範範例</div>';
+}
+['input','change','click','pipe-unit-change'].forEach(ev=>document.addEventListener(ev,()=>requestAnimationFrame(()=>{buildTable();update()})));
+buildTable();update();
+})();
+</script>
+<script>
+(function(){'use strict';
+const el=id=>document.getElementById(id);
+const copper=[['1/4"',6.35],['3/8"',9.525],['1/2"',12.7],['5/8"',15.875],['3/4"',19.05],['7/8"',22.225],['1-1/8"',28.575],['1-3/8"',34.925],['1-5/8"',41.275],['2-1/8"',53.975],['2-5/8"',66.675],['3-1/8"',79.375]];
+const chilled=[['3/4" / DN20',26.7],['1" / DN25',33.4],['1-1/4" / DN32',42.2],['1-1/2" / DN40',48.3],['2" / DN50',60.3],['2-1/2" / DN65',73],['3" / DN80',88.9],['4" / DN100',114.3],['5" / DN125',141.3],['6" / DN150',168.3],['8" / DN200',219.1],['10" / DN250',273],['12" / DN300',323.9],['14" / DN350',355.6],['16" / DN400',406.4]];
+let kind='copper', lines=[], last=null;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const fmt=n=>(Math.round(n*10)/10).toLocaleString('en-US',{maximumFractionDigits:1});
+const positive=(id,max=200)=>{const n=Number(el(id).value);if(!Number.isFinite(n)||n<0||n>max)throw Error('請檢查「'+el(id).previousElementSibling.textContent+'」數值');return n};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modeOptions=()=>kind==='copper'?copper:chilled;
+const optionsHtml=(selected)=>copper.map(([label,od])=>`<option value="${od}" ${Number(selected)===od?'selected':''}>${esc(label)}｜OD ${fmt(od)} mm</option>`).join('');
+function render(){
+ el('sleeve-copper').classList.toggle('on',kind==='copper');el('sleeve-chilled').classList.toggle('on',kind==='chilled');el('sleeve-mode').disabled=kind!=='chilled';
+ el('sleeve-list-title').textContent=kind==='copper'?'冷媒管組清單（每組液管＋氣管）':'冰水管清單';
+ el('sleeve-add').textContent=kind==='copper'?'＋ 新增冷媒管組規格':'＋ 新增管線種類';
+ if(kind==='copper'){
+  el('sleeve-lines').innerHTML='<p class="sleeve-unit-note">每「1 組」包含 1 支液管＋1 支氣管，兩管固定分配在同一個套管孔；可為兩支管設定不同管徑及保溫厚度。</p>'+lines.map((r,i)=>`<div class="sleeve-pair-row" data-id="${r.id}"><div class="sleeve-pair-part"><strong>液管</strong><label>液管管徑（OD）</label><select data-field="size">${optionsHtml(r.od)}</select><label>液管保溫厚度（mm／側）</label><input data-field="ins" type="number" min="0" max="100" step="0.5" value="${r.ins}"></div><div class="sleeve-pair-part"><strong>氣管</strong><label>氣管管徑（OD）</label><select data-field="gasSize">${optionsHtml(r.gasOd)}</select><label>氣管保溫厚度（mm／側）</label><input data-field="gasIns" type="number" min="0" max="100" step="0.5" value="${r.gasIns}"></div><div class="sleeve-pair-count"><label>管組數</label><input data-field="qty" type="number" min="1" max="30" step="1" value="${r.qty}"></div><button type="button" class="danger sleeve-pair-remove" data-remove="${r.id}" title="移除此管組規格">✕</button></div>`).join('');
+ }else{
+  let options=modeOptions();el('sleeve-lines').innerHTML=lines.map(r=>`<div class="sleeve-row" data-id="${r.id}"><div><label>管徑（實際 OD 可更改）</label><select data-field="size">${options.map(([label,od])=>`<option value="${od}" ${Number(r.od)===od?'selected':''}>${esc(label)}｜OD ${fmt(od)} mm</option>`).join('')}</select><label style="margin-top:6px">實際外徑 OD（mm）</label><input data-field="od" type="number" min="1" max="1000" step="0.001" value="${r.od}"></div><div><label>支數</label><input type="number" data-field="qty" min="1" max="30" step="1" value="${r.qty}"></div><div><label>保溫 mm／側</label><input type="number" data-field="ins" min="0" max="100" step="0.5" value="${r.ins}"></div><button type="button" class="danger" data-remove="${r.id}" title="移除此種類">✕</button></div>`).join('');
+ }
+}
+function add(){if(lines.length>=15)return;const def=kind==='copper'?{od:9.525,gasOd:15.875,gasIns:10,qty:2,ins:10}:{od:60.3,qty:2,ins:25};lines.push({id:uid(),...def});render()}
+function setKind(type){kind=type;lines=[];add();el('sleeve-output').innerHTML='<p class="sleeve-empty">請設定管線後按「自動分孔・計算孔徑」。</p>'}
+// 套管幾何試算：液氣管以「一整組」的保守包絡圓參與分孔，避免拆組。
+function geometry(items,gap){if(!items.length)return{radius:0,placed:[]};const ordered=[...items].sort((a,b)=>b.d-a.d);let best=null;
+for(let cols=1;cols<=Math.min(ordered.length,8);cols++){
+ let rows=[],y=0;for(let i=0;i<ordered.length;i+=cols){let batch=ordered.slice(i,i+cols);let height=Math.max(...batch.map(z=>z.d));rows.push({batch,height});}
+ let maxWidth=Math.max(...rows.map(row=>row.batch.reduce((acc,z)=>acc+z.d,0)+gap*(row.batch.length-1)));let fullH=rows.reduce((acc,row)=>acc+row.height,0)+gap*(rows.length-1);let ystart=0,placed=[];
+ for(let row of rows){let rowW=row.batch.reduce((acc,z)=>acc+z.d,0)+gap*(row.batch.length-1);let x=(maxWidth-rowW)/2;for(let z of row.batch){placed.push({...z,x:x+z.d/2,y:ystart+row.height/2,r:z.d/2});x+=z.d+gap}ystart+=row.height+gap}
+ // Refine center by iteratively moving toward the furthest weighted point.
+ let cx=maxWidth/2,cy=fullH/2;let rad=Infinity;for(let j=0;j<220;j++){let far=placed.reduce((a,b)=>Math.hypot(a.x-cx,a.y-cy)+a.r>Math.hypot(b.x-cx,b.y-cy)+b.r?a:b);let dist=Math.hypot(far.x-cx,far.y-cy)||1;let step=6*(1-j/240);cx+=(far.x-cx)/dist*step;cy+=(far.y-cy)/dist*step}
+ rad=Math.max(...placed.map(z=>Math.hypot(z.x-cx,z.y-cy)+z.r));if(!best||rad<best.radius)best={radius:rad,placed:placed.map(z=>({...z,x:z.x-cx,y:z.y-cy}))};
+}
+// Also try radial ring packing candidate for groups of 3+, often more compact.
+if(ordered.length>=3){const orderedR=[...ordered];let a=0,placed=[{...orderedR[0],r:orderedR[0].d/2,x:0,y:0}];for(let i=1;i<orderedR.length;i++){let z=orderedR[i],chosen=null;for(let anchor of placed){for(let k=0;k<48;k++){let angle=k*Math.PI*2/48;let dist=anchor.r+z.d/2+gap;let x=anchor.x+Math.cos(angle)*dist,y=anchor.y+Math.sin(angle)*dist; if(placed.some(q=>Math.hypot(q.x-x,q.y-y)<q.r+z.d/2+gap-1e-7))continue;let test=[...placed,{...z,x,y,r:z.d/2}];let cx=test.reduce((s,q)=>s+q.x,0)/test.length,cy=test.reduce((s,q)=>s+q.y,0)/test.length;let r=Math.max(...test.map(q=>Math.hypot(q.x-cx,q.y-cy)+q.r));if(!chosen||r<chosen.score)chosen={x,y,score:r}}}if(chosen)placed.push({...z,x:chosen.x,y:chosen.y,r:z.d/2});else break;}
+ if(placed.length===orderedR.length){let cx=0,cy=0;for(let j=0;j<250;j++){let far=placed.reduce((a,b)=>Math.hypot(a.x-cx,a.y-cy)+a.r>Math.hypot(b.x-cx,b.y-cy)+b.r?a:b);let dist=Math.hypot(far.x-cx,far.y-cy)||1;let step=6*(1-j/260);cx+=(far.x-cx)/dist*step;cy+=(far.y-cy)/dist*step}let radius=Math.max(...placed.map(z=>Math.hypot(z.x-cx,z.y-cy)+z.r));if(radius<best.radius)best={radius,placed:placed.map(z=>({...z,x:z.x-cx,y:z.y-cy}))};}
+}
+return best;
+}
+function svg(geom,clearance){const scale=240/(Math.max(40,geom.radius*2+clearance*2));let r=(geom.radius+clearance)*scale;let circles=geom.placed.map((z,i)=>`<circle cx="${(140+z.x*scale).toFixed(2)}" cy="${(140+z.y*scale).toFixed(2)}" r="${(z.r*scale).toFixed(2)}" fill="${['#4cabc6','#60c3a9','#98bde9','#c2b4e9','#80cfdc'][i%5]}" fill-opacity=".7" stroke="#146082" stroke-width="1.5"/><text x="${(140+z.x*scale).toFixed(2)}" y="${(140+z.y*scale+4).toFixed(2)}" text-anchor="middle" font-size="11" fill="#103753">${i+1}</text>`).join('');return `<svg class="sleeve-diagram" viewBox="0 0 280 280" role="img" aria-label="管束斷面示意，非施工比例圖"><circle cx="140" cy="140" r="${r.toFixed(2)}" fill="#eff8fc" stroke="#207d9a" stroke-width="2.5" stroke-dasharray="5 4"/>${circles}</svg>`}
+function calc(){try{
+ const holesN=Number(el('sleeve-holes').value);if(!Number.isInteger(holesN)||holesN<1||holesN>12)throw Error('預留孔數請設定 1～12 孔');
+ const gap=positive('sleeve-gap'),clear=positive('sleeve-clear'),wall=positive('sleeve-wall',50),install=positive('sleeve-install');
+ const useIns=kind==='copper'||el('sleeve-mode').value==='insulated';let items=[];
+ for(let line of lines){
+  if(!Number.isInteger(line.qty)||line.qty<1||line.qty>30)throw Error('每種管組／管線數量請設定 1～30');
+  if(!Number.isFinite(line.od)||line.od<=0||line.od>1000)throw Error('管線外徑須介於 0～1000 mm');
+  if(!Number.isFinite(line.ins)||line.ins<0||line.ins>100)throw Error('保溫厚度須介於 0～100 mm');
+  if(kind==='copper'){
+    if(!Number.isFinite(line.gasOd)||line.gasOd<=0||line.gasOd>1000)throw Error('氣管外徑須介於 0～1000 mm');
+    if(!Number.isFinite(line.gasIns)||line.gasIns<0||line.gasIns>100)throw Error('氣管保溫厚度須介於 0～100 mm');
+    const liq= line.od+2*line.ins,gas=line.gasOd+2*line.gasIns;
+    // 外包圓包含完整一組兩條並排的圓管；取雙管包絡直徑，偏保守。
+    // 最大外緣兩點距離 = 液管外包半徑*2 + 氣管外包半徑*2 + 組內淨距。
+    const envelope=liq+gas+gap;
+    const liquidName=copper.find(x=>x[1]===line.od)?.[0]||fmt(line.od)+' mm';
+    const gasName=copper.find(x=>x[1]===line.gasOd)?.[0]||fmt(line.gasOd)+' mm';
+    for(let j=0;j<line.qty;j++)items.push({id:line.id,d:envelope,od:envelope,ins:0,pair:true,liq,gas,label:'液管 '+liquidName+'（保溫 '+fmt(line.ins)+' mm）＋氣管 '+gasName+'（保溫 '+fmt(line.gasIns)+' mm）'});
+  }else for(let j=0;j<line.qty;j++)items.push({id:line.id,d:line.od+(useIns?2*line.ins:0),od:line.od,ins:line.ins,label:chilled.find(x=>x[1]===line.od)?.[0]||'自訂 OD '+fmt(line.od)+' mm'});
+ }
+ if(!items.length)throw Error('請先加入管線');if(items.length>60)throw Error('單次最多計算 60 組管／支管線，請分批計算');
+ if(holesN>items.length)throw Error(kind==='copper'?'開孔數不能超過冷媒管組數（避免空孔）':'開孔數不能超過管線支數（避免空孔）');
+ items.sort((a,b)=>b.d-a.d);let bins=Array.from({length:holesN},()=>[]);
+ // 將同組的液管及氣管視為不可拆開的一個配置單元。
+ for(const z of items){let selected=0,score=Infinity;for(let k=0;k<bins.length;k++){const area=bins[k].reduce((s,q)=>s+q.d*q.d,0);if(area<score){score=area;selected=k}}bins[selected].push(z)}
+ const metric=(hole,withIns)=>{let g=geometry(hole.map(z=>({...z,d:z.od+(withIns?z.ins*2:0)})),gap);let id=2*g.radius+2*clear;let outer=id+2*wall;let bore=Math.ceil((outer+2*install)/10)*10;return{g,id,outer,bore}};
+ const cards=bins.map((hole,i)=>{
+   const insulated=metric(hole,true),bare=metric(hole,false),chosen=kind==='copper'?insulated:(useIns?insulated:bare);
+   let list=hole.reduce((acc,z)=>{let key=z.label+(kind==='copper'?'':' / OD '+fmt(z.od)+' mm / 保溫 '+fmt(z.ins)+' mm');acc[key]=(acc[key]||0)+1;return acc},{});
+   let contents=Object.entries(list).map(([key,num])=>esc(key)+' × '+num+(kind==='copper'?' 組':' 支')).join('<br>');
+   return `<article class="sleeve-hole"><h3>孔 ${i+1}｜${hole.length} ${kind==='copper'?'組冷媒管（'+(hole.length*2)+' 支）':'支管'}</h3><div class="sleeve-note">${contents}</div>${svg(chosen.g,clear)}<div class="sleeve-metrics"><div class="sleeve-metric"><small>建議套管「淨內徑」至少</small><b>Ø ${fmt(chosen.id)} mm</b></div><div class="sleeve-metric"><small>牆面「預留孔」估算</small><b>Ø ${fmt(chosen.bore)} mm</b></div></div>${kind==='chilled'?`<div class="sleeve-note"><b>不含保溫：</b>套管淨內徑 ≥ ${fmt(bare.id)} mm；預留孔估算 Ø${fmt(bare.bore)} mm<br><b>含保溫：</b>套管淨內徑 ≥ ${fmt(insulated.id)} mm；預留孔估算 Ø${fmt(insulated.bore)} mm</div>`:''}<div class="sleeve-note">${kind==='copper'?'每組液管及氣管同孔；示意圓代表完整雙管組的保守包絡範圍，不代表只有一支管。':'上述兩種尺寸依相同分孔組合計算。'} 實際套管淨內徑及防火填塞施工間隙須再核對。</div></article>`
+ });
+ el('sleeve-output').innerHTML=`<div class="sleeve-summary"><b>自動分孔結果：</b>${items.length} ${kind==='copper'?'組冷媒管（'+(items.length*2)+' 支液／氣管）':'支冰水管'}分成 ${holesN} 孔；${kind==='copper'?'每組液管及氣管固定同孔，不拆組':(useIns?'按含保溫外徑配置':'按裸管外徑配置')}。<br>尺寸屬初步估算，施工時須依管線間距、保溫施工、套管材料及防火區劃規範核定。</div>${cards.join('')}<p class="sleeve-note">本示意為保守包絡圓配置，不代表最小可施工孔徑，也不表示每組兩支管的精確相對位置。預留孔與套管外徑仍需依實際產品規格校核。</p>`;
+ }catch(e){el('sleeve-output').innerHTML=`<div class="sleeve-error">${esc(e.message)}</div>`}
+}
+el('sleeve-copper').addEventListener('click',()=>setKind('copper'));el('sleeve-chilled').addEventListener('click',()=>setKind('chilled'));el('sleeve-add').addEventListener('click',add);el('sleeve-calc').addEventListener('click',calc);el('sleeve-print').addEventListener('click',()=>window.print());
+el('sleeve-lines').addEventListener('change',e=>{const row=e.target.closest('[data-id]');if(!row)return;const r=lines.find(v=>v.id===row.dataset.id);if(!r)return;const field=e.target.dataset.field;if(field==='size'){r.od=Number(e.target.value);const odInput=row.querySelector('[data-field="od"]');if(odInput)odInput.value=r.od}else if(field==='gasSize'){r.gasOd=Number(e.target.value)}else if(['qty','ins','gasIns','od'].includes(field)){r[field]=Number(e.target.value)}});
+el('sleeve-lines').addEventListener('input',e=>{const row=e.target.closest('[data-id]');if(!row)return;const r=lines.find(v=>v.id===row.dataset.id);if(!r)return;const f=e.target.dataset.field;if(['qty','ins','gasIns','od'].includes(f))r[f]=Number(e.target.value)});
+el('sleeve-lines').addEventListener('click',e=>{const id=e.target.dataset.remove;if(!id)return;if(lines.length===1)return;lines=lines.filter(z=>z.id!==id);render()});
+setKind('copper');
+})();
+</script>
+</body></html>

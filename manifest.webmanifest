@@ -1,10 +1,10 @@
 {
-  "name": "空調水管管徑查詢系統",
+  "name": "空調水管管徑與套管配置",
   "short_name": "空調水管",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#e8f5fb",
-  "theme_color": "#096c9f",
+  "background_color": "#edf7fb",
+  "theme_color": "#135d88",
   "icons": [
     {
       "src": "icon-192.png",

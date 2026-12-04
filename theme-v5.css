@@ -1,0 +1,71 @@
+
+/* V5 Engineering Aurora UI / Visual only, preserve application logic */
+:root{--navy:#103454;--ink:#193b53;--blue:#156aaf;--teal:#089b97;--cyan:#27bed1;--orange:#ea9c44;--violet:#7069c5;--muted:#647e91;--stroke:#d4e6ee;--paper:#fff;--soft:#eff8fb;--shadow:0 12px 32px rgba(22,73,106,.10)}
+html{scroll-behavior:smooth}body{color:var(--ink)!important;background:linear-gradient(135deg,rgba(233,248,255,.30),rgba(245,254,251,.35)),url('hvac-water-background.jpg') center center/cover fixed no-repeat!important}
+.wrap{max-width:1150px!important;padding:22px 22px 70px!important}
+.compact-heading{position:relative;overflow:hidden;background:linear-gradient(118deg,#102e51 0%,#155a82 55%,#0e929a 100%)!important;padding:25px 32px!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.37)!important;box-shadow:0 13px 32px rgba(12,69,103,.19)!important;min-height:106px!important;max-width:100%!important}
+.compact-heading:before{content:"";position:absolute;width:255px;height:255px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-40px;top:-155px;pointer-events:none}
+.compact-heading:after{content:"";position:absolute;right:32px;bottom:14px;width:122px;height:45px;border-radius:40px;background:radial-gradient(circle at 25% 50%,rgba(255,255,255,.28) 0 4px,transparent 5px),radial-gradient(circle at 45% 70%,rgba(255,255,255,.17) 0 6px,transparent 7px),linear-gradient(transparent,transparent);opacity:.8;pointer-events:none}
+.compact-heading h1{color:#fff!important;font-size:27px!important;font-weight:850!important;letter-spacing:.5px!important;line-height:1.25!important;text-shadow:0 2px 4px #093c5222!important;margin:0 0 10px!important}
+.compact-heading p{color:#dbf9fc!important;font-size:13px!important;letter-spacing:.15px!important;margin:0!important;line-height:1.5!important}
+.page-switch{gap:12px!important;margin:17px 0 20px!important}
+.page-switch a{min-height:64px!important;border-radius:16px!important;background:rgba(255,255,255,.94)!important;border:1px solid #c5e2ea!important;box-shadow:0 7px 22px #15527015!important;font-size:16px!important;color:#356079!important;transition:transform .18s ease,box-shadow .18s ease!important;letter-spacing:.2px}
+.page-switch a.active{background:linear-gradient(115deg,#1169a5 0%,#00a8a3 100%)!important;color:white!important;border:1px solid #11a6af!important;box-shadow:0 9px 23px #0d899b38!important}
+.page-switch a:hover{transform:translateY(-1px);box-shadow:0 12px 26px #165d8130!important}
+.panel{background:rgba(255,255,255,.96)!important;border:1px solid rgba(198,225,237,.90)!important;border-radius:21px!important;box-shadow:var(--shadow)!important;padding:27px 30px!important;margin:16px 0!important;backdrop-filter:blur(7px)}
+.panel>h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#183e5c!important;font-size:20px!important;font-weight:850!important;letter-spacing:.1px;margin-bottom:19px!important}
+.panel>h2:before{content:"";display:inline-block;width:5px;height:23px;border-radius:6px;background:linear-gradient(#15c9ca,#087ab8);margin-right:3px;flex:none}
+.sleeve-panel>h2:before{background:linear-gradient(#f0bd5a,#eb8c45)}
+.insulation-panel>h2:before{background:linear-gradient(#41bfbc,#2188a8)}
+.unit-switch{background:linear-gradient(105deg,#e9f6fd,#e4f7f3)!important;border:1px solid #c9e9ec!important;border-radius:15px!important;padding:16px 18px!important;box-shadow:inset 0 1px 0 #ffffffc9!important}
+.unit-switch span{font-weight:750!important;color:#1b5c75!important}
+.unit-switch select{background:#fff!important;border:1px solid #a9d3e2!important;font-weight:750!important;color:#155a7d!important}
+.tabs{margin-top:17px!important;gap:10px!important}
+.tab{min-height:53px!important;padding:13px 21px!important;background:linear-gradient(#fff,#f2f8fc)!important;border:1px solid #cee0e9!important;border-radius:13px!important;color:#35556b!important;font-weight:800!important;box-shadow:0 3px 10px #1454770d!important}
+.tab.active{background:linear-gradient(118deg,#106798,#118bae)!important;border-color:#127ea2!important;color:#fff!important;box-shadow:0 6px 17px #126f9b32!important}
+.tabs .tab:nth-child(2).active{background:linear-gradient(115deg,#0b839c,#0ba9a6)!important}
+.tabs .tab:nth-child(3).active{background:linear-gradient(115deg,#6a65b9,#9182c9)!important;border-color:#8176c2!important}
+.fields{gap:18px!important;margin-top:12px}
+label{color:#476a82!important;font-weight:750!important;font-size:14px!important;line-height:1.5!important}
+input,select{background:#fff!important;color:#193c56!important;border:1.5px solid #c6dbe7!important;border-radius:12px!important;min-height:49px;box-shadow:0 2px 7px #1f628008;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:#1aa9b6!important;outline:0!important;box-shadow:0 0 0 4px rgba(30,176,187,.15)!important}
+input::placeholder{color:#8ea4b6}
+.result{background:linear-gradient(125deg,#e7f4fd,#e7fbf7)!important;border:1px solid #bee3ee!important;border-left:6px solid #168ac1!important;border-radius:17px!important;padding:22px 24px!important;margin-top:18px!important;box-shadow:0 5px 18px #2a85a00d}
+.result .size{font-size:clamp(38px,5vw,58px)!important;color:#125981!important;font-weight:900!important;line-height:1.1!important}
+.result .minor{line-height:1.75!important;color:#50718a!important}
+.result.warn{background:#fff5e8!important;border-color:#f4d9ac!important;border-left-color:#eaa34d!important}
+.result.empty{background:linear-gradient(120deg,#f1f5fa,#edf8fa)!important;border-color:#dce9f1!important;border-left-color:#9ac9d9!important}
+button{border-radius:11px!important;font-weight:760!important;transition:transform .16s,box-shadow .16s}
+button:not(:disabled):hover{filter:brightness(1.03)}
+button:focus-visible,.page-switch a:focus-visible{outline:3px solid #51c7d6;outline-offset:2px}
+.buttons{gap:10px!important;margin-top:18px!important}.buttons button{min-height:46px!important;padding:12px 18px!important}
+.primary,#sleeve-calc{background:linear-gradient(118deg,#126ca2,#079aaf)!important;color:#fff!important;border:1px solid #0c8eac!important;box-shadow:0 6px 15px #127a9f28!important}
+.voice-btn{background:linear-gradient(120deg,#1778aa,#145e9a)!important;color:#fff!important;border-color:#147da4!important;box-shadow:0 5px 12px #126a9230!important}
+.insulation-panel{border-top:4px solid #1db5aa!important}.insulation-selector{background:#f4fbfd;border:1px solid #e3eff2;border-radius:13px;padding:13px!important}
+.insulation-card{background:linear-gradient(117deg,#e6f7f3,#e8f5fb)!important;border:1px solid #afded7!important;border-left:5px solid #12aaa6!important;border-radius:15px!important;padding:18px!important}
+.ref-toggle{border:1px solid #d6e7ed!important;background:#f5fbfd!important;border-radius:12px!important;color:#2d6380!important;padding:13px 16px!important;font-weight:750!important}
+.ref-inner{margin-top:10px!important}
+.table-scroll{border-radius:12px!important;border:1px solid #e5edf3!important;overflow:auto!important}
+table th{background:#eaf3f9!important;color:#2c5873!important;font-weight:850!important}
+table td,table th{border-bottom:1px solid #e7eff3!important}
+table tr:hover td{background:#f1fafc!important}
+.note{color:#667e8f!important;line-height:1.85!important;font-size:12px!important}
+.footer{color:#678698!important}
+/* dedicated sleeve surface */
+.sleeve-page .compact-heading{background:linear-gradient(115deg,#123453,#146a82 55%,#1d9b9c 100%)!important}
+.sleeve-page .sleeve-panel{border-top:4px solid #e9a54c!important}
+.sleeve-intro{background:#fffaee!important;border:1px solid #f1e1b8!important;border-radius:14px!important;padding:13px 17px!important;line-height:1.75!important;color:#705c39!important}
+.sleeve-modes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:20px 0!important}
+.sleeve-modes button{min-height:58px!important;background:#f1f7fa!important;border:1px solid #c6dce8!important;color:#315a70!important;font-size:16px!important;font-weight:800!important;border-radius:13px!important}
+.sleeve-modes button.on{background:linear-gradient(117deg,#126f9e,#0e9e9c)!important;color:#fff!important;border-color:#1297a9!important;box-shadow:0 7px 20px #11859433!important}
+.sleeve-grid{background:linear-gradient(110deg,#f3faff,#f3fbf9)!important;border:1px solid #ddeef2!important;border-radius:16px!important;padding:18px!important;gap:15px!important}
+.sleeve-grid>div{min-width:0!important}
+.sleeve-grid label{min-height:32px!important}
+.sleeve-panel h3{color:#176184!important;font-size:17px!important;margin-top:20px!important;margin-bottom:12px!important}
+.sleeve-panel h3:before{content:'▸';color:#e6a14a;margin-right:7px}
+.sleeve-results{border-radius:16px!important;background:linear-gradient(130deg,#eaf6fb,#eafbf5)!important;border:1px solid #c4e2e8!important;box-shadow:inset 0 1px 0 #fff!important;padding:17px!important}
+.sleeve-empty{color:#6d8393!important}
+.sleeve-note,.sleeve-foot{line-height:1.8!important;color:#6a8192!important}
+.sleeve-panel table th{background:#eaf3f9!important}
+@media(max-width:720px){body{background:linear-gradient(160deg,rgba(238,251,255,.80),rgba(238,252,248,.75)),url('hvac-water-background.jpg') center top/auto 100vh fixed no-repeat!important}.wrap{padding:12px 10px 48px!important}.compact-heading{margin:0 0 8px!important;border-radius:17px!important;padding:20px 19px!important;min-height:90px!important}.compact-heading h1{font-size:22px!important}.compact-heading p{font-size:11px!important;line-height:1.65!important}.page-switch{margin:12px 0 13px!important;gap:8px!important}.page-switch a{min-height:59px!important;font-size:13px!important;padding:10px 6px!important;letter-spacing:0}.panel{padding:19px 15px!important;margin:12px 0!important;border-radius:18px!important}.panel>h2{font-size:18px!important;line-height:1.45!important}.tab{padding:11px 5px!important;min-height:56px!important;font-size:13px!important}.unit-switch{padding:12px!important}.fields{gap:14px!important}.result{padding:19px 16px!important}.sleeve-grid{padding:13px!important;gap:12px!important}.sleeve-modes{gap:8px!important}.sleeve-modes button{font-size:13px!important;min-height:56px!important;padding:9px 5px!important}.table-scroll{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
